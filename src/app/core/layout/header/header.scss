@@ -1,0 +1,54 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 32px;
+  background: rgb(255, 255, 255);
+  border-bottom: 1px solid #128c91;
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.logo {
+  font-weight: 800;
+  color: #14b8a6;
+  line-height: 1;
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+
+  a {
+    font-size: 14px;
+    cursor: pointer;
+  }
+}
+
+.right {
+  display: flex;
+  gap: 12px;
+}
+
+.add {
+  background: #0da18e;
+  color: white;
+  border-radius: 8px;
+  padding: 8px 14px;
+}
+
+.login {
+  border: 1px solid #e5e7eb;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+@media (max-width: 900px) {
+  .menu {
+    display: none;
+  }
+}

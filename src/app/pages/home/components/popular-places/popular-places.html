@@ -1,0 +1,13 @@
+<section class="places">
+  <h2>Najobľúbenejšie miesta na Slovensku</h2>
+
+  <div class="grid">
+    <div class="card" *ngFor="let p of places">
+      <img [src]="p.img" />
+      <div class="overlay">
+        <h3>{{ p.name }}</h3>
+        <span>{{ p.count }} možností</span>
+      </div>
+    </div>
+  </div>
+</section>
