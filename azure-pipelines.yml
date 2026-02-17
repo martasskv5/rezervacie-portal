@@ -24,9 +24,9 @@ steps:
 
 - script: |
     # 1. Vymazať starý obsah (voliteľné, ale odporúčané)
-    sudo rm -rf /www/rezervacie-portal/*
+    rm -rf /www/rezervacie-portal/*
     
     # 2. Skopírovať nový build (cesta k dist závisí od názvu projektu v angular.json)
     # Zvyčajne je to dist/browser alebo len dist/<nazov-projektu>
-    sudo cp -r dist/rezervacie-portal/browser/* /www/rezervacie-portal/
+    cp -r dist/rezervacie-portal/browser/* /www/rezervacie-portal/
   displayName: 'Deploy to Web Folder'
