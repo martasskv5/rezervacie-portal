@@ -29,7 +29,4 @@ steps:
     # 2. Skopírovať nový build (cesta k dist závisí od názvu projektu v angular.json)
     # Zvyčajne je to dist/browser alebo len dist/<nazov-projektu>
     sudo cp -r dist/rezervacie-portal/browser/* /www/rezervacie-portal/
-    
-    # 3. Nastaviť správne práva pre web server (Nginx/Apache)
-    sudo chown -R www-data:www-data /www/rezervacie-portal/
   displayName: 'Deploy to Web Folder'
