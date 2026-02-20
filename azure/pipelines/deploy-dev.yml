@@ -13,6 +13,10 @@ variables:
   # Cesta k priečinku s npm cache (mimo pracovného adresára pre lepšiu stabilitu)
   npm_config_cache: $(Pipeline.Workspace)/.npm
 
+variables:
+  # Cesta k priečinku s npm cache (mimo pracovného adresára pre lepšiu stabilitu)
+  npm_config_cache: $(Pipeline.Workspace)/.npm
+
 steps:
 - task: NodeTool@0
   inputs:
@@ -20,6 +24,15 @@ steps:
     versionSpec: '24.x'
     checkLatest: true
   displayName: 'Install Node.js'
+
+- task: Cache@2
+  inputs:
+    key: 'npm | "$(Agent.OS)" | package-lock.json'
+    restoreKeys: |
+        npm | "$(Agent.OS)"
+    path: node_modules
+    cacheHitVar: CACHE_RESTORED
+  displayName: 'Cache node_modules'
 
 - script: |
     npm install -g pnpm
