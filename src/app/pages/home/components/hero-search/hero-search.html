@@ -1,0 +1,29 @@
+<section class="hero">
+    <div class="hero-inner">
+        <h1>Ubytovanie na Slovensku a v Česku</h1>
+
+        <form class="search" (submit)="$event.preventDefault()">
+            <div class="field">
+                <label class="visually-hidden">Kam idete?</label>
+                <input type="text" placeholder="Kam idete?" />
+            </div>
+
+            <div class="field">
+                <label class="visually-hidden">Dátum</label>
+                <input type="text" placeholder="dd. mm. rrrr" />
+            </div>
+
+            <div class="field">
+                <label class="visually-hidden">Osoby</label>
+                <input type="text" placeholder="Osoby" />
+            </div>
+
+            <div class="field">
+                <label class="visually-hidden">Typ ubytovania</label>
+                <input type="text" placeholder="Typ ubytovania" />
+            </div>
+
+            <button class="cta" aria-label="Hľadať">Hľadať</button>
+        </form>
+    </div>
+</section>

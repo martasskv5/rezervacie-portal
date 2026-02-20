@@ -1,0 +1,10 @@
+{
+  "/dashboard": {
+    "target": "https://ubuntu-server-24/dashboard/",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/dashboard": ""
+    }
+  }
+}

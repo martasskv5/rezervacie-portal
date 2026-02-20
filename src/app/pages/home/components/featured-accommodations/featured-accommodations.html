@@ -1,0 +1,20 @@
+<section class="featured">
+	<h2>Vybrané ubytovania</h2>
+
+	<div class="cards">
+		<ng-container *ngIf="accommodations$ | async as list">
+			<div class="card" *ngFor="let a of list">
+				<div class="thumb">
+					<img [src]="a.img || a.image || 'https://source.unsplash.com/800x600/?cabin,mountain'" [alt]="a.name || 'Ubytovanie'" />
+					<span class="badge" *ngIf="a.badge">{{ a.badge }}</span>
+				</div>
+
+				<div class="meta">
+					<h3>{{ a.name || 'Chata' }}</h3>
+					<div class="loc">📍 {{ a.location || a.city || 'Slovensko' }}</div>
+					<div class="price">od {{ a.price || a.priceFrom || 15 }} € osoba / noc</div>
+				</div>
+			</div>
+		</ng-container>
+	</div>
+</section>

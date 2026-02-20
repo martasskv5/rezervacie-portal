@@ -1,0 +1,121 @@
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 32px;
+  background: #ffffff;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+}
+
+.left {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.logo {
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+  font-family: 'Roboto', sans-serif;
+}
+
+/* Logo link styling: remove underline and use pointer */
+.logo[routerLink],
+.logo {
+  text-decoration: none;
+  cursor: pointer;
+  display: inline-block;
+}
+
+.menu {
+  display: flex;
+  gap: 20px;
+
+  a {
+    font-size: 14px;
+    cursor: pointer;
+  }
+}
+
+/* Dropdown styles added for header dropdowns */
+.menu-item {
+  position: relative; /* parent for absolute dropdown */
+}
+
+.menu-item .dropdown {
+  position: absolute;
+  left: 0;
+  top: calc(100% + 8px);
+  background: #ffffff;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+  padding: 8px;
+  overflow: hidden;
+  z-index: 2200;
+  opacity: 0;
+  max-height: 0;
+  transform-origin: top left;
+  transition: opacity 200ms ease, max-height 260ms ease, transform 200ms ease;
+  display: block;
+}
+
+.menu-item.open .dropdown {
+  opacity: 1;
+  max-height: 420px;
+}
+
+.custom-dropdown-list {
+  list-style: none;
+  margin: 0;
+  padding: 6px 0;
+}
+
+.custom-dropdown-item {
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  font-size: 14px;
+  color: #0f172a;
+}
+
+.custom-dropdown-item:hover {
+  background: rgba(20,184,166,0.06);
+}
+
+.right {
+  display: flex;
+  gap: 12px;
+}
+
+.add {
+  background: var(--primary);
+  color: #000;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 700;
+}
+
+.login {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 10px 18px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--text);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  border: 1px solid rgba(15,23,42,0.06);
+}
+
+.login:hover { background: rgba(0,0,0,0.02); }
+
+
+@media (max-width: 900px) {
+  .menu {
+    display: none;
+  }
+}
