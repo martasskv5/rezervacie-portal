@@ -1,3 +1,13 @@
+/* Nebular theme globals */
+@use '@nebular/theme/styles/theming' as *;
+@use '@nebular/theme/styles/globals' as *;
+
+@use 'themes' as *;
+
+@include nb-install() {
+	@include nb-theme-global();
+}
+
 :root {
 	/* project primary turquoise extracted from the provided CTA graphic */
 	--primary: #4edbd4;
