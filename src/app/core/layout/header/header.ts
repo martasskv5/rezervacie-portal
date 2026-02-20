@@ -24,6 +24,7 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
 
   private initDropdowns() {
     const configs: Record<string, string[]> = {
+      'Silvester 2026': ['Silvester 2025', 'Silvester 2026', 'Silvester 2027'],
       'Slovensko': ['Vysoké Tatry', 'Liptov', 'Orava', 'Nízke Tatry', 'Slovenský raj'],
       'Česko': ['Šumava', 'Krkonoše', 'Praha', 'Morava', 'Český raj'],
       'Typ objektu': ['Chaty','Drevenice','Penzióny','Apartmány','Ubytovanie v súkromí','Hotely','Ubytovne','Netradičné ubytovanie'],

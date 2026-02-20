@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   min-height: 450px;
-  background-image: url('../../../../../assets/hero.jpg');
+  background-image: url('../../../../../assets/page.jpg');
   background-size: cover;
   background-position: center;
   padding: 40px 16px;
@@ -40,10 +40,10 @@
     display: flex;
     align-items: center;
     gap: 0;
-    background: rgba(255, 255, 255, 0.78);
+    background: #ffffff;
     padding: 12px 14px;
     border-radius: 50px;
-    box-shadow: 0 12px 36px rgba(2,6,23,0.28);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.08);
     border: 1px solid rgba(0,0,0,0.06);
     width: 100%;
     max-width: 980px;
@@ -82,15 +82,21 @@
 
   .cta {
     margin-left: 12px;
-    background: #fdb913;
+    background: var(--primary);
     color: #fff;
     padding: 12px 26px;
     border-radius: 30px;
     font-weight: 800;
     border: none;
-    box-shadow: 0 10px 28px rgba(253,185,19,0.22);
+    box-shadow: 0 10px 28px rgba(0,211,208,0.22);
     cursor: pointer;
     font-size: 16px;
+    transition: background 150ms ease, transform 150ms ease;
+  }
+
+  .cta:hover {
+    background: var(--primary-dark);
+    transform: translateY(-1px);
   }
 
   @media (max-width: 900px) {

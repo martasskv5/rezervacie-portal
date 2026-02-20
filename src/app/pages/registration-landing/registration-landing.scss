@@ -42,14 +42,16 @@
     }
 
     .cta {
-      background: linear-gradient(90deg,#2dd4bf,#06b6d4);
+      /* reuse global button gradient, override if necessary */
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
       border: none;
       color: white;
       padding: 14px 22px;
       border-radius: 10px;
       font-weight: 600;
       cursor: pointer;
-      box-shadow: 0 6px 20px rgba(6,182,212,0.18);
+      box-shadow: 0 6px 20px rgba(0,211,208,0.18);
+      transition: filter 150ms ease, transform 150ms ease;
     }
   }
 

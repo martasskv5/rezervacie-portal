@@ -28,6 +28,13 @@
   display: inline-block;
 }
 
+.logo img {
+  display: block;
+  max-height: 50px;
+  width: auto;
+  object-fit: contain;
+}
+
 .menu {
   display: flex;
   gap: 20px;
@@ -35,10 +42,16 @@
   a {
     font-size: 14px;
     cursor: pointer;
+    color: var(--text);
+    transition: color 150ms ease;
+  }
+
+  a:hover {
+    color: var(--primary-dark);
   }
 }
 
-/* Dropdown styles added for header dropdowns */
+/* Dropdown styles for header */
 .menu-item {
   position: relative; /* parent for absolute dropdown */
 }
@@ -52,7 +65,7 @@
   box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
   padding: 8px;
   overflow: hidden;
-  z-index: 2200;
+  z-index: 9999;
   opacity: 0;
   max-height: 0;
   transform-origin: top left;
@@ -72,29 +85,36 @@
 }
 
 .custom-dropdown-item {
-  padding: 8px 14px;
+  padding: 0; /* link handles spacing */
   border-radius: 8px;
-  cursor: pointer;
   white-space: nowrap;
   font-size: 14px;
-  color: #0f172a;
+  transition: background 150ms ease;
 }
 
-.custom-dropdown-item:hover {
-  background: rgba(20,184,166,0.06);
+.custom-dropdown-item a,
+.custom-dropdown-item {
+  display: block;
+  padding: 8px 14px;
+  color: var(--text);
+  text-decoration: none;
+  cursor: pointer;
 }
 
-.right {
-  display: flex;
-  gap: 12px;
+.custom-dropdown-item:hover,
+.custom-dropdown-item a:hover {
+  background: rgba(0,0,0,0.03);
+  color: var(--primary);
 }
 
 .add {
-  background: var(--primary);
-  color: #000;
+  /* uses global button rules, just adjust padding */
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: #fff;
   border-radius: 8px;
   padding: 8px 14px;
   font-weight: 700;
+  cursor: pointer;
 }
 
 .login {
