@@ -13,10 +13,6 @@ variables:
   # Cesta k priečinku s npm cache (mimo pracovného adresára pre lepšiu stabilitu)
   npm_config_cache: $(Pipeline.Workspace)/.npm
 
-variables:
-  # Cesta k priečinku s npm cache (mimo pracovného adresára pre lepšiu stabilitu)
-  npm_config_cache: $(Pipeline.Workspace)/.npm
-
 steps:
 - task: NodeTool@0
   inputs:
