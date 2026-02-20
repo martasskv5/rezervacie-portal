@@ -36,6 +36,11 @@ steps:
     cacheHitVar: CACHE_RESTORED
   displayName: 'Cache pnpm store'
 
+- task: npmAuthenticate@0
+  inputs:
+    workingFile: '.npmrc'
+  displayName: 'Authenticate with Azure Artifacts'
+
 - script: |
     pnpm install
   displayName: 'Install dependencies'
