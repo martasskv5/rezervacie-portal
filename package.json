@@ -23,7 +23,7 @@
   "private": true,
   "packageManager": "pnpm@10.16.0",
   "dependencies": {
-    "@0z6sw/rezervacie-calendar": "^0.5.1",
+    "@0z6sw/rezervacie-calendar": "^0.5.6",
     "@angular/animations": "^21.0.5",
     "@angular/cdk": "21.0.0",
     "@angular/common": "^21.0.0",

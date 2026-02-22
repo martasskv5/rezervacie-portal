@@ -1,11 +1,12 @@
 /* Nebular theme globals */
 @use '@nebular/theme/styles/theming' as *;
 @use '@nebular/theme/styles/globals' as *;
+@use '@nebular/theme/styles/themes/default';
 
-@use '@0z6sw/rezervacie-calendar/styles' as *;
+@use '@0z6sw/rezervacie-calendar/styles' as calendar;
 
 @use 'themes' as *;
 
 @include nb-install() {
-	@include nb-theme-global();
+	@include nb-theme-global();	
 }
