@@ -1,0 +1,135 @@
+<div class="accommodation-detail" *ngIf="accommodation">
+  <!-- Gallery Section -->
+  <section class="gallery-section">
+    <div class="gallery-container">
+      <!-- Main Image -->
+      <div class="gallery-main">
+        <img [src]="getMainPhoto()" [alt]="accommodation.name" />
+      </div>
+
+      <!-- Thumbnails -->
+      <div class="gallery-thumbs">
+        <div *ngFor="let photo of getThumbPhotos()" class="thumb">
+          <img [src]="photo" [alt]="accommodation.name" />
+        </div>
+        <div *ngIf="getRemainingPhotos() > 0" class="thumb thumb-more">
+          <img [src]="getThumbPhotos()[getThumbPhotos().length - 1]" [alt]="accommodation.name" />
+          <div class="overlay">+ {{ getRemainingPhotos() }} fotos</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <section class="content-section">
+    <div class="content-wrapper">
+      <!-- Left Column -->
+      <div class="content-main">
+        <!-- Header -->
+        <div class="accommodation-header">
+          <h1>{{ accommodation.name }}</h1>
+          <div class="rating" *ngIf="accommodation.rating">
+            <span class="rating-value">{{ accommodation.rating }}</span>
+            <span class="rating-text">{{ accommodation.ratingText }}</span>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <p class="location">
+          📍 {{ accommodation.location }}
+        </p>
+
+        <!-- Amenities Grid -->
+        <div class="amenities-section">
+          <h3>Čo je súčasťou ubytovania</h3>
+          <div class="amenities-grid">
+            <div *ngIf="accommodation.beds" class="amenity-item">
+              <span class="amenity-icon">🛏️</span>
+              <span class="amenity-label">{{ accommodation.beds }} <span class="amenity-sublabel">{{ accommodation.beds === 1 ? 'posteľ' : 'postelí' }}</span></span>
+            </div>
+            <div *ngIf="accommodation.rooms" class="amenity-item">
+              <span class="amenity-icon">🏠</span>
+              <span class="amenity-label">{{ accommodation.rooms }} <span class="amenity-sublabel">{{ accommodation.rooms === 1 ? 'izba' : 'izieb' }}</span></span>
+            </div>
+            <div *ngIf="accommodation.bathrooms" class="amenity-item">
+              <span class="amenity-icon">🚿</span>
+              <span class="amenity-label">{{ accommodation.bathrooms }} <span class="amenity-sublabel">{{ accommodation.bathrooms === 1 ? 'kúpeľňa' : 'kúpeľne' }}</span></span>
+            </div>
+            <div *ngFor="let amenity of accommodation.amenities" class="amenity-item">
+              <span class="amenity-icon">✓</span>
+              <span class="amenity-label">{{ amenity }}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="description-section">
+          <h3>O ubytovaní</h3>
+          <p>{{ accommodation.description }}</p>
+        </div>
+      </div>
+
+      <!-- Right Column - Sticky Sidebar -->
+      <aside class="sidebar">
+        <div class="booking-card">
+          <!-- Price -->
+          <div class="price-section">
+            <p class="price-label">Od</p>
+            <p class="price-value">{{ accommodation.price }} €<span class="price-period">/noc</span></p>
+          </div>
+
+          <!-- Date Range & Guests -->
+          <div class="form-group">
+            <label for="check-in">Príchod</label>
+            <input type="date" id="check-in" class="form-input" />
+          </div>
+
+          <div class="form-group">
+            <label for="check-out">Odchod</label>
+            <input type="date" id="check-out" class="form-input" />
+          </div>
+
+          <div class="form-group">
+            <label for="guests">Počet hostí</label>
+            <select id="guests" class="form-input">
+              <option value="1">1 osoba</option>
+              <option value="2">2 osoby</option>
+              <option value="4">4 osoby</option>
+              <option value="6">6 osôb</option>
+              <option value="8">8 osôb alebo viac</option>
+            </select>
+          </div>
+
+          <!-- Total Price -->
+          <div class="total-price" *ngIf="accommodation">
+            <p class="total-label">Celkom</p>
+            <p class="total-value">{{ (accommodation.price || 0) * 3 }} €</p>
+            <p class="total-sublabel">za 3 noci</p>
+          </div>
+
+          <!-- CTA Button -->
+          <button class="btn btn-primary btn-block">Predbežne rezervovať</button>
+
+          <!-- Owner Info -->
+          <div class="owner-section">
+            <div class="owner-header">
+              <!-- <img src="https://source.unsplash.com/60x60/?avatar" alt="Majiteľ" class="owner-avatar" /> -->
+        <!-- <nb-icon icon="person-outline" size="xlarge"></nb-icon> -->
+              <div>
+                <p class="owner-name">Miriam Lukáčová</p>
+                <p class="owner-meta">Overený majiteľ • 5 rokov</p>
+              </div>
+            </div>
+
+            <button class="btn btn-secondary btn-block">Kontaktovať majiteľa</button>
+            <button class="btn btn-secondary btn-block">Zobraziť číslo</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<div *ngIf="!accommodation" class="no-accommodation">
+  <p>Ubytovanie sa nepodarilo nájsť.</p>
+</div>

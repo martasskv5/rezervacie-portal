@@ -1,0 +1,41 @@
+.places {
+  padding: 40px 24px;
+
+  h2 { margin-bottom: 18px; color: var(--text); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    align-items: center;
+  }
+
+  .card {
+    display:flex;
+    gap: 12px;
+    align-items: center;
+    background: transparent;
+
+    .circle {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex: 0 0 96px;
+      transition: transform 0.18s ease;
+
+      img { width:100%; height:100%; object-fit:cover; display:block; }
+    }
+
+    &:hover .circle { transform: scale(1.06); }
+
+    .info h3 { margin:0; font-size:16px; font-weight:800; color:var(--text); }
+    .info .count { color:#6b7280; font-size:13px }
+  }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .card { padding: 8px 0; }
+  }
+
+}

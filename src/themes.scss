@@ -12,3 +12,6 @@ $nb-themes: nb-register-theme(
     rezervacie-light,
     default
 );
+
+// Include Bootstrap Icons for use in the app
+@use 'bootstrap-icons/font/bootstrap-icons.scss';

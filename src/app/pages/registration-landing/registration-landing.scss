@@ -1,0 +1,102 @@
+.registration-landing {
+  padding: 48px 0;
+
+  .hero {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+  }
+
+  .left {
+    flex: 1 1 50%;
+
+    h1 {
+      margin: 0 0 20px 0;
+      font-size: 42px;
+      line-height: 1.05;
+      color: var(--text);
+    }
+
+    .benefits {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 28px 0;
+      display: grid;
+      gap: 16px;
+
+      li {
+        display: flex;
+        gap: 12px;
+        align-items: flex-start;
+
+        .icon {
+          flex: 0 0 28px;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+        }
+
+        strong { display:block; color:var(--text); }
+        .muted { color: var(--muted); font-size: 13px; }
+      }
+    }
+
+    .cta {
+      /* reuse global button gradient, override if necessary */
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+      border: none;
+      color: white;
+      padding: 14px 22px;
+      border-radius: 10px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,211,208,0.18);
+      transition: filter 150ms ease, transform 150ms ease;
+    }
+  }
+
+  .right {
+    flex: 1 1 50%;
+    position: relative;
+
+    .visual { position: relative; height: 320px; display:flex; align-items:center; justify-content:center; }
+
+    .blob {
+      position: absolute;
+      right: 0;
+      width: 420px;
+      height: 320px;
+      background: linear-gradient(180deg, rgba(11,197,188,0.12), rgba(6,182,212,0.08));
+      border-radius: 40% 60% 55% 45% / 50% 40% 60% 50%;
+      transform: translateX(20px) rotate(-6deg);
+      filter: blur(18px);
+      z-index: 0;
+    }
+
+    .device {
+      position: relative;
+      z-index: 1;
+      width: 260px;
+      height: 320px;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 10px 30px rgba(16,24,40,0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+    }
+
+    .screen { width:100%; }
+
+    .widget { background: white; border-radius: 12px; padding: 12px; box-shadow: 0 6px 18px rgba(16,24,40,0.06); margin-bottom:12px; }
+
+    .widget.reservations { display:flex; justify-content:space-between; align-items:center; }
+    .widget.reservations .label { color:var(--muted); font-size:13px }
+    .widget.reservations .value { font-size:20px; font-weight:700; color:#0f766e }
+
+    .widget.chart .label { color:var(--muted); font-size:13px; margin-bottom:8px }
+    .chart-rows { display:flex; flex-direction:column; gap:6px }
+    .bar { height:8px; border-radius:6px; background:linear-gradient(90deg,#34d399,#06b6d4); }
+  }
+}

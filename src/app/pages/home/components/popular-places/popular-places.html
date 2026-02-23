@@ -1,0 +1,15 @@
+<section class="places">
+  <h2>Najobľúbenejšie miesta</h2>
+
+  <div class="grid">
+    <div class="card" *ngFor="let p of places">
+      <div class="circle">
+        <img [src]="p.img || 'https://source.unsplash.com/400x400/?mountain,lake'" [alt]="p.name" />
+      </div>
+      <div class="info">
+        <h3>{{ p.name }}</h3>
+        <span class="count">{{ p.count }} možností</span>
+      </div>
+    </div>
+  </div>
+</section>
