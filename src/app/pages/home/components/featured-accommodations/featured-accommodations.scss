@@ -21,6 +21,10 @@
 		border: 1px solid rgba(15,23,42,0.04);
 		box-shadow: 0 6px 18px rgba(15,23,42,0.04);
 		transition: transform 0.18s ease, box-shadow 0.18s ease;
+		display: block;
+		text-decoration: none;
+		color: inherit;
+		cursor: pointer;
 
 		&:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(15,23,42,0.08); }
 
