@@ -1,9 +1,9 @@
-import { Component, Input, OnChanges, OnInit, SimpleChanges } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit, SimpleChanges, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { Observable } from 'rxjs';
-import { Accommodation } from '../../../../shared/models/accommodation-type';
-import { SearchParams } from '../../../../shared/models/search-params';
-import { AccommodationService } from '../../../../shared/services/accommodation.service';
+import { Accommodation } from '@shared/models/accommodation-type';
+import { SearchParams } from '@shared/models/search-params';
+import { AccommodationService } from '@shared/services/accommodation.service';
 
 
 
@@ -11,17 +11,17 @@ import { AccommodationService } from '../../../../shared/services/accommodation.
 
 @Component({
   selector: 'app-featured-accommodations',
-  standalone: true,
   imports: [CommonModule],
   templateUrl: 'featured-accommodations.html',
-  styleUrls: ['./featured-accommodations.scss']
+  styleUrls: ['./featured-accommodations.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class FeaturedAccommodationsComponent implements OnInit, OnChanges {
   @Input() filters?: SearchParams | null;
 
-  accommodations$!: Observable<Accommodation[]>;
+  private readonly svc = inject(AccommodationService);
 
-  constructor(private svc: AccommodationService) {}
+  accommodations$!: Observable<Accommodation[]>;
 
   ngOnInit(): void {
     this.load();

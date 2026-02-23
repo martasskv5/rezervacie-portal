@@ -1,7 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Observable, of } from 'rxjs';
-import { Accommodation, AccommodationType } from '../models/accommodation-type';
-import { SearchParams } from '../models/search-params';
+import { Accommodation, AccommodationType } from '@shared/models/accommodation-type';
+import { SearchParams } from '@shared/models/search-params';
 
 @Injectable({ providedIn: 'root' })
 export class AccommodationService {

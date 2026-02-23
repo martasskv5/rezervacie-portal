@@ -1,5 +1,5 @@
 import { Component, EventEmitter, Output } from '@angular/core';
-import { AccommodationType } from '../../../../shared/models/accommodation-type';
+import { AccommodationType } from '@shared/models/accommodation-type';
 
 @Component({
   selector: 'app-hero-search',

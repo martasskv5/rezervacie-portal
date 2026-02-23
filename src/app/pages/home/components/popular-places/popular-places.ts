@@ -12,8 +12,8 @@ export class PopularPlacesComponent {
 
   allPlaces = [
     { name: 'Štúrovo', count: 73, img: '', type: 'hotel' },
-    { name: 'Demänovská Dolina', count: 77, img: '/assets/demanovska.jpg', type: 'chata' },
-    { name: 'Donovaly', count: 55, img: '/assets/donovaly.jpg', type: 'hotel' }
+    { name: 'Demänovská Dolina', count: 77, img: 'demanovska.jpg', type: 'chata' },
+    { name: 'Donovaly', count: 55, img: 'donovaly.jpg', type: 'hotel' }
   ];
 
   places = [...this.allPlaces];
