@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, Input, OnChanges, OnInit, SimpleChanges, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 import { Observable } from 'rxjs';
 import { Accommodation } from '@shared/models/accommodation-type';
 import { SearchParams } from '@shared/models/search-params';
@@ -11,7 +12,8 @@ import { AccommodationService } from '@shared/services/accommodation.service';
 
 @Component({
   selector: 'app-featured-accommodations',
-  imports: [CommonModule],
+  standalone: true,
+  imports: [CommonModule, RouterModule],
   templateUrl: 'featured-accommodations.html',
   styleUrls: ['./featured-accommodations.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush

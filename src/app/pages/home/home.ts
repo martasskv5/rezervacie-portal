@@ -4,11 +4,13 @@ import { PopularPlacesComponent } from './components/popular-places/popular-plac
 import { HeroSearchComponent } from './components/hero-search/hero-search';
 import { FeaturedAccommodationsComponent } from './components/featured-accommodations/featured-accommodations';
 
+import { NbLayoutModule } from '@nebular/theme';
+
 @Component({
   standalone: true,
   templateUrl: './home.html',
   styleUrls: ['./home.scss'],
-  imports: [PopularPlacesComponent, HeroSearchComponent, FeaturedAccommodationsComponent] 
+  imports: [PopularPlacesComponent, HeroSearchComponent, FeaturedAccommodationsComponent, NbLayoutModule] 
 })
 export class HomeComponent {
 
