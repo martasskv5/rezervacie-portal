@@ -14,7 +14,7 @@ export const routes: Routes = [
         component: HomeComponent
       },
       {
-        path: 'ubytovanie/:id',
+        path: 'ubytovanie/:slug',
         component: AccommodationDetailComponent
       },
       {
