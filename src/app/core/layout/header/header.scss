@@ -1,138 +1,201 @@
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 14px 32px;
-  background: #ffffff;
-  box-shadow: 0 2px 6px rgba(0,0,0,0.04);
-}
+@use '@nebular/theme/styles/theming' as *;
 
-.left {
-  display: flex;
-  align-items: center;
-  gap: 32px;
-}
+@include nb-install-component() {
+  .header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    padding: 0 20px;
+    background-color: nb-theme(background-basic-color-1) !important;
+    box-shadow: none !important; // Odstráni tieň pod celým headrom
+    border: none !important;
+    z-index: 1000;
+    min-height: 80px;
+  }
 
-.logo {
-  font-weight: 800;
-  color: var(--text);
-  line-height: 1;
-  font-family: 'Roboto', sans-serif;
-}
+  .no-shadow {
+    box-shadow: none !important;
+  }
 
-/* Logo link styling: remove underline and use pointer */
-.logo[routerLink],
-.logo {
-  text-decoration: none;
-  cursor: pointer;
-  display: inline-block;
-}
+  .left {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    flex: 1;
+    background-color: transparent !important;
+  }
 
-.logo img {
-  display: block;
-  max-height: 50px;
-  width: auto;
-  object-fit: contain;
-}
+  .logo img {
+    display: block;
+    max-height: 50px;
+    width: auto;
+    object-fit: contain;
+  }
 
-.menu {
-  display: flex;
-  gap: 20px;
+  .menu {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: transparent !important;
+  }
 
-  a {
+  .menu-item {
+    display: inline-flex;
+    align-items: center;
+    position: relative;
+    background-color: transparent !important;
+    padding: 0 !important;
+    box-shadow: none !important; // Odstráni rámčeky z obrázka e7fe12.png
+    border: none !important;
+  }
+
+  .menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 14px;
     cursor: pointer;
-    color: var(--text);
-    transition: color 150ms ease;
+    color: nb-theme(text-basic-color);
+    text-decoration: none;
+    border: 0;
+    background: transparent !important;
+    padding: 10px 12px !important;
+    border-radius: 999px;
+    line-height: 1.2;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(72, 209, 204, 0.12) !important;
+      color: #0f766e;
+      outline: none;
+    }
   }
 
-  a:hover {
-    color: var(--primary-dark);
+  .menu-item.open .menu-trigger {
+    background: rgba(72, 209, 204, 0.16) !important;
+    color: #0f766e;
+  }
+
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 220px;
+    padding: 8px;
+    background: nb-theme(background-basic-color-1) !important;
+    border-radius: 16px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12) !important;
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  }
+
+  .menu-item.open .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+
+  .right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background-color: transparent !important;
+  }
+
+  // Vlastné mentolové tlačidlo
+  .btn-mentol {
+    background-color: #48d1cc !important;
+    border-color: #48d1cc !important;
+    color: white !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    border-radius: 4px !important;
+
+    &:hover {
+      background-color: #3ebbb6 !important;
+      border-color: #3ebbb6 !important;
+      cursor: pointer;
+    }
+  }
+
+  // Login tlačidlo
+  .btn-login {
+    color: #000000 !important;
+    background: transparent !important;
+    border: none !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+    font-size: 12px;
+
+    &:hover {
+      color: #48d1cc !important;
+      background: transparent !important;
+      cursor: pointer;
+    }
   }
 }
 
-/* Dropdown styles for header */
-.menu-item {
-  position: relative; /* parent for absolute dropdown */
+:host ::ng-deep .custom-dropdown-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
 }
 
-.menu-item .dropdown {
-  position: absolute;
-  left: 0;
-  top: calc(100% + 8px);
-  background: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
-  padding: 8px;
-  overflow: hidden;
-  z-index: 9999;
-  opacity: 0;
-  max-height: 0;
-  transform-origin: top left;
-  transition: opacity 200ms ease, max-height 260ms ease, transform 200ms ease;
+:host ::ng-deep .custom-dropdown-item {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:host ::ng-deep .custom-dropdown-link {
   display: block;
-}
-
-.menu-item.open .dropdown {
-  opacity: 1;
-  max-height: 420px;
-}
-
-.custom-dropdown-list {
-  list-style: none;
-  margin: 0;
-  padding: 6px 0;
-}
-
-.custom-dropdown-item {
-  padding: 0; /* link handles spacing */
-  border-radius: 8px;
-  white-space: nowrap;
-  font-size: 14px;
-  transition: background 150ms ease;
-}
-
-.custom-dropdown-item a,
-.custom-dropdown-item {
-  display: block;
-  padding: 8px 14px;
-  color: var(--text);
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.custom-dropdown-item:hover,
-.custom-dropdown-item a:hover {
-  background: rgba(0,0,0,0.03);
-  color: var(--primary);
-}
-
-.add {
-  /* uses global button rules, just adjust padding */
-  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-  color: #fff;
-  border-radius: 8px;
-  padding: 8px 14px;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.login {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 18px;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
   border-radius: 10px;
   background: transparent;
-  color: var(--text);
-  font-weight: 600;
-  text-decoration: none;
+  color: nb-theme(text-basic-color);
+  text-align: left;
   cursor: pointer;
-  border: 1px solid rgba(15,23,42,0.06);
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(72, 209, 204, 0.12);
+    color: #0f766e;
+    outline: none;
+  }
 }
 
-.login:hover { background: rgba(0,0,0,0.02); }
 
+// Vlastné čierne prihlasovacie tlačidlo
+.btn-login {
+  color: #000000 !important; // Čierne písmo
+  background: transparent !important;
+  border: none !important;
+  font-weight: 800 !important;
+  font-size: 12px !important;
+  box-shadow: none !important;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.05) !important;
+  }
+}
 
 @media (max-width: 900px) {
   .menu {

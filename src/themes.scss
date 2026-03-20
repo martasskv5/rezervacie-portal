@@ -6,12 +6,27 @@ $nb-enable-css-custom-properties: true;
 
 $nb-themes: nb-register-theme(
     (
-        header-padding: 0.5rem,
-        header-height: 2.5rem,
+        header-shadow: none,
+        shadow: none,
+        card-shadow: none,
+        header-border-width: 0,
+        outline-width: 0,
+        
+        // Tyrkysová ako primárna farba - všetky odtiene
+        color-primary-100: #e8f8f7,
+        color-primary-200: #c8eeec,
+        color-primary-300: #a8e5e1,
+        color-primary-400: #88dcd6,
+        color-primary-500: #48d1cc,
+        color-primary-600: #3ebbb6,
+        color-primary-700: #36a5a1,
+        color-primary-800: #2a8681,
+        color-primary-900: #1e6561,
+
+        header-text-color: #222b45,
     ),
     rezervacie-light,
     default
 );
 
-// Include Bootstrap Icons for use in the app
 @use 'bootstrap-icons/font/bootstrap-icons.scss';

@@ -1,10 +1,11 @@
 import { Component, AfterViewInit, OnDestroy } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { NbButtonModule } from '@nebular/theme';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterModule],
+  imports: [RouterModule, NbButtonModule],
   templateUrl: './header.html',
   styleUrls: ['./header.scss']
 })
@@ -46,7 +47,15 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
       configs[key].forEach(label => {
         const li = document.createElement('li');
         li.className = 'custom-dropdown-item';
-        li.textContent = label;
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'custom-dropdown-link';
+        button.textContent = label;
+        button.addEventListener('click', (ev) => {
+          ev.stopPropagation();
+          this.closeDropdown(item);
+        });
+        li.appendChild(button);
         ul.appendChild(li);
       });
       dropdown.appendChild(ul);
@@ -54,11 +63,11 @@ export class HeaderComponent implements AfterViewInit, OnDestroy {
       // Ensure parent positioning
       item.style.position = item.style.position || 'relative';
 
-      const anchor = item.querySelector('a');
-      if (!anchor) return;
+      const trigger = item.querySelector('.menu-trigger');
+      if (!(trigger instanceof HTMLButtonElement)) return;
 
       // Click toggles
-      anchor.addEventListener('click', (ev) => {
+      trigger.addEventListener('click', (ev) => {
         ev.stopPropagation();
         this.toggleDropdown(item);
       });

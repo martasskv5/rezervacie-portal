@@ -4,16 +4,16 @@
     <div class="gallery-container">
       <!-- Main Image -->
       <div class="gallery-main">
-        <img [src]="getMainPhoto()" [alt]="accommodation.title" />
+        <img [src]="getMainPhoto()" [alt]="accommodation()?.title" />
       </div>
 
       <!-- Thumbnails -->
       <div class="gallery-thumbs">
-        <div *ngFor="let photo of getThumbPhotos()" class="thumb">
-          <img [src]="photo" [alt]="accommodation.title" />
+        <div *ngFor="let photo of images()" class="thumb">
+          <img [src]="photo.imageUrl" [alt]="accommodation()?.title" />
         </div>
         <div *ngIf="getRemainingPhotos() > 0" class="thumb thumb-more">
-          <img [src]="getThumbPhotos()[getThumbPhotos().length - 1]" [alt]="accommodation.title" />
+          <img [src]="getThumbPhotos()[getThumbPhotos().length - 1]" [alt]="accommodation()?.title" />
           <div class="overlay">+ {{ getRemainingPhotos() }} fotos</div>
         </div>
       </div>
@@ -27,45 +27,37 @@
       <div class="content-main">
         <!-- Header -->
         <div class="accommodation-header">
-          <h1>{{ accommodation.title }}</h1>
-          <!-- <div class="rating" *ngIf="accommodation.rating">
-            <span class="rating-value">{{ accommodation.rating }}</span>
-            <span class="rating-text">{{ accommodation.ratingText }}</span>
+          <h1>{{ accommodation()?.title }}</h1>
+          <!-- <div class="rating" *ngIf="accommodation()?.rating">
+            <span class="rating-value">{{ accommodation()?.rating }}</span>
+            <span class="rating-text">{{ accommodation()?.ratingText }}</span>
           </div> -->
         </div>
 
         <!-- Location -->
         <p class="location">
-          📍 {{ accommodation.address }}
+          📍 {{ accommodation()?.address }}
         </p>
 
         <!-- Amenities Grid -->
         <div class="amenities-section">
           <h3>Čo je súčasťou ubytovania</h3>
           <div class="amenities-grid">
-            <!-- <div *ngIf="accommodation.beds" class="amenity-item">
-              <span class="amenity-icon">🛏️</span>
-              <span class="amenity-label">{{ accommodation.beds }} <span class="amenity-sublabel">{{ accommodation.beds === 1 ? 'posteľ' : 'postelí' }}</span></span>
+            @for (amenity of amenities() ?? []; track $index)
+            {
+            <div class="amenity-item">
+              <!-- <img [src]="getAmenityIcon(amenity)" [alt]="amenity.name" class="amenity-icon" /> -->
+              <nb-icon [icon]="amenity.iconSlug" size="medium" [pack]="amenity.iconPack"></nb-icon>
+              <span>{{ amenity.name }}</span>
             </div>
-            <div *ngIf="accommodation.rooms" class="amenity-item">
-              <span class="amenity-icon">🏠</span>
-              <span class="amenity-label">{{ accommodation.rooms }} <span class="amenity-sublabel">{{ accommodation.rooms === 1 ? 'izba' : 'izieb' }}</span></span>
-            </div>
-            <div *ngIf="accommodation.bathrooms" class="amenity-item">
-              <span class="amenity-icon">🚿</span>
-              <span class="amenity-label">{{ accommodation.bathrooms }} <span class="amenity-sublabel">{{ accommodation.bathrooms === 1 ? 'kúpeľňa' : 'kúpeľne' }}</span></span>
-            </div>
-            <div *ngFor="let amenity of accommodation.amenities" class="amenity-item">
-              <span class="amenity-icon">✓</span>
-              <span class="amenity-label">{{ amenity }}</span>
-            </div> -->
+            }
           </div>
         </div>
 
         <!-- Description -->
         <div class="description-section">
           <h3>O ubytovaní</h3>
-          <p>{{ accommodation.description }}</p>
+          <p>{{ accommodation()?.description }}</p>
         </div>
       </div>
 
@@ -75,7 +67,7 @@
           <!-- Price -->
           <div class="price-section">
             <p class="price-label">Od</p>
-            <p class="price-value">{{ accommodation.pricePerNight }} €<span class="price-period">/noc</span></p>
+            <p class="price-value">{{ accommodation()?.pricePerNight }} €<span class="price-period">/noc</span></p>
           </div>
 
           <!-- Date Range & Guests -->
@@ -103,7 +95,7 @@
           <!-- Total Price -->
           <div class="total-price" *ngIf="accommodation">
             <p class="total-label">Celkom</p>
-            <p class="total-value">{{ (accommodation.pricePerNight || 0) * 3 }} €</p>
+            <p class="total-value">{{ (accommodation()?.pricePerNight || 0) * 3 }} €</p>
             <p class="total-sublabel">za 3 noci</p>
           </div>
 
@@ -114,7 +106,7 @@
           <div class="owner-section">
             <div class="owner-header">
               <!-- <img src="https://source.unsplash.com/60x60/?avatar" alt="Majiteľ" class="owner-avatar" /> -->
-        <!-- <nb-icon icon="person-outline" size="xlarge"></nb-icon> -->
+              <!-- <nb-icon icon="person-outline" size="xlarge"></nb-icon> -->
               <div>
                 <p class="owner-name">Miriam Lukáčová</p>
                 <p class="owner-meta">Overený majiteľ • 5 rokov</p>

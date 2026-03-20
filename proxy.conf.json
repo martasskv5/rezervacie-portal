@@ -14,5 +14,13 @@
     "pathRewrite": {
       "^/api": ""
     }
+  },
+  "/images": {
+    "target": "https://rezervacie.tail180835.ts.net/images/",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/images": ""
+    }
   }
 }
