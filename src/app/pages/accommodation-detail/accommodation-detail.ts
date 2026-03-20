@@ -1,4 +1,4 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, OnInit, inject, signal, WritableSignal } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
@@ -7,6 +7,8 @@ import { NbIconModule } from '@nebular/theme';
 
 import { Api } from '@core/api/api.service';
 import { GetProperty } from '@shared/models/GetProperty';
+import { GetImages } from '@shared/models/GetImages';
+import { GetAminities } from '@shared/models/GetAminities';
 
 @Component({
     selector: 'app-accommodation-detail',
@@ -17,7 +19,9 @@ import { GetProperty } from '@shared/models/GetProperty';
 })
 export class AccommodationDetailComponent implements OnInit {
     //   accommodation: Accommodation | null = null;
-    accommodation: GetProperty | null = null;
+    accommodation: WritableSignal<GetProperty | null> = signal(null);
+    images: WritableSignal<GetImages[] | null> = signal(null);
+    amenities: WritableSignal<GetAminities[] | null> = signal(null);
     slug: string | null = null;
 
     private api = inject(Api);
@@ -76,10 +80,28 @@ export class AccommodationDetailComponent implements OnInit {
                 this.api.getProperty(this.slug).subscribe({
                     next: (data) => {
                         console.log('Fetched property data:', data);
-                        this.accommodation = data;
+                        this.accommodation.set(data);
                     },
                     error: (err) => {
                         console.error('Error fetching property:', err);
+                    }
+                });
+                this.api.getImages(this.slug).subscribe({
+                    next: (data) => {
+                        console.log('Fetched images data:', data);
+                        this.images.set(data);
+                    },
+                    error: (err) => {
+                        console.error('Error fetching images:', err);
+                    }
+                });
+                this.api.getAminities(this.slug).subscribe({
+                    next: (data) => {
+                        console.log('Fetched amenities data:', data);
+                        this.amenities.set(data);
+                    },
+                    error: (err) => {
+                        console.error('Error fetching amenities:', err);
                     }
                 });
             }
