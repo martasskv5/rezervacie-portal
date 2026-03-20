@@ -18,6 +18,10 @@
     min-height: 80px;
   }
 
+  .no-shadow {
+    box-shadow: none !important;
+  }
+
   .left {
     display: flex;
     align-items: center;
@@ -35,6 +39,7 @@
 
   .menu {
     display: flex;
+    align-items: center;
     gap: 20px;
     list-style: none;
     padding: 0;
@@ -43,6 +48,8 @@
   }
 
   .menu-item {
+    display: inline-flex;
+    align-items: center;
     position: relative;
     background-color: transparent !important;
     padding: 0 !important;
@@ -50,13 +57,56 @@
     border: none !important;
   }
 
-  .menu-item a {
+  .menu-trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     font-size: 14px;
     cursor: pointer;
     color: nb-theme(text-basic-color);
     text-decoration: none;
+    border: 0;
     background: transparent !important;
-    padding: 8px 0 !important;
+    padding: 10px 12px !important;
+    border-radius: 999px;
+    line-height: 1.2;
+    transition: background-color 0.2s ease, color 0.2s ease;
+
+    &:hover,
+    &:focus-visible {
+      background: rgba(72, 209, 204, 0.12) !important;
+      color: #0f766e;
+      outline: none;
+    }
+  }
+
+  .menu-item.open .menu-trigger {
+    background: rgba(72, 209, 204, 0.16) !important;
+    color: #0f766e;
+  }
+
+  .dropdown {
+    position: absolute;
+    top: calc(100% + 10px);
+    left: 0;
+    min-width: 220px;
+    padding: 8px;
+    background: nb-theme(background-basic-color-1) !important;
+    border-radius: 16px;
+    box-shadow: 0 14px 32px rgba(15, 23, 42, 0.12) !important;
+    z-index: 1001;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-6px);
+    pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+  }
+
+  .menu-item.open .dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: auto;
   }
 
   .right {
@@ -96,6 +146,39 @@
       background: transparent !important;
       cursor: pointer;
     }
+  }
+}
+
+:host ::ng-deep .custom-dropdown-list {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:host ::ng-deep .custom-dropdown-item {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+:host ::ng-deep .custom-dropdown-link {
+  display: block;
+  width: 100%;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: nb-theme(text-basic-color);
+  text-align: left;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, color 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    background: rgba(72, 209, 204, 0.12);
+    color: #0f766e;
+    outline: none;
   }
 }
 

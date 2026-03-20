@@ -113,8 +113,8 @@ export class AccommodationDetailComponent implements OnInit {
     }
 
     getMainPhoto(): string {
-        const photos = this.getGalleyPhotos();
-        return photos[0] || 'https://source.unsplash.com/1200x600/?accommodation';
+        const primaryPhoto = this.images()?.filter(img => img.isPrimary)[0];
+        return primaryPhoto ? primaryPhoto.imageUrl : 'https://source.unsplash.com/1200x600/?accommodation';
     }
 
     getThumbPhotos(): string[] {
