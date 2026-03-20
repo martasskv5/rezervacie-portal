@@ -1,6 +1,12 @@
-main {
-  min-height: 100vh;
-  background: #ffffff;
-  
-  
+@use '@nebular/theme/styles/theming' as *;
+
+@include nb-install-component() {
+  nb-layout {
+    margin-top: 90px;
+  }
+
+  main {
+    min-height: 100vh;
+    background: #ffffff;
+  }
 }

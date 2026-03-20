@@ -1,9 +1,11 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, inject } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 import { Accommodation } from '@shared/models/accommodation-type';
 import { NbIconModule } from '@nebular/theme';
+
+import { ApiService } from '@core/api/api.service';
 
 @Component({
   selector: 'app-accommodation-detail',
@@ -13,6 +15,9 @@ import { NbIconModule } from '@nebular/theme';
   styleUrls: ['./accommodation-detail.scss']
 })
 export class AccommodationDetailComponent implements OnInit {
+  private apiService = inject(ApiService);
+
+
   accommodation: Accommodation | null = null;
   id: string | null = null;
 
@@ -87,6 +92,10 @@ export class AccommodationDetailComponent implements OnInit {
           };
         }
       }
+    });
+
+    this.apiService.getProperty('chalupa-chotar').subscribe(property => {
+      console.log('Fetched property:', property);
     });
   }
 

@@ -1,10 +1,11 @@
 import { Component, AfterViewInit, OnDestroy } from '@angular/core';
 import { RouterModule } from '@angular/router';
+import { NbButtonModule } from '@nebular/theme';
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterModule],
+  imports: [RouterModule, NbButtonModule],
   templateUrl: './header.html',
   styleUrls: ['./header.scss']
 })
