@@ -10,6 +10,9 @@
   "/api": {
     "target": "https://rezervacie.tail180835.ts.net/api/",
     "secure": false,
-    "changeOrigin": true
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api": ""
+    }
   }
 }
