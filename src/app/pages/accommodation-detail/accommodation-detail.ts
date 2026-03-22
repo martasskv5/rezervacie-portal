@@ -1,24 +1,23 @@
-import { Component, OnInit, inject, signal, WritableSignal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { Accommodation } from '@shared/models/accommodation-type';
+import { Component, OnInit, WritableSignal, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { NbIconModule } from '@nebular/theme';
 
 import { Api } from '@core/api/api.service';
-import { GetProperty } from '@shared/models/GetProperty';
-import { GetImages } from '@shared/models/GetImages';
 import { GetAminities } from '@shared/models/GetAminities';
+import { GetImages } from '@shared/models/GetImages';
+import { GetProperty } from '@shared/models/GetProperty';
+import { Accommodation } from '@shared/models/accommodation-type';
+import { TranslatePipe } from '@shared/i18n/translate.pipe';
 
 @Component({
     selector: 'app-accommodation-detail',
     standalone: true,
-    imports: [CommonModule, RouterModule, NbIconModule],
+    imports: [CommonModule, RouterModule, NbIconModule, TranslatePipe],
     templateUrl: './accommodation-detail.html',
     styleUrls: ['./accommodation-detail.scss']
 })
 export class AccommodationDetailComponent implements OnInit {
-    //   accommodation: Accommodation | null = null;
     accommodation: WritableSignal<GetProperty | null> = signal(null);
     images: WritableSignal<GetImages[] | null> = signal(null);
     amenities: WritableSignal<GetAminities[] | null> = signal(null);
@@ -26,7 +25,6 @@ export class AccommodationDetailComponent implements OnInit {
 
     private api = inject(Api);
 
-    // Mock data for demo
     mockAccommodations: Record<string, Accommodation> = {
         '1': {
             id: '1',
@@ -62,7 +60,7 @@ export class AccommodationDetailComponent implements OnInit {
             beds: 4,
             rooms: 2,
             bathrooms: 1,
-            amenities: ['WiFi', 'Kuchyňa', 'Klimatizácia', 'Parkovaní', 'TV'],
+            amenities: ['WiFi', 'Kuchyňa', 'Klimatizácia', 'Parkovanie', 'TV'],
             photos: [
                 'https://source.unsplash.com/1200x600/?apartment,forest',
                 'https://source.unsplash.com/600x400/?living-room,modern',
@@ -78,31 +76,16 @@ export class AccommodationDetailComponent implements OnInit {
             this.slug = params.get('slug');
             if (this.slug) {
                 this.api.getProperty(this.slug).subscribe({
-                    next: (data) => {
-                        console.log('Fetched property data:', data);
-                        this.accommodation.set(data);
-                    },
-                    error: (err) => {
-                        console.error('Error fetching property:', err);
-                    }
+                    next: (data) => this.accommodation.set(data),
+                    error: (err) => console.error('Error fetching property:', err)
                 });
                 this.api.getImages(this.slug).subscribe({
-                    next: (data) => {
-                        console.log('Fetched images data:', data);
-                        this.images.set(data);
-                    },
-                    error: (err) => {
-                        console.error('Error fetching images:', err);
-                    }
+                    next: (data) => this.images.set(data),
+                    error: (err) => console.error('Error fetching images:', err)
                 });
                 this.api.getAminities(this.slug).subscribe({
-                    next: (data) => {
-                        console.log('Fetched amenities data:', data);
-                        this.amenities.set(data);
-                    },
-                    error: (err) => {
-                        console.error('Error fetching amenities:', err);
-                    }
+                    next: (data) => this.amenities.set(data),
+                    error: (err) => console.error('Error fetching amenities:', err)
                 });
             }
         });

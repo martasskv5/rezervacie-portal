@@ -2,27 +2,27 @@
   <div class="container footer-inner">
     <div class="col logo-col">
       <a routerLink="/" class="footer-logo"><img src="/logo.jpg" alt="Logo"></a>
-      <p class="desc">Najlepšie ubytovanie na Slovensku a v Česku</p>
+      <p class="desc">{{ 'footer.description' | translate }}</p>
     </div>
 
     <div class="col nav-col">
-      <h4>Navigácia</h4>
+      <h4>{{ 'footer.navigation' | translate }}</h4>
       <ul>
-        <li><a routerLink="/">Domov</a></li>
-        <li><a routerLink="/search?event=silvester">Silvester</a></li>
-        <li><a routerLink="/search?region=slovensko">Slovensko</a></li>
-        <li><a routerLink="/search?region=cesko">Česko</a></li>
+        <li><a routerLink="/">{{ 'footer.home' | translate }}</a></li>
+        <li><a routerLink="/search?event=silvester">{{ 'menu.stay.newYear' | translate }}</a></li>
+        <li><a routerLink="/search?region=slovensko">{{ 'header.slovakia' | translate }}</a></li>
+        <li><a routerLink="/search?region=cesko">{{ 'header.czechia' | translate }}</a></li>
       </ul>
     </div>
 
     <div class="col owners-col">
-      <h4>Pre majiteľov</h4>
-      <button class="cta" routerLink="/registracia">Pridajte si ubytovanie</button>
-      <div class="owner-links"><a routerLink="/registracia">Registrácia</a></div>
+      <h4>{{ 'footer.owners' | translate }}</h4>
+      <button class="cta" routerLink="/registracia">{{ 'header.addAccommodation' | translate }}</button>
+      <div class="owner-links"><a routerLink="/registracia">{{ 'footer.registration' | translate }}</a></div>
     </div>
 
     <div class="col social-col">
-      <h4>Sledujte nás</h4>
+      <h4>{{ 'footer.followUs' | translate }}</h4>
       <div class="socials">
         <a href="#" aria-label="Facebook" class="social-icon facebook">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M22 12.07C22 6.48 17.52 2 11.93 2S2 6.48 2 12.07c0 5 3.66 9.13 8.44 9.93v-7.03H8.08v-2.9h2.36V9.41c0-2.33 1.38-3.62 3.5-3.62. 0 0 2.03 0 2.03 0v2.24h-1.15c-1.13 0-1.48.7-1.48 1.42v1.68h2.52l-.4 2.9h-2.12V22c4.78-.8 8.44-4.93 8.44-9.93z"/></svg>
