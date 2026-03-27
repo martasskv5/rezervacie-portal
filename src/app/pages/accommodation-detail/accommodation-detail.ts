@@ -10,10 +10,12 @@ import { GetProperty } from '@shared/models/GetProperty';
 import { Accommodation } from '@shared/models/accommodation-type';
 import { TranslatePipe } from '@shared/i18n/translate.pipe';
 
+import { RezervacieCalendarComponent } from '@0z6sw/rezervacie-calendar';
+
 @Component({
     selector: 'app-accommodation-detail',
     standalone: true,
-    imports: [CommonModule, RouterModule, NbIconModule, TranslatePipe],
+    imports: [CommonModule, RouterModule, NbIconModule, TranslatePipe, RezervacieCalendarComponent],
     templateUrl: './accommodation-detail.html',
     styleUrls: ['./accommodation-detail.scss']
 })
@@ -22,7 +24,7 @@ export class AccommodationDetailComponent implements OnInit {
     images: WritableSignal<GetImages[] | null> = signal(null);
     amenities: WritableSignal<GetAminities[] | null> = signal(null);
     lightboxIndex = signal<number | null>(null);
-    slug: string | null = null;
+    slug: string | null = "demo";
 
     private api = inject(Api);
 
