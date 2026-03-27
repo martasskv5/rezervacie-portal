@@ -1,48 +1,57 @@
-import { Injectable } from '@angular/core';
-import { Observable, of } from 'rxjs';
-import { Accommodation, AccommodationType } from '@shared/models/accommodation-type';
+import { Injectable, inject } from '@angular/core';
+import { Observable, forkJoin, of } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
+
+import { Api } from '@core/api/api.service';
+import { Accommodation } from '@shared/models/accommodation-type';
+import { GetImages } from '@shared/models/GetImages';
+import { GetProperty } from '@shared/models/GetProperty';
 import { SearchParams } from '@shared/models/search-params';
 
 @Injectable({ providedIn: 'root' })
 export class AccommodationService {
-  constructor() {}
+  private readonly api = inject(Api);
 
   search(params: SearchParams): Observable<Accommodation[]> {
-    // TODO: implement actual API call; return mock empty array for now
+    void params;
     return of([]);
   }
 
   getFeaturedAccommodations(): Observable<Accommodation[]> {
-    // Return some mocked featured accommodations so UI renders nicely.
-    const items: Accommodation[] = [
-      {
-        id: 1,
-        type: 'chata',
-        name: 'Chata pri lese',
-        img: 'https://source.unsplash.com/800x533/?cabin,forest',
-        location: 'Liptov',
-        priceFrom: 45,
-        badge: 'TOP'
-      },
-      {
-        id: 2,
-        type: 'hotel',
-        name: 'Hotel Panorama',
-        img: 'https://source.unsplash.com/800x533/?hotel,mountain',
-        location: 'Vysoké Tatry',
-        priceFrom: 60,
-        badge: 'Akcia'
-      },
-      {
-        id: 3,
-        type: 'apartman',
-        name: 'Apartmán pri jazere',
-        img: 'https://source.unsplash.com/800x533/?lake,cabin',
-        location: 'Donovaly',
-        priceFrom: 35
-      }
-    ];
+    return forkJoin({
+      property: this.api.getProperty('chalupa-chotar'),
+      images: this.api.getImages('chalupa-chotar').pipe(catchError(() => of([] as GetImages[]))),
+    }).pipe(
+      map(({ property, images }) => [this.mapPropertyToAccommodation(property, images)]),
+      catchError(() => of([this.getFallbackChotar()]))
+    );
+  }
 
-    return of(items);
+  private mapPropertyToAccommodation(property: GetProperty, images: GetImages[] = []): Accommodation {
+    const primaryImage = images.find((image) => image.isPrimary)?.imageUrl ?? images[0]?.imageUrl;
+
+    return {
+      id: property.slug || property.id,
+      type: 'chata',
+      name: property.title || 'Chalupa Chotar',
+      img: primaryImage || 'https://source.unsplash.com/800x533/?cabin,mountain',
+      location: property.address || property.city || 'Slovensko',
+      city: property.city,
+      priceFrom: property.pricePerNight,
+      badge: property.isActive ? 'TOP' : undefined,
+      description: property.description,
+    };
+  }
+
+  private getFallbackChotar(): Accommodation {
+    return {
+      id: 'chalupa-chotar',
+      type: 'chata',
+      name: 'Chalupa Chotar',
+      img: 'https://source.unsplash.com/800x533/?cabin,mountain',
+      location: 'Slovensko',
+      priceFrom: 45,
+      badge: 'TOP',
+    };
   }
 }

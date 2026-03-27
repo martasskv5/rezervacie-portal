@@ -211,7 +211,7 @@
 
 /* Content Section */
 .content-section {
-  max-width: 1200px;
+  max-width: 1440px;
   margin: 0 auto;
   padding: 2rem 1rem;
   display: flex;
@@ -231,6 +231,7 @@
   display: flex;
   gap: 2rem;
   width: 100%;
+  align-items: flex-start;
 
   @media (max-width: 900px) {
     flex-direction: column;
@@ -390,9 +391,144 @@
   }
 }
 
+.calendar-section {
+  margin-bottom: 2.5rem;
+  width: 100%;
+}
+
+.calendar-header {
+  margin-bottom: 1rem;
+
+  h3 {
+    margin: 0 0 0.5rem;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.98rem;
+    line-height: 1.6;
+    color: var(--text-light);
+  }
+}
+
+.calendar-shell {
+  width: 100%;
+  overflow-x: auto;
+  padding: 1.25rem 0 0.5rem;
+  border-top: 1px solid rgba(229, 231, 235, 0.9);
+  background: transparent;
+
+  @media (max-width: 900px) {
+    padding-top: 1rem;
+  }
+
+  rezervacie-calendar-root {
+    display: block;
+    width: 100%;
+  }
+
+  ::ng-deep rezervacie-calendar-root {
+    nb-layout {
+      background: transparent;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    nb-layout,
+    nb-layout-column,
+    nb-card,
+    nb-card-body {
+      width: 100%;
+    }
+
+    .layout,
+    .layout-container,
+    .scrollable-container,
+    .content,
+    .columns {
+      background: transparent !important;
+      border-radius: 0 !important;
+      box-shadow: none !important;
+    }
+
+    .calendars-container {
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 2rem;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding-bottom: 0.5rem;
+    }
+
+    .calendar-item {
+      flex: 0 0 auto;
+      min-width: 340px;
+    }
+
+    .legend-container {
+      justify-content: flex-start;
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+      padding-top: 1rem;
+      border-top: 1px solid rgba(229, 231, 235, 0.9);
+    }
+
+    nb-card {
+      border: none;
+      border-radius: 0;
+      box-shadow: none;
+      background: transparent;
+    }
+
+    nb-card-body {
+      padding: 0;
+    }
+
+    nb-layout-header {
+      padding: 0 0 0.75rem;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--text);
+      background: transparent;
+    }
+
+    nb-calendar {
+      padding: 1rem;
+      border: 1px solid rgba(229, 231, 235, 0.9);
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.92);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty),
+    nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).start,
+    nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).end {
+      border-radius: 0 !important;
+    }
+
+    nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).start .cell-content,
+    nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).end .cell-content {
+      border-radius: 0 !important;
+    }
+  }
+
+  @media (max-width: 900px) {
+    ::ng-deep rezervacie-calendar-root .calendars-container {
+      flex-wrap: wrap;
+    }
+
+    ::ng-deep rezervacie-calendar-root .calendar-item {
+      min-width: 100%;
+    }
+  }
+}
+
 /* Sidebar */
 .sidebar {
-  width: 380px;
+  width: 340px;
   height: fit-content;
 
   @media (max-width: 1100px) {
