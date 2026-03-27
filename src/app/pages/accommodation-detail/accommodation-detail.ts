@@ -24,7 +24,7 @@ export class AccommodationDetailComponent implements OnInit {
     images: WritableSignal<GetImages[] | null> = signal(null);
     amenities: WritableSignal<GetAminities[] | null> = signal(null);
     lightboxIndex = signal<number | null>(null);
-    slug: string = "";
+    slug: string | null = "demo";
 
     private api = inject(Api);
 
