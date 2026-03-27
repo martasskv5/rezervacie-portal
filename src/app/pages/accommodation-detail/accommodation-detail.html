@@ -42,7 +42,7 @@
 
         <div class="description-section">
           <h3>{{ 'detail.about' | translate }}</h3>
-          <p>{{ accommodation()?.description }}</p>
+          <div [innerHTML]="accommodation()?.description"></div>
         </div>
       </div>
 
