@@ -1,5 +1,5 @@
 <section class="places">
-  <h2>Najobľúbenejšie miesta</h2>
+  <h2>{{ 'popularPlaces.title' | translate }}</h2>
 
   <div class="grid">
     <div class="card" *ngFor="let p of places">
@@ -8,7 +8,7 @@
       </div>
       <div class="info">
         <h3>{{ p.name }}</h3>
-        <span class="count">{{ p.count }} možností</span>
+        <span class="count">{{ 'popularPlaces.options' | translate:{ count: p.count } }}</span>
       </div>
     </div>
   </div>

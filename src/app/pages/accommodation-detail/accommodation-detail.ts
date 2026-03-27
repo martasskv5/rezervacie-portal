@@ -1,32 +1,31 @@
-import { Component, OnInit, inject, signal, WritableSignal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
-import { Accommodation } from '@shared/models/accommodation-type';
+import { Component, HostListener, OnInit, WritableSignal, inject, signal } from '@angular/core';
+import { ActivatedRoute, RouterModule } from '@angular/router';
 import { NbIconModule } from '@nebular/theme';
 
 import { Api } from '@core/api/api.service';
-import { GetProperty } from '@shared/models/GetProperty';
-import { GetImages } from '@shared/models/GetImages';
 import { GetAminities } from '@shared/models/GetAminities';
+import { GetImages } from '@shared/models/GetImages';
+import { GetProperty } from '@shared/models/GetProperty';
+import { Accommodation } from '@shared/models/accommodation-type';
+import { TranslatePipe } from '@shared/i18n/translate.pipe';
 
 @Component({
     selector: 'app-accommodation-detail',
     standalone: true,
-    imports: [CommonModule, RouterModule, NbIconModule],
+    imports: [CommonModule, RouterModule, NbIconModule, TranslatePipe],
     templateUrl: './accommodation-detail.html',
     styleUrls: ['./accommodation-detail.scss']
 })
 export class AccommodationDetailComponent implements OnInit {
-    //   accommodation: Accommodation | null = null;
     accommodation: WritableSignal<GetProperty | null> = signal(null);
     images: WritableSignal<GetImages[] | null> = signal(null);
     amenities: WritableSignal<GetAminities[] | null> = signal(null);
+    lightboxIndex = signal<number | null>(null);
     slug: string | null = null;
 
     private api = inject(Api);
 
-    // Mock data for demo
     mockAccommodations: Record<string, Accommodation> = {
         '1': {
             id: '1',
@@ -62,7 +61,7 @@ export class AccommodationDetailComponent implements OnInit {
             beds: 4,
             rooms: 2,
             bathrooms: 1,
-            amenities: ['WiFi', 'Kuchyňa', 'Klimatizácia', 'Parkovaní', 'TV'],
+            amenities: ['WiFi', 'Kuchyňa', 'Klimatizácia', 'Parkovanie', 'TV'],
             photos: [
                 'https://source.unsplash.com/1200x600/?apartment,forest',
                 'https://source.unsplash.com/600x400/?living-room,modern',
@@ -78,31 +77,16 @@ export class AccommodationDetailComponent implements OnInit {
             this.slug = params.get('slug');
             if (this.slug) {
                 this.api.getProperty(this.slug).subscribe({
-                    next: (data) => {
-                        console.log('Fetched property data:', data);
-                        this.accommodation.set(data);
-                    },
-                    error: (err) => {
-                        console.error('Error fetching property:', err);
-                    }
+                    next: (data) => this.accommodation.set(data),
+                    error: (err) => console.error('Error fetching property:', err)
                 });
                 this.api.getImages(this.slug).subscribe({
-                    next: (data) => {
-                        console.log('Fetched images data:', data);
-                        this.images.set(data);
-                    },
-                    error: (err) => {
-                        console.error('Error fetching images:', err);
-                    }
+                    next: (data) => this.images.set(data),
+                    error: (err) => console.error('Error fetching images:', err)
                 });
                 this.api.getAminities(this.slug).subscribe({
-                    next: (data) => {
-                        console.log('Fetched amenities data:', data);
-                        this.amenities.set(data);
-                    },
-                    error: (err) => {
-                        console.error('Error fetching amenities:', err);
-                    }
+                    next: (data) => this.amenities.set(data),
+                    error: (err) => console.error('Error fetching amenities:', err)
                 });
             }
         });
@@ -117,13 +101,87 @@ export class AccommodationDetailComponent implements OnInit {
         return primaryPhoto ? primaryPhoto.imageUrl : 'https://source.unsplash.com/1200x600/?accommodation';
     }
 
+    getGalleryPhotos(): string[] {
+        return [this.getMainPhoto(), ...this.getSecondaryPhotos().map(photo => photo.imageUrl)];
+    }
+
+    getSecondaryPhotos(): GetImages[] {
+        return (this.images() ?? []).filter(img => !img.isPrimary);
+    }
+
     getThumbPhotos(): string[] {
-        const photos = this.getGalleyPhotos();
-        return photos.slice(1, 4);
+        const secondaryPhotos = this.getSecondaryPhotos().map(photo => photo.imageUrl);
+        return secondaryPhotos.slice(0, this.getRemainingPhotos() > 0 ? 3 : 4);
+    }
+
+    getMorePhotosPreview(): string | null {
+        const secondaryPhotos = this.getSecondaryPhotos().map(photo => photo.imageUrl);
+        return secondaryPhotos[3] ?? secondaryPhotos[secondaryPhotos.length - 1] ?? null;
     }
 
     getRemainingPhotos(): number {
-        const photos = this.getGalleyPhotos();
-        return Math.max(0, photos.length - 4);
+        return Math.max(0, this.getSecondaryPhotos().length - 4);
+    }
+
+    openLightbox(index: number): void {
+        const galleryPhotos = this.getGalleryPhotos();
+        if (!galleryPhotos.length) {
+            return;
+        }
+
+        const safeIndex = Math.min(Math.max(index, 0), galleryPhotos.length - 1);
+        this.lightboxIndex.set(safeIndex);
+    }
+
+    closeLightbox(): void {
+        this.lightboxIndex.set(null);
+    }
+
+    showPreviousPhoto(): void {
+        const currentIndex = this.lightboxIndex();
+        const galleryPhotos = this.getGalleryPhotos();
+        if (currentIndex === null || !galleryPhotos.length) {
+            return;
+        }
+
+        this.lightboxIndex.set((currentIndex - 1 + galleryPhotos.length) % galleryPhotos.length);
+    }
+
+    showNextPhoto(): void {
+        const currentIndex = this.lightboxIndex();
+        const galleryPhotos = this.getGalleryPhotos();
+        if (currentIndex === null || !galleryPhotos.length) {
+            return;
+        }
+
+        this.lightboxIndex.set((currentIndex + 1) % galleryPhotos.length);
+    }
+
+    getActiveLightboxPhoto(): string | null {
+        const currentIndex = this.lightboxIndex();
+        if (currentIndex === null) {
+            return null;
+        }
+
+        return this.getGalleryPhotos()[currentIndex] ?? null;
+    }
+
+    @HostListener('document:keydown', ['$event'])
+    handleKeyboardNavigation(event: KeyboardEvent): void {
+        if (this.lightboxIndex() === null) {
+            return;
+        }
+
+        if (event.key === 'Escape') {
+            this.closeLightbox();
+        }
+
+        if (event.key === 'ArrowLeft') {
+            this.showPreviousPhoto();
+        }
+
+        if (event.key === 'ArrowRight') {
+            this.showNextPhoto();
+        }
     }
 }

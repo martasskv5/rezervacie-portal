@@ -1,43 +1,39 @@
 <section class="registration-landing">
     <div class="container hero">
         <div class="left">
-            <h1>Zaregistrujte si svoje ubytovanie</h1>
+            <h1>{{ 'registration.title' | translate }}</h1>
 
             <ul class="benefits">
                 <li>
                     <span class="icon">
-                        <!-- <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20 6L9 17l-5-5" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg> -->
-
-                        <nb-icon icon="checkmark-outline" pack="eva" [style.color]="success" ></nb-icon>
+                        <nb-icon icon="checkmark-outline" pack="eva" [style.color]="success"></nb-icon>
                     </span>
                     <div>
-                        <strong>Dôveruje nám už viac ako 7 000 ubytovateľov</strong>
-                        <div class="muted">Široké pokrytie a spoľahlivá podpora</div>
+                        <strong>{{ 'registration.benefit1.title' | translate }}</strong>
+                        <div class="muted">{{ 'registration.benefit1.text' | translate }}</div>
                     </div>
                 </li>
                 <li>
                     <span class="icon">
-                        <nb-icon icon="checkmark-outline" pack="eva" [style.color]="success" ></nb-icon>
+                        <nb-icon icon="checkmark-outline" pack="eva" [style.color]="success"></nb-icon>
                     </span>
                     <div>
-                        <strong>Jednoduché spravovanie rezervácií</strong>
-                        <div class="muted">Prehľadné nástroje pre správu ubytovania</div>
+                        <strong>{{ 'registration.benefit2.title' | translate }}</strong>
+                        <div class="muted">{{ 'registration.benefit2.text' | translate }}</div>
                     </div>
                 </li>
                 <li>
                     <span class="icon">
-                        <nb-icon icon="checkmark-outline" pack="eva" [style.color]="success" ></nb-icon>
+                        <nb-icon icon="checkmark-outline" pack="eva" [style.color]="success"></nb-icon>
                     </span>
                     <div>
-                        <strong>Rýchly štart bez zložitých krokov</strong>
-                        <div class="muted">Zaregistrujte sa a buďte online rýchlo</div>
+                        <strong>{{ 'registration.benefit3.title' | translate }}</strong>
+                        <div class="muted">{{ 'registration.benefit3.text' | translate }}</div>
                     </div>
                 </li>
             </ul>
 
-            <button class="cta">Chcem spolupracovať</button>
+            <button class="cta">{{ 'registration.cta' | translate }}</button>
         </div>
 
         <div class="right">
@@ -47,12 +43,12 @@
                 <div class="device">
                     <div class="screen">
                         <div class="widget reservations">
-                            <div class="label">Rezervácie</div>
+                            <div class="label">{{ 'registration.reservations' | translate }}</div>
                             <div class="value">24</div>
                         </div>
 
                         <div class="widget chart">
-                            <div class="label">Počet rezervácií</div>
+                            <div class="label">{{ 'registration.bookingCount' | translate }}</div>
                             <div class="chart-rows">
                                 <div class="bar" style="width: 60%"></div>
                                 <div class="bar" style="width: 80%"></div>

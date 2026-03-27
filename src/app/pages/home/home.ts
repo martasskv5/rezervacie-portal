@@ -3,6 +3,7 @@ import { Component, ViewChild } from '@angular/core';
 import { PopularPlacesComponent } from './components/popular-places/popular-places';
 import { HeroSearchComponent } from './components/hero-search/hero-search';
 import { FeaturedAccommodationsComponent } from './components/featured-accommodations/featured-accommodations';
+import { TranslatePipe } from '@shared/i18n/translate.pipe';
 
 import { NbLayoutModule } from '@nebular/theme';
 
@@ -10,7 +11,7 @@ import { NbLayoutModule } from '@nebular/theme';
   standalone: true,
   templateUrl: './home.html',
   styleUrls: ['./home.scss'],
-  imports: [PopularPlacesComponent, HeroSearchComponent, FeaturedAccommodationsComponent, NbLayoutModule] 
+  imports: [PopularPlacesComponent, HeroSearchComponent, FeaturedAccommodationsComponent, NbLayoutModule, TranslatePipe]
 })
 export class HomeComponent {
 

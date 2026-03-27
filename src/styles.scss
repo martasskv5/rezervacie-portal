@@ -2,6 +2,7 @@
 @use '@nebular/theme/styles/globals' as *;
 @use '@nebular/theme/styles/themes/default';
 @use 'themes' as *;
+@use 'styles/flag-icons' as *;
 
 @include nb-install() {
     @include nb-theme-global();

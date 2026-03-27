@@ -5,34 +5,53 @@
     </a>
 
     <nav class="menu no-shadow">
-      <div class="menu-item" data-key="Silvester 2026">
-        <button type="button" class="menu-trigger">Silvester 2026</button>
-        <div class="dropdown" data-key="Silvester 2026"></div>
-      </div>
-      <div class="menu-item" data-key="Slovensko">
-        <button type="button" class="menu-trigger">Slovensko</button>
-        <div class="dropdown" data-key="Slovensko"></div>
-      </div>
-      <div class="menu-item" data-key="Česko">
-        <button type="button" class="menu-trigger">Česko</button>
-        <div class="dropdown" data-key="Česko"></div>
-      </div>
-      <div class="menu-item" data-key="Typ objektu">
-        <button type="button" class="menu-trigger">Typ objektu</button>
-        <div class="dropdown" data-key="Typ objektu"></div>
-      </div>
-      <div class="menu-item" data-key="Typ pobytu">
-        <button type="button" class="menu-trigger">Typ pobytu</button>
-        <div class="dropdown" data-key="Typ pobytu"></div>
+      <div
+        *ngFor="let item of menuItems"
+        class="menu-item"
+        [class.open]="openMenuKey === item.key"
+        (mouseenter)="openMenu(item.key)"
+        (mouseleave)="openMenuKey = null">
+        <button type="button" class="menu-trigger" (click)="toggleMenu(item.key)">
+          {{ item.labelKey | translate }}
+        </button>
+        <div class="dropdown">
+          <ul class="custom-dropdown-list">
+            <li *ngFor="let optionKey of item.optionKeys" class="custom-dropdown-item">
+              <button type="button" class="custom-dropdown-link" (click)="closeMenus()">
+                {{ optionKey | translate }}
+              </button>
+            </li>
+          </ul>
+        </div>
       </div>
     </nav>
   </div>
 
   <div class="right">
-    <button nbButton class="add btn-mentol" routerLink="/registracia">Pridajte ubytovanie</button>
+    <button nbButton class="add btn-mentol" routerLink="/registracia">{{ 'header.addAccommodation' | translate }}</button>
+
+    <div class="language-switcher" [class.open]="isLanguageMenuOpen">
+      <button type="button" class="language-trigger" (click)="toggleLanguageMenu()">
+        <span class="flag-badge fi fi-{{ getCurrentLanguage().flagCode }}" aria-hidden="true"></span>
+        <span class="language-label">{{ languageService.currentLanguage() | uppercase }}</span>
+      </button>
+
+      <div class="language-dropdown">
+        <div class="language-title">{{ 'header.language' | translate }}</div>
+        <button
+          *ngFor="let language of languageService.languages"
+          type="button"
+          class="language-option"
+          [class.active]="isCurrentLanguage(language.code)"
+          (click)="selectLanguage(language.code)">
+          <span class="flag-badge fi fi-{{ language.flagCode }}" aria-hidden="true"></span>
+          <span>{{ language.label }}</span>
+        </button>
+      </div>
+    </div>
 
     <a nbButton appearance="ghost" href="/dashboard" class="login btn-login">
-      PRIHLÁSTE SA
+      {{ 'header.login' | translate }}
     </a>
   </div>
 </header>

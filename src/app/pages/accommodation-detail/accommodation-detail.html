@@ -1,120 +1,97 @@
-<div class="accommodation-detail" *ngIf="accommodation">
-  <!-- Gallery Section -->
+<div class="accommodation-detail" *ngIf="accommodation()">
   <section class="gallery-section">
     <div class="gallery-container">
-      <!-- Main Image -->
-      <div class="gallery-main">
+      <div class="gallery-main" (click)="openLightbox(0)">
         <img [src]="getMainPhoto()" [alt]="accommodation()?.title" />
       </div>
 
-      <!-- Thumbnails -->
       <div class="gallery-thumbs">
-        <div *ngFor="let photo of images()" class="thumb">
-          <img [src]="photo.imageUrl" [alt]="accommodation()?.title" />
+        <div *ngFor="let photo of getThumbPhotos(); let i = index" class="thumb" (click)="openLightbox(i + 1)">
+          <img [src]="photo" [alt]="accommodation()?.title" />
         </div>
-        <div *ngIf="getRemainingPhotos() > 0" class="thumb thumb-more">
-          <img [src]="getThumbPhotos()[getThumbPhotos().length - 1]" [alt]="accommodation()?.title" />
-          <div class="overlay">+ {{ getRemainingPhotos() }} fotos</div>
+        <div *ngIf="getRemainingPhotos() > 0 && getMorePhotosPreview()" class="thumb thumb-more" (click)="openLightbox(4)">
+          <img [src]="getMorePhotosPreview()!" [alt]="accommodation()?.title" />
+          <div class="overlay">{{ 'detail.morePhotos' | translate:{ count: getRemainingPhotos() } }}</div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- Main Content -->
   <section class="content-section">
     <div class="content-wrapper">
-      <!-- Left Column -->
       <div class="content-main">
-        <!-- Header -->
         <div class="accommodation-header">
           <h1>{{ accommodation()?.title }}</h1>
-          <!-- <div class="rating" *ngIf="accommodation()?.rating">
-            <span class="rating-value">{{ accommodation()?.rating }}</span>
-            <span class="rating-text">{{ accommodation()?.ratingText }}</span>
-          </div> -->
         </div>
 
-        <!-- Location -->
         <p class="location">
           📍 {{ accommodation()?.address }}
         </p>
 
-        <!-- Amenities Grid -->
         <div class="amenities-section">
-          <h3>Čo je súčasťou ubytovania</h3>
+          <h3>{{ 'detail.amenities' | translate }}</h3>
           <div class="amenities-grid">
-            @for (amenity of amenities() ?? []; track $index)
-            {
-            <div class="amenity-item">
-              <!-- <img [src]="getAmenityIcon(amenity)" [alt]="amenity.name" class="amenity-icon" /> -->
-              <nb-icon [icon]="amenity.iconSlug" size="medium" [pack]="amenity.iconPack"></nb-icon>
-              <span>{{ amenity.name }}</span>
-            </div>
+            @for (amenity of amenities() ?? []; track $index) {
+              <div class="amenity-item">
+                <nb-icon [icon]="amenity.iconSlug" size="medium" [pack]="amenity.iconPack"></nb-icon>
+                <span>{{ amenity.name }}</span>
+              </div>
             }
           </div>
         </div>
 
-        <!-- Description -->
         <div class="description-section">
-          <h3>O ubytovaní</h3>
+          <h3>{{ 'detail.about' | translate }}</h3>
           <p>{{ accommodation()?.description }}</p>
         </div>
       </div>
 
-      <!-- Right Column - Sticky Sidebar -->
       <aside class="sidebar">
         <div class="booking-card">
-          <!-- Price -->
           <div class="price-section">
-            <p class="price-label">Od</p>
-            <p class="price-value">{{ accommodation()?.pricePerNight }} €<span class="price-period">/noc</span></p>
+            <p class="price-label">{{ 'detail.from' | translate }}</p>
+            <p class="price-value">{{ accommodation()?.pricePerNight }} €<span class="price-period">{{ 'detail.perNight' | translate }}</span></p>
           </div>
 
-          <!-- Date Range & Guests -->
           <div class="form-group">
-            <label for="check-in">Príchod</label>
+            <label for="check-in">{{ 'detail.checkIn' | translate }}</label>
             <input type="date" id="check-in" class="form-input" />
           </div>
 
           <div class="form-group">
-            <label for="check-out">Odchod</label>
+            <label for="check-out">{{ 'detail.checkOut' | translate }}</label>
             <input type="date" id="check-out" class="form-input" />
           </div>
 
           <div class="form-group">
-            <label for="guests">Počet hostí</label>
+            <label for="guests">{{ 'detail.guests' | translate }}</label>
             <select id="guests" class="form-input">
-              <option value="1">1 osoba</option>
-              <option value="2">2 osoby</option>
-              <option value="4">4 osoby</option>
-              <option value="6">6 osôb</option>
-              <option value="8">8 osôb alebo viac</option>
+              <option value="1">{{ 'detail.guest.1' | translate }}</option>
+              <option value="2">{{ 'detail.guest.2' | translate }}</option>
+              <option value="4">{{ 'detail.guest.4' | translate }}</option>
+              <option value="6">{{ 'detail.guest.6' | translate }}</option>
+              <option value="8">{{ 'detail.guest.8' | translate }}</option>
             </select>
           </div>
 
-          <!-- Total Price -->
-          <div class="total-price" *ngIf="accommodation">
-            <p class="total-label">Celkom</p>
+          <div class="total-price" *ngIf="accommodation()">
+            <p class="total-label">{{ 'detail.total' | translate }}</p>
             <p class="total-value">{{ (accommodation()?.pricePerNight || 0) * 3 }} €</p>
-            <p class="total-sublabel">za 3 noci</p>
+            <p class="total-sublabel">{{ 'detail.forNights' | translate:{ count: 3 } }}</p>
           </div>
 
-          <!-- CTA Button -->
-          <button class="btn btn-primary btn-block">Predbežne rezervovať</button>
+          <button class="btn btn-primary btn-block">{{ 'detail.reserve' | translate }}</button>
 
-          <!-- Owner Info -->
           <div class="owner-section">
             <div class="owner-header">
-              <!-- <img src="https://source.unsplash.com/60x60/?avatar" alt="Majiteľ" class="owner-avatar" /> -->
-              <!-- <nb-icon icon="person-outline" size="xlarge"></nb-icon> -->
               <div>
-                <p class="owner-name">Miriam Lukáčová</p>
-                <p class="owner-meta">Overený majiteľ • 5 rokov</p>
+                <p class="owner-name">{{ 'detail.ownerName' | translate }}</p>
+                <p class="owner-meta">{{ 'detail.ownerMeta' | translate }}</p>
               </div>
             </div>
 
-            <button class="btn btn-secondary btn-block">Kontaktovať majiteľa</button>
-            <button class="btn btn-secondary btn-block">Zobraziť číslo</button>
+            <button class="btn btn-secondary btn-block">{{ 'detail.contactOwner' | translate }}</button>
+            <button class="btn btn-secondary btn-block">{{ 'detail.showNumber' | translate }}</button>
           </div>
         </div>
       </aside>
@@ -122,6 +99,24 @@
   </section>
 </div>
 
-<div *ngIf="!accommodation" class="no-accommodation">
-  <p>Ubytovanie sa nepodarilo nájsť.</p>
+<div *ngIf="lightboxIndex() !== null" class="lightbox" (click)="closeLightbox()">
+  <button type="button" class="lightbox-close" (click)="closeLightbox(); $event.stopPropagation()" aria-label="Close gallery">
+    &times;
+  </button>
+
+  <button type="button" class="lightbox-nav lightbox-nav-prev" (click)="showPreviousPhoto(); $event.stopPropagation()" aria-label="Previous photo">
+    &#8249;
+  </button>
+
+  <div class="lightbox-content" (click)="$event.stopPropagation()">
+    <img *ngIf="getActiveLightboxPhoto()" [src]="getActiveLightboxPhoto()!" [alt]="accommodation()?.title" />
+  </div>
+
+  <button type="button" class="lightbox-nav lightbox-nav-next" (click)="showNextPhoto(); $event.stopPropagation()" aria-label="Next photo">
+    &#8250;
+  </button>
+</div>
+
+<div *ngIf="!accommodation()" class="no-accommodation">
+  <p>{{ 'detail.notFound' | translate }}</p>
 </div>
