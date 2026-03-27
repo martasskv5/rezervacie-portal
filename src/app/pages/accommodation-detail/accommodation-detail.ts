@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, WritableSignal, inject, signal } from '@angular/core';
+import { Component, HostListener, OnInit, WritableSignal, inject, signal } from '@angular/core';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { NbIconModule } from '@nebular/theme';
 
@@ -21,6 +21,7 @@ export class AccommodationDetailComponent implements OnInit {
     accommodation: WritableSignal<GetProperty | null> = signal(null);
     images: WritableSignal<GetImages[] | null> = signal(null);
     amenities: WritableSignal<GetAminities[] | null> = signal(null);
+    lightboxIndex = signal<number | null>(null);
     slug: string | null = null;
 
     private api = inject(Api);
@@ -100,13 +101,87 @@ export class AccommodationDetailComponent implements OnInit {
         return primaryPhoto ? primaryPhoto.imageUrl : 'https://source.unsplash.com/1200x600/?accommodation';
     }
 
+    getGalleryPhotos(): string[] {
+        return [this.getMainPhoto(), ...this.getSecondaryPhotos().map(photo => photo.imageUrl)];
+    }
+
+    getSecondaryPhotos(): GetImages[] {
+        return (this.images() ?? []).filter(img => !img.isPrimary);
+    }
+
     getThumbPhotos(): string[] {
-        const photos = this.getGalleyPhotos();
-        return photos.slice(1, 4);
+        const secondaryPhotos = this.getSecondaryPhotos().map(photo => photo.imageUrl);
+        return secondaryPhotos.slice(0, this.getRemainingPhotos() > 0 ? 3 : 4);
+    }
+
+    getMorePhotosPreview(): string | null {
+        const secondaryPhotos = this.getSecondaryPhotos().map(photo => photo.imageUrl);
+        return secondaryPhotos[3] ?? secondaryPhotos[secondaryPhotos.length - 1] ?? null;
     }
 
     getRemainingPhotos(): number {
-        const photos = this.getGalleyPhotos();
-        return Math.max(0, photos.length - 4);
+        return Math.max(0, this.getSecondaryPhotos().length - 4);
+    }
+
+    openLightbox(index: number): void {
+        const galleryPhotos = this.getGalleryPhotos();
+        if (!galleryPhotos.length) {
+            return;
+        }
+
+        const safeIndex = Math.min(Math.max(index, 0), galleryPhotos.length - 1);
+        this.lightboxIndex.set(safeIndex);
+    }
+
+    closeLightbox(): void {
+        this.lightboxIndex.set(null);
+    }
+
+    showPreviousPhoto(): void {
+        const currentIndex = this.lightboxIndex();
+        const galleryPhotos = this.getGalleryPhotos();
+        if (currentIndex === null || !galleryPhotos.length) {
+            return;
+        }
+
+        this.lightboxIndex.set((currentIndex - 1 + galleryPhotos.length) % galleryPhotos.length);
+    }
+
+    showNextPhoto(): void {
+        const currentIndex = this.lightboxIndex();
+        const galleryPhotos = this.getGalleryPhotos();
+        if (currentIndex === null || !galleryPhotos.length) {
+            return;
+        }
+
+        this.lightboxIndex.set((currentIndex + 1) % galleryPhotos.length);
+    }
+
+    getActiveLightboxPhoto(): string | null {
+        const currentIndex = this.lightboxIndex();
+        if (currentIndex === null) {
+            return null;
+        }
+
+        return this.getGalleryPhotos()[currentIndex] ?? null;
+    }
+
+    @HostListener('document:keydown', ['$event'])
+    handleKeyboardNavigation(event: KeyboardEvent): void {
+        if (this.lightboxIndex() === null) {
+            return;
+        }
+
+        if (event.key === 'Escape') {
+            this.closeLightbox();
+        }
+
+        if (event.key === 'ArrowLeft') {
+            this.showPreviousPhoto();
+        }
+
+        if (event.key === 'ArrowRight') {
+            this.showNextPhoto();
+        }
     }
 }
