@@ -58,3 +58,28 @@ button[nbButton].appearance-ghost.status-basic {
     font-weight: 800 !important;
     text-transform: uppercase;
 }
+
+/* Calendar: remove rounded caps on reservation ranges at month edges */
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty),
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).start,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).end,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).green,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).yellow,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).blue,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).red {
+    border-radius: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty) .cell-content,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).start .cell-content,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).end .cell-content {
+    border-radius: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}

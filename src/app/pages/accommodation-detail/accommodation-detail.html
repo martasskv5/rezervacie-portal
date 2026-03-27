@@ -47,13 +47,20 @@
         </div>
 
         <div class="calendar-section">
-          <rezervacie-calendar-root 
-            [slug]="slug!"
-            size="medium"
-            number-of-calendars-input="2"
-            bounding-month-input="false"
-            show-legend-input="true"
-        ></rezervacie-calendar-root>
+          <div class="calendar-header">
+            <h3>Dostupnost</h3>
+            <p>Pozri si obsadenost na najblizsich 8 mesiacov a najdi si termin, ktory ti sadne.</p>
+          </div>
+
+          <div class="calendar-shell">
+            <rezervacie-calendar-root
+              [slug]="slug!"
+              size="medium"
+              number-of-calendars-input="8"
+              bounding-month-input="false"
+              show-legend-input="true"
+            ></rezervacie-calendar-root>
+          </div>
         </div>
 
       </div>
