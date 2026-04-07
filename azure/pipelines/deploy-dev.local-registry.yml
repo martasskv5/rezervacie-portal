@@ -8,7 +8,7 @@ variables:
   registryHost: localhost:5001
   imageRepository: rezervacie-portal
   imageTag: $(Build.BuildId)
-  portainerWebhookUrl: ''
+  portainerWebhookUrl: 'https://localhost:9443/api/stacks/webhooks/db72473f-5593-4ab1-9de4-4950575d6941'
   npm_config_cache: $(Pipeline.Workspace)/.npm
 
 stages:

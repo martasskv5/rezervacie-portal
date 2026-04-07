@@ -20,6 +20,10 @@ export const routes: Routes = [
       {
         path: 'registracia',
         component: RegistrationLandingComponent
+      },
+      {
+        path: '**',
+        redirectTo: ''
       }
     ]
   }
