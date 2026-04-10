@@ -1,15 +1,41 @@
 <section class="places">
-  <h2>{{ 'popularPlaces.title' | translate }}</h2>
+  <div class="section-head">
+    <h2>{{ 'popularPlaces.title' | translate }}</h2>
+  </div>
 
-  <div class="grid">
-    <div class="card" *ngFor="let p of places">
-      <div class="circle">
-        <img [src]="p.img || 'https://source.unsplash.com/400x400/?mountain,lake'" [alt]="p.name" />
-      </div>
-      <div class="info">
-        <h3>{{ p.name }}</h3>
-        <span class="count">{{ 'popularPlaces.options' | translate:{ count: p.count } }}</span>
-      </div>
+  <div class="carousel-shell">
+    <button class="nav-arrow" type="button" (click)="previousPage()" aria-label="Predchadzajuce miesta">
+      &#8249;
+    </button>
+
+    <div class="grid" *ngIf="visiblePlaces.length; else emptyPlaces">
+      <article class="card" [ngClass]="p.layoutClass" *ngFor="let p of visiblePlaces">
+        <img [src]="p.image" [alt]="p.name" />
+        <div class="overlay"></div>
+        <div class="info">
+          <h3>{{ p.name }}</h3>
+          <span class="count">{{ 'popularPlaces.options' | translate:{ count: p.count } }}</span>
+        </div>
+      </article>
     </div>
+
+    <button class="nav-arrow" type="button" (click)="nextPage()" aria-label="Dalsie miesta">
+      &#8250;
+    </button>
+  </div>
+
+  <ng-template #emptyPlaces>
+    <div class="empty-state">Miesta sa zatial nepodarilo nacitat.</div>
+  </ng-template>
+
+  <div class="dots" *ngIf="totalPages > 1">
+    <button
+      *ngFor="let dot of pageDots"
+      class="dot"
+      type="button"
+      [class.active]="dot === pageIndex"
+      (click)="goToPage(dot)"
+      [attr.aria-label]="'Strana ' + (dot + 1)">
+    </button>
   </div>
 </section>

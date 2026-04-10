@@ -64,7 +64,7 @@ const TRANSLATIONS: TranslationDictionary = {
     'featured.defaultName': 'Chata',
     'featured.defaultLocation': 'Slovensko',
     'featured.price': 'od {{price}} € osoba / noc',
-    'popularPlaces.title': 'Najobľúbenejšie miesta',
+    'popularPlaces.title': 'Najobľúbenejšie miesta na Slovensku',
     'popularPlaces.options': '{{count}} možností',
     'home.about.eyebrow': 'Prečo náš portál',
     'home.about.title': 'Miesto, kde hostia rýchlo nájdu ubytovanie a majitelia získajú viac rezervácií',

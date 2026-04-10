@@ -4,6 +4,7 @@ import { HttpClient } from '@angular/common/http';
 import { GetProperty } from '@shared/models/GetProperty';
 import { GetImages } from '@shared/models/GetImages';
 import { GetAminities } from '@shared/models/GetAminities';
+import { CreateReservation } from '@shared/models/CreateReservation';
 
 @Injectable({
   providedIn: 'root',
@@ -21,6 +22,10 @@ export class Api {
     }
     getAminities(slug: string) {
         return this.http.get<GetAminities[]>(`${this.apiUrl}/Data/${slug}/amenities`);
+    }
+
+    createReservation(slug:string, reservation: CreateReservation) {
+        return this.http.post(`${this.apiUrl}/Reservations/${slug}/create`, reservation);
     }
 
 }
