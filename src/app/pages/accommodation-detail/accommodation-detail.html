@@ -25,9 +25,7 @@
           <h1>{{ accommodation()?.title }}</h1>
         </div>
 
-        <p class="location">
-          📍 {{ accommodation()?.address }}
-        </p>
+        <p class="location">{{ accommodation()?.address }}</p>
 
         <div class="amenities-section">
           <h3>{{ 'detail.amenities' | translate }}</h3>
@@ -62,45 +60,109 @@
             ></rezervacie-calendar-root>
           </div>
         </div>
-
       </div>
 
       <aside class="sidebar">
         <div class="booking-card">
           <div class="price-section">
             <p class="price-label">{{ 'detail.from' | translate }}</p>
-            <p class="price-value">{{ accommodation()?.pricePerNight }} €<span class="price-period">{{ 'detail.perNight'
+            <p class="price-value">{{ accommodation()?.pricePerNight }} &euro;<span class="price-period">{{ 'detail.perNight'
                 | translate }}</span></p>
           </div>
 
           <div class="form-group">
+            <label for="guest-name">Meno</label>
+            <input
+              type="text"
+              id="guest-name"
+              class="form-input"
+              [(ngModel)]="reservationForm.guestName"
+              name="guestName" />
+          </div>
+
+          <div class="form-group">
+            <label for="guest-email">Email</label>
+            <input
+              type="email"
+              id="guest-email"
+              class="form-input"
+              [(ngModel)]="reservationForm.guestEmail"
+              name="guestEmail" />
+          </div>
+
+          <div class="form-group">
             <label for="check-in">{{ 'detail.checkIn' | translate }}</label>
-            <input type="date" id="check-in" class="form-input" />
+            <input
+              type="date"
+              id="check-in"
+              class="form-input"
+              [(ngModel)]="reservationForm.checkIn"
+              name="checkIn" />
           </div>
 
           <div class="form-group">
             <label for="check-out">{{ 'detail.checkOut' | translate }}</label>
-            <input type="date" id="check-out" class="form-input" />
+            <input
+              type="date"
+              id="check-out"
+              class="form-input"
+              [(ngModel)]="reservationForm.checkOut"
+              name="checkOut" />
           </div>
 
-          <div class="form-group">
-            <label for="guests">{{ 'detail.guests' | translate }}</label>
-            <select id="guests" class="form-input">
-              <option value="1">{{ 'detail.guest.1' | translate }}</option>
-              <option value="2">{{ 'detail.guest.2' | translate }}</option>
-              <option value="4">{{ 'detail.guest.4' | translate }}</option>
-              <option value="6">{{ 'detail.guest.6' | translate }}</option>
-              <option value="8">{{ 'detail.guest.8' | translate }}</option>
-            </select>
+          <div class="form-group guest-picker">
+            <label>{{ 'detail.guests' | translate }}</label>
+
+            <div class="guest-summary">
+              <div class="guest-summary-item">
+                <span class="guest-summary-count">{{ adults() }}</span>
+                <span>Dospelí</span>
+              </div>
+              <div class="guest-summary-item">
+                <span class="guest-summary-count">{{ children() }}</span>
+                <span>Deti</span>
+              </div>
+            </div>
+
+            <div class="guest-counter-panel">
+              <div class="guest-counter-row">
+                <div class="guest-counter-label">Dospelí</div>
+                <div class="guest-counter-controls">
+                  <button type="button" class="counter-btn" (click)="decrementAdults()" [disabled]="adults() <= 1">-</button>
+                  <span class="counter-value">{{ adults() }}</span>
+                  <button type="button" class="counter-btn" (click)="incrementAdults()" [disabled]="adults() + children() >= maxGuests">+</button>
+                </div>
+              </div>
+
+              <div class="guest-counter-row">
+                <div class="guest-counter-label">Deti</div>
+                <div class="guest-counter-controls">
+                  <button type="button" class="counter-btn" (click)="decrementChildren()" [disabled]="children() <= 0">-</button>
+                  <span class="counter-value">{{ children() }}</span>
+                  <button type="button" class="counter-btn" (click)="incrementChildren()" [disabled]="adults() + children() >= maxGuests">+</button>
+                </div>
+              </div>
+            </div>
+
+            <p class="field-hint" *ngIf="accommodation()">Povoleny pocet hosti: {{ minGuests }} - {{ maxGuests }}</p>
           </div>
 
           <div class="total-price" *ngIf="accommodation()">
             <p class="total-label">{{ 'detail.total' | translate }}</p>
-            <p class="total-value">{{ (accommodation()?.pricePerNight || 0) * 3 }} €</p>
-            <p class="total-sublabel">{{ 'detail.forNights' | translate:{ count: 3 } }}</p>
+            <p class="total-value">{{ totalPrice }} &euro;</p>
+            <p class="total-sublabel">{{ 'detail.forNights' | translate:{ count: reservationNights } }}</p>
           </div>
 
-          <button class="btn btn-primary btn-block">{{ 'detail.reserve' | translate }}</button>
+          <p class="form-message form-message-error" *ngIf="reservationError()">{{ reservationError() }}</p>
+          <p class="form-message form-message-success" *ngIf="reservationSuccess()">{{ reservationSuccess() }}</p>
+
+          <button
+            class="btn btn-primary btn-block"
+            type="button"
+            [disabled]="isSubmittingReservation()"
+            (click)="submitReservation()">
+            {{ isSubmittingReservation() ? 'Odosielam...' : ('detail.reserve' | translate) }}
+          </button>
 
           <div class="owner-section">
             <div class="owner-header">

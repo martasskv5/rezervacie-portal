@@ -4,6 +4,7 @@ export interface GetProperty {
     title: string;
     description: string;
     pricePerNight: number;
+    minGuests?: number;
     maxGuests: number;
     city: string;
     address: string;

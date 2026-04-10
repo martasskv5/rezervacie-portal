@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@0z6sw/rezervacie-calendar':
-        specifier: ^0.5.6
-        version: 0.5.6(c7823ede7e6a94c18eb03023b7f051cd)
+        specifier: ^1.0.0
+        version: 1.0.0(c7823ede7e6a94c18eb03023b7f051cd)
       '@angular/animations':
         specifier: ^21.0.5
         version: 21.0.6(@angular/core@21.0.6(@angular/compiler@21.0.6)(rxjs@7.8.2))
@@ -78,8 +78,8 @@ importers:
 
 packages:
 
-  '@0z6sw/rezervacie-calendar@0.5.6':
-    resolution: {integrity: sha1-beB76sVKj5Ave4sqGJIT5FRX0cw=}
+  '@0z6sw/rezervacie-calendar@1.0.0':
+    resolution: {integrity: sha1-S8BwJ0WDzxJUwwDw5UgOxFJNHvA=}
     peerDependencies:
       '@angular/animations': ^21.0.0
       '@angular/common': ^21.0.0
@@ -3154,7 +3154,7 @@ packages:
 
 snapshots:
 
-  '@0z6sw/rezervacie-calendar@0.5.6(c7823ede7e6a94c18eb03023b7f051cd)':
+  '@0z6sw/rezervacie-calendar@1.0.0(c7823ede7e6a94c18eb03023b7f051cd)':
     dependencies:
       '@angular/animations': 21.0.6(@angular/core@21.0.6(@angular/compiler@21.0.6)(rxjs@7.8.2))
       '@angular/common': 21.0.6(@angular/core@21.0.6(@angular/compiler@21.0.6)(rxjs@7.8.2))(rxjs@7.8.2)

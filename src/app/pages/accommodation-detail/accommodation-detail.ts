@@ -1,13 +1,14 @@
 import { CommonModule } from '@angular/common';
 import { Component, HostListener, OnInit, WritableSignal, inject, signal } from '@angular/core';
+import { FormsModule } from '@angular/forms';
 import { ActivatedRoute, RouterModule } from '@angular/router';
 import { NbIconModule } from '@nebular/theme';
 
 import { Api } from '@core/api/api.service';
 import { GetAminities } from '@shared/models/GetAminities';
+import { CreateReservation } from '@shared/models/CreateReservation';
 import { GetImages } from '@shared/models/GetImages';
 import { GetProperty } from '@shared/models/GetProperty';
-import { Accommodation } from '@shared/models/accommodation-type';
 import { TranslatePipe } from '@shared/i18n/translate.pipe';
 
 import { RezervacieCalendarComponent } from '@0z6sw/rezervacie-calendar';
@@ -15,7 +16,7 @@ import { RezervacieCalendarComponent } from '@0z6sw/rezervacie-calendar';
 @Component({
     selector: 'app-accommodation-detail',
     standalone: true,
-    imports: [CommonModule, RouterModule, NbIconModule, TranslatePipe, RezervacieCalendarComponent],
+    imports: [CommonModule, FormsModule, RouterModule, NbIconModule, TranslatePipe, RezervacieCalendarComponent],
     templateUrl: './accommodation-detail.html',
     styleUrls: ['./accommodation-detail.scss']
 })
@@ -25,52 +26,20 @@ export class AccommodationDetailComponent implements OnInit {
     amenities: WritableSignal<GetAminities[] | null> = signal(null);
     lightboxIndex = signal<number | null>(null);
     slug: string | null = "demo";
+    reservationError = signal<string | null>(null);
+    reservationSuccess = signal<string | null>(null);
+    isSubmittingReservation = signal(false);
+    adults = signal(1);
+    children = signal(0);
+    reservationForm: CreateReservation = {
+        guestName: '',
+        guestEmail: '',
+        checkIn: '',
+        checkOut: '',
+        spacesUsed: 1,
+    };
 
     private api = inject(Api);
-
-    mockAccommodations: Record<string, Accommodation> = {
-        '1': {
-            id: '1',
-            name: 'Chalúpkovo',
-            location: 'Vysoké Tatry, Slovensko',
-            city: 'Vysoké Tatry',
-            price: 80,
-            img: 'https://source.unsplash.com/1200x600/?cabin,mountain',
-            description: 'Nádherná chalupa ideálna pre rodiny a skupiny priateľov. Nachádza sa v srdci Vysokých Tatier s výhľadom na hory. Úplne vybavená kuchyňa, teplá voda počas celého roka a komfortný pobyt garantovaný.',
-            rating: 9.8,
-            ratingText: 'Výnimočné',
-            beds: 6,
-            rooms: 3,
-            bathrooms: 2,
-            amenities: ['WiFi', 'Sauna', 'Vírivka', 'Domáce zvieratá', 'Ústredné kúrenie', 'TV'],
-            photos: [
-                'https://source.unsplash.com/1200x600/?cabin,mountain',
-                'https://source.unsplash.com/600x400/?bedroom,cozy',
-                'https://source.unsplash.com/600x400/?kitchen,modern',
-                'https://source.unsplash.com/600x400/?bathtub,luxury'
-            ]
-        },
-        '2': {
-            id: '2',
-            name: 'Lesopark Apartmány',
-            location: 'Liptov, Slovensko',
-            city: 'Liptov',
-            price: 60,
-            img: 'https://source.unsplash.com/1200x600/?apartment,forest',
-            description: 'Moderné apartmány s výhľadom na les. Ideálne na relaxáciu a oddych. Každý apartmán má vlastnú terasu a možnosť grilu.',
-            rating: 9.2,
-            ratingText: 'Skvelé',
-            beds: 4,
-            rooms: 2,
-            bathrooms: 1,
-            amenities: ['WiFi', 'Kuchyňa', 'Klimatizácia', 'Parkovanie', 'TV'],
-            photos: [
-                'https://source.unsplash.com/1200x600/?apartment,forest',
-                'https://source.unsplash.com/600x400/?living-room,modern',
-                'https://source.unsplash.com/600x400/?balcony,sunset'
-            ]
-        }
-    };
 
     constructor(private route: ActivatedRoute) { }
 
@@ -79,7 +48,10 @@ export class AccommodationDetailComponent implements OnInit {
             this.slug = params.get('slug');
             if (this.slug) {
                 this.api.getProperty(this.slug).subscribe({
-                    next: (data) => this.accommodation.set(data),
+                    next: (data) => {
+                        this.accommodation.set(data);
+                        this.setGuestCounts(this.minGuests, 0);
+                    },
                     error: (err) => console.error('Error fetching property:', err)
                 });
                 this.api.getImages(this.slug).subscribe({
@@ -166,6 +138,166 @@ export class AccommodationDetailComponent implements OnInit {
         }
 
         return this.getGalleryPhotos()[currentIndex] ?? null;
+    }
+
+    get minGuests(): number {
+        return Math.max(1, this.accommodation()?.minGuests ?? 1);
+    }
+
+    get maxGuests(): number {
+        return Math.max(this.minGuests, this.accommodation()?.maxGuests ?? this.minGuests);
+    }
+
+    get guestOptions(): number[] {
+        return Array.from({ length: this.maxGuests - this.minGuests + 1 }, (_, index) => this.minGuests + index);
+    }
+
+    get reservationNights(): number {
+        if (!this.reservationForm.checkIn || !this.reservationForm.checkOut) {
+            return 0;
+        }
+
+        const checkIn = new Date(this.reservationForm.checkIn);
+        const checkOut = new Date(this.reservationForm.checkOut);
+        checkIn.setHours(0, 0, 0, 0);
+        checkOut.setHours(0, 0, 0, 0);
+
+        const diffMs = checkOut.getTime() - checkIn.getTime();
+        const nights = Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+        return Number.isFinite(nights) && nights > 0 ? nights : 0;
+    }
+
+    get totalPrice(): number {
+        return (this.accommodation()?.pricePerNight ?? 0) * this.reservationNights;
+    }
+
+    onGuestsChange(value: string | number): void {
+        this.reservationForm.spacesUsed = Number(value);
+        this.ensureValidSpacesUsed();
+    }
+
+    incrementAdults(): void {
+        this.setGuestCounts(this.adults() + 1, this.children());
+    }
+
+    decrementAdults(): void {
+        this.setGuestCounts(this.adults() - 1, this.children());
+    }
+
+    incrementChildren(): void {
+        this.setGuestCounts(this.adults(), this.children() + 1);
+    }
+
+    decrementChildren(): void {
+        this.setGuestCounts(this.adults(), this.children() - 1);
+    }
+
+    private setGuestCounts(adults: number, children: number): void {
+        const minAdults = 1;
+        adults = Math.max(minAdults, adults);
+        children = Math.max(0, children);
+
+        let total = adults + children;
+        if (total > this.maxGuests) {
+            const overflow = total - this.maxGuests;
+            children = Math.max(0, children - overflow);
+            total = adults + children;
+        }
+
+        if (total < this.minGuests) {
+            adults = Math.max(minAdults, this.minGuests);
+            children = 0;
+            total = adults;
+        }
+
+        this.adults.set(adults);
+        this.children.set(children);
+        this.reservationForm.spacesUsed = total;
+    }
+
+    submitReservation(): void {
+        this.reservationError.set(null);
+        this.reservationSuccess.set(null);
+
+        const validationError = this.validateReservationForm();
+        if (validationError) {
+            this.reservationError.set(validationError);
+            return;
+        }
+
+        if (!this.slug) {
+            this.reservationError.set('Nepodarilo sa urcit objekt pre rezervaciu.');
+            return;
+        }
+
+        this.isSubmittingReservation.set(true);
+
+        this.api.createReservation(this.slug, {
+            ...this.reservationForm,
+            guestName: this.reservationForm.guestName.trim(),
+            guestEmail: this.reservationForm.guestEmail.trim(),
+            spacesUsed: Number(this.reservationForm.spacesUsed),
+        }).subscribe({
+            next: () => {
+                this.isSubmittingReservation.set(false);
+                this.reservationSuccess.set('Predbezna rezervacia bola odoslana majitelovi.');
+                this.reservationForm = {
+                    guestName: '',
+                    guestEmail: '',
+                    checkIn: '',
+                    checkOut: '',
+                    spacesUsed: this.maxGuests,
+                };
+            },
+            error: (error) => {
+                this.isSubmittingReservation.set(false);
+                const apiMessage = typeof error?.error === 'string'
+                    ? error.error
+                    : error?.error?.message;
+                this.reservationError.set(apiMessage || 'Rezervaciu sa nepodarilo odoslat. Skus to prosim znovu.');
+            }
+        });
+    }
+
+    private ensureValidSpacesUsed(): void {
+        const spacesUsed = Number(this.reservationForm.spacesUsed || this.minGuests);
+        this.reservationForm.spacesUsed = Math.min(this.maxGuests, Math.max(this.minGuests, spacesUsed));
+    }
+
+    private validateReservationForm(): string | null {
+        const { guestName, guestEmail, checkIn, checkOut } = this.reservationForm;
+        const spacesUsed = Number(this.reservationForm.spacesUsed);
+
+        if (!guestName.trim()) {
+            return 'Dopln meno hosta.';
+        }
+
+        if (!guestEmail.trim()) {
+            return 'Dopln email hosta.';
+        }
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailPattern.test(guestEmail.trim())) {
+            return 'Zadaj platny email.';
+        }
+
+        if (!checkIn) {
+            return 'Vyber datum prichodu.';
+        }
+
+        if (!checkOut) {
+            return 'Vyber datum odchodu.';
+        }
+
+        if (this.reservationNights <= 0) {
+            return 'Datum odchodu musi byt neskor ako datum prichodu.';
+        }
+
+        if (!Number.isFinite(spacesUsed) || spacesUsed < this.minGuests || spacesUsed > this.maxGuests) {
+            return `Pocet hosti musi byt medzi ${this.minGuests} a ${this.maxGuests}.`;
+        }
+
+        return null;
     }
 
     @HostListener('document:keydown', ['$event'])

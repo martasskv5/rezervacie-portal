@@ -549,6 +549,8 @@
   position: sticky;
   top: 20px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  overflow: visible;
+  z-index: 1;
 
   @media (max-width: 900px) {
     position: static;
@@ -587,7 +589,8 @@
 }
 
 .form-group {
-  margin-bottom: 1rem;
+  margin-bottom: 1.25rem;
+  position: relative;
 
   label {
     display: block;
@@ -598,20 +601,109 @@
   }
 }
 
+.guest-summary {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 0.95rem 0.9rem;
+  border: 1px solid rgba(78, 219, 212, 0.35);
+  border-radius: 12px;
+  background: rgba(78, 219, 212, 0.08);
+  margin-bottom: 0.75rem;
+}
+
+.guest-summary-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.guest-summary-count {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: var(--primary-dark);
+}
+
+.guest-counter-panel {
+  display: grid;
+  gap: 0.75rem;
+  padding: 1rem;
+  margin-bottom: 1.5rem;
+  border-radius: 12px;
+  border: 1px solid var(--border-gray);
+  background: #ffffff;
+}
+
+.guest-counter-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.guest-counter-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.guest-counter-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.counter-btn {
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 999px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: #ffffff;
+  color: var(--text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: background 150ms ease, transform 150ms ease;
+}
+
+.counter-btn:hover:not(:disabled) {
+  background: rgba(78, 219, 212, 0.12);
+}
+
+.counter-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.counter-value {
+  min-width: 2rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.field-hint {
+  margin: 0.45rem 0 0;
+  font-size: 0.82rem;
+  color: var(--text-light);
+}
+
 .form-input {
   width: 100%;
-  padding: 0.75rem;
-  border: 1px solid var(--border-gray);
-  border-radius: 6px;
+  padding: 0.85rem 0.95rem;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  border-radius: 10px;
   font-size: 0.95rem;
   color: var(--text);
-  background: #ffffff;
-  transition: border-color 150ms ease, box-shadow 150ms ease;
+  background: #f8fafc;
+  transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
 
   &:focus {
     outline: none;
     border-color: var(--primary);
-    box-shadow: 0 0 0 3px rgba(78, 219, 212, 0.1);
+    box-shadow: 0 0 0 3px rgba(78, 219, 212, 0.12);
+    background: #ffffff;
   }
 
   &::-webkit-calendar-picker-indicator {
@@ -653,25 +745,58 @@
 }
 
 .btn-primary {
-  background: var(--primary);
-  color: #ffffff;
-  border: none;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
+  background: #4edbd4 !important;
+  color: #ffffff !important;
+  border: 1px solid #3bc9c0 !important;
+  padding: 0.95rem 1rem;
+  border-radius: 14px;
   font-size: 1rem;
   font-weight: 700;
   cursor: pointer;
-  transition: background 150ms ease, transform 150ms ease;
-  margin-bottom: 1.5rem;
+  transition: background 150ms ease, transform 150ms ease, box-shadow 150ms ease;
+  margin: 1.25rem 0 0;
+  display: block;
+  width: 100%;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 14px 24px rgba(78, 219, 212, 0.2);
+  text-align: center;
+  min-height: 52px;
 
   &:hover {
-    background: var(--primary-dark);
-    transform: translateY(-2px);
+    background: #3bc9c0 !important;
+    transform: translateY(-1px);
   }
 
   &:active {
     transform: translateY(0);
   }
+
+  &:disabled {
+    opacity: 0.7;
+    cursor: wait;
+    transform: none;
+  }
+}
+
+.form-message {
+  margin: 0 0 1rem;
+  padding: 0.8rem 0.9rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  line-height: 1.4;
+}
+
+.form-message-error {
+  background: #fef2f2;
+  color: #b91c1c;
+  border: 1px solid #fecaca;
+}
+
+.form-message-success {
+  background: #ecfdf5;
+  color: #047857;
+  border: 1px solid #a7f3d0;
 }
 
 .btn-secondary {
