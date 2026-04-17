@@ -1,0 +1,207 @@
+<div class="accommodation-detail" *ngIf="accommodation()">
+  <section class="gallery-section">
+    <div class="gallery-container">
+      <div class="gallery-main" (click)="openLightbox(0)">
+        <img [src]="getMainPhoto()" [alt]="accommodation()?.title" />
+      </div>
+
+      <div class="gallery-thumbs">
+        <div *ngFor="let photo of getThumbPhotos(); let i = index" class="thumb" (click)="openLightbox(i + 1)">
+          <img [src]="photo" [alt]="accommodation()?.title" />
+        </div>
+        <div *ngIf="getRemainingPhotos() > 0 && getMorePhotosPreview()" class="thumb thumb-more"
+          (click)="openLightbox(4)">
+          <img [src]="getMorePhotosPreview()!" [alt]="accommodation()?.title" />
+          <div class="overlay">{{ 'detail.morePhotos' | translate:{ count: getRemainingPhotos() } }}</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-section">
+    <div class="content-wrapper">
+      <div class="content-main">
+        <div class="accommodation-header">
+          <h1>{{ accommodation()?.title }}</h1>
+        </div>
+
+        <p class="location">{{ accommodation()?.address }}</p>
+
+        <div class="amenities-section">
+          <h3>{{ 'detail.amenities' | translate }}</h3>
+          <div class="amenities-grid">
+            @for (amenity of amenities() ?? []; track $index) {
+            <div class="amenity-item">
+              <nb-icon [icon]="amenity.iconSlug" size="medium" [pack]="amenity.iconPack"></nb-icon>
+              <span>{{ amenity.name }}</span>
+            </div>
+            }
+          </div>
+        </div>
+
+        <div class="description-section">
+          <h3>{{ 'detail.about' | translate }}</h3>
+          <div [innerHTML]="accommodation()?.description"></div>
+        </div>
+
+        <div class="calendar-section">
+          <div class="calendar-header">
+            <h3>Dostupnost</h3>
+            <p>Pozri si obsadenost na najblizsich 8 mesiacov a najdi si termin, ktory ti sadne.</p>
+          </div>
+
+          <div class="calendar-shell">
+            <rezervacie-calendar-root
+              [slug]="slug!"
+              size="medium"
+              number-of-calendars-input="8"
+              bounding-month-input="false"
+              show-legend-input="true"
+            ></rezervacie-calendar-root>
+          </div>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="booking-card">
+          <div class="price-section">
+            <p class="price-label">{{ 'detail.from' | translate }}</p>
+            <p class="price-value">{{ accommodation()?.pricePerNight }} &euro;<span class="price-period">{{ 'detail.perNight'
+                | translate }}</span></p>
+          </div>
+
+          <div class="form-group">
+            <label for="guest-name">Meno</label>
+            <input
+              type="text"
+              id="guest-name"
+              class="form-input"
+              [(ngModel)]="reservationForm.guestName"
+              name="guestName" />
+          </div>
+
+          <div class="form-group">
+            <label for="guest-email">Email</label>
+            <input
+              type="email"
+              id="guest-email"
+              class="form-input"
+              [(ngModel)]="reservationForm.guestEmail"
+              name="guestEmail" />
+          </div>
+
+          <div class="form-group">
+            <label for="check-in">{{ 'detail.checkIn' | translate }}</label>
+            <input
+              type="date"
+              id="check-in"
+              class="form-input"
+              [(ngModel)]="reservationForm.checkIn"
+              name="checkIn" />
+          </div>
+
+          <div class="form-group">
+            <label for="check-out">{{ 'detail.checkOut' | translate }}</label>
+            <input
+              type="date"
+              id="check-out"
+              class="form-input"
+              [(ngModel)]="reservationForm.checkOut"
+              name="checkOut" />
+          </div>
+
+          <div class="form-group guest-picker">
+            <label>{{ 'detail.guests' | translate }}</label>
+
+            <div class="guest-summary">
+              <div class="guest-summary-item">
+                <span class="guest-summary-count">{{ adults() }}</span>
+                <span>Dospelí</span>
+              </div>
+              <div class="guest-summary-item">
+                <span class="guest-summary-count">{{ children() }}</span>
+                <span>Deti</span>
+              </div>
+            </div>
+
+            <div class="guest-counter-panel">
+              <div class="guest-counter-row">
+                <div class="guest-counter-label">Dospelí</div>
+                <div class="guest-counter-controls">
+                  <button type="button" class="counter-btn" (click)="decrementAdults()" [disabled]="adults() <= 1">-</button>
+                  <span class="counter-value">{{ adults() }}</span>
+                  <button type="button" class="counter-btn" (click)="incrementAdults()" [disabled]="adults() + children() >= maxGuests">+</button>
+                </div>
+              </div>
+
+              <div class="guest-counter-row">
+                <div class="guest-counter-label">Deti</div>
+                <div class="guest-counter-controls">
+                  <button type="button" class="counter-btn" (click)="decrementChildren()" [disabled]="children() <= 0">-</button>
+                  <span class="counter-value">{{ children() }}</span>
+                  <button type="button" class="counter-btn" (click)="incrementChildren()" [disabled]="adults() + children() >= maxGuests">+</button>
+                </div>
+              </div>
+            </div>
+
+            <p class="field-hint" *ngIf="accommodation()">Povoleny pocet hosti: {{ minGuests }} - {{ maxGuests }}</p>
+          </div>
+
+          <div class="total-price" *ngIf="accommodation()">
+            <p class="total-label">{{ 'detail.total' | translate }}</p>
+            <p class="total-value">{{ totalPrice }} &euro;</p>
+            <p class="total-sublabel">{{ 'detail.forNights' | translate:{ count: reservationNights } }}</p>
+          </div>
+
+          <p class="form-message form-message-error" *ngIf="reservationError()">{{ reservationError() }}</p>
+          <p class="form-message form-message-success" *ngIf="reservationSuccess()">{{ reservationSuccess() }}</p>
+
+          <button
+            class="btn btn-primary btn-block"
+            type="button"
+            [disabled]="isSubmittingReservation()"
+            (click)="submitReservation()">
+            {{ isSubmittingReservation() ? 'Odosielam...' : ('detail.reserve' | translate) }}
+          </button>
+
+          <div class="owner-section">
+            <div class="owner-header">
+              <div>
+                <p class="owner-name">{{ 'detail.ownerName' | translate }}</p>
+                <p class="owner-meta">{{ 'detail.ownerMeta' | translate }}</p>
+              </div>
+            </div>
+
+            <button class="btn btn-secondary btn-block">{{ 'detail.contactOwner' | translate }}</button>
+            <button class="btn btn-secondary btn-block">{{ 'detail.showNumber' | translate }}</button>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+</div>
+
+<div *ngIf="lightboxIndex() !== null" class="lightbox" (click)="closeLightbox()">
+  <button type="button" class="lightbox-close" (click)="closeLightbox(); $event.stopPropagation()"
+    aria-label="Close gallery">
+    &times;
+  </button>
+
+  <button type="button" class="lightbox-nav lightbox-nav-prev" (click)="showPreviousPhoto(); $event.stopPropagation()"
+    aria-label="Previous photo">
+    &#8249;
+  </button>
+
+  <div class="lightbox-content" (click)="$event.stopPropagation()">
+    <img *ngIf="getActiveLightboxPhoto()" [src]="getActiveLightboxPhoto()!" [alt]="accommodation()?.title" />
+  </div>
+
+  <button type="button" class="lightbox-nav lightbox-nav-next" (click)="showNextPhoto(); $event.stopPropagation()"
+    aria-label="Next photo">
+    &#8250;
+  </button>
+</div>
+
+<div *ngIf="!accommodation()" class="no-accommodation">
+  <p>{{ 'detail.notFound' | translate }}</p>
+</div>

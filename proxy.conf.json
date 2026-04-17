@@ -1,0 +1,26 @@
+{
+  "/dashboard": {
+    "target": "https://rezervacie.tail180835.ts.net/dashboard/",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/dashboard": ""
+    }
+  },
+  "/api": {
+    "target": "https://rezervacie.tail180835.ts.net/api/",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/api": ""
+    }
+  },
+  "/images": {
+    "target": "https://rezervacie.tail180835.ts.net/images/",
+    "secure": false,
+    "changeOrigin": true,
+    "pathRewrite": {
+      "^/images": ""
+    }
+  }
+}

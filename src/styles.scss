@@ -1,1 +1,85 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@nebular/theme/styles/theming' as *;
+@use '@nebular/theme/styles/globals' as *;
+@use '@nebular/theme/styles/themes/default';
+@use 'themes' as *;
+@use 'styles/flag-icons' as *;
+@use '@0z6sw/rezervacie-calendar/styles' as calendar;
+
+@include nb-install() {
+    @include nb-theme-global();
+}
+
+/* GLOBÁLNE ODSTRÁNENIE VŠETKÝCH TIEŇOV A ČIAR */
+nb-layout-header,
+.layout-header,
+nb-list,
+nb-list-item,
+nb-card,
+.menu-item,
+.dropdown {
+    box-shadow: none !important;
+    border: none !important;
+    border-bottom: none !important;
+    background-image: none !important;
+}
+
+/* OPRAVA BIELÉHO SEARCH BARU A TLAČIDIEL */
+.search {
+    background-color: #ffffff !important;
+    opacity: 1 !important;
+    border-radius: 50px !important;
+}
+
+/* Všetky tlačidlá so statusom primary - TYRKYSOVÉ */
+button[nbButton][status="primary"],
+button[status="primary"],
+.status-primary,
+nb-badge.status-primary,
+.badge-primary {
+    background-color: #48d1cc !important;
+    border-color: #48d1cc !important;
+    color: #ffffff !important;
+}
+
+/* Hover stavy pre tyrkysové tlačidlá */
+button[nbButton][status="primary"]:hover,
+button[status="primary"]:hover,
+.status-primary:hover {
+    background-color: #3ebbb6 !important;
+    border-color: #3ebbb6 !important;
+}
+
+/* Prihlásenie v headeri - ČIERNE PÍSMO BEZ POZADIA */
+button.login,
+button[nbButton].appearance-ghost.status-basic {
+    color: #000000 !important;
+    background: transparent !important;
+    border: none !important;
+    font-weight: 800 !important;
+    text-transform: uppercase;
+}
+
+/* Calendar: remove rounded caps on reservation ranges at month edges */
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty),
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).start,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).end,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).green,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).yellow,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).blue,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).red {
+    border-radius: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty) .cell-content,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).start .cell-content,
+rezervacie-calendar-root nb-calendar-picker .range-cell.in-range.selected:not(.disabled):not(.empty).end .cell-content {
+    border-radius: 0 !important;
+    border-top-left-radius: 0 !important;
+    border-bottom-left-radius: 0 !important;
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}

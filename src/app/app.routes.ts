@@ -1,3 +1,30 @@
 import { Routes } from '@angular/router';
+import { LayoutComponent } from './core/layout/layout';
+import { HomeComponent } from './pages/home/home';
+import { RegistrationLandingComponent } from './pages/registration-landing/registration-landing';
+import { AccommodationDetailComponent } from './pages/accommodation-detail/accommodation-detail';
 
-export const routes: Routes = [];
+export const routes: Routes = [
+  {
+    path: '',
+    component: LayoutComponent,
+    children: [
+      {
+        path: '',
+        component: HomeComponent
+      },
+      {
+        path: 'ubytovanie/:slug',
+        component: AccommodationDetailComponent
+      },
+      {
+        path: 'registracia',
+        component: RegistrationLandingComponent
+      },
+      {
+        path: '**',
+        redirectTo: ''
+      }
+    ]
+  }
+];

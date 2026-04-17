@@ -1,0 +1,36 @@
+<app-hero-search (typeChange)="onTypeChange($event)"></app-hero-search>
+
+<main class="container">
+	<app-popular-places #places></app-popular-places>
+
+	<app-featured-accommodations></app-featured-accommodations>
+
+  <section class="about-portal">
+    <div class="about-copy">
+      <span class="eyebrow">{{ 'home.about.eyebrow' | translate }}</span>
+      <h2>{{ 'home.about.title' | translate }}</h2>
+      <p>{{ 'home.about.lead' | translate }}</p>
+    </div>
+
+    <div class="about-grid">
+      <article class="about-card">
+        <span class="card-index">01</span>
+        <h3>{{ 'home.about.card1.title' | translate }}</h3>
+        <p>{{ 'home.about.card1.text' | translate }}</p>
+      </article>
+
+      <article class="about-card">
+        <span class="card-index">02</span>
+        <h3>{{ 'home.about.card2.title' | translate }}</h3>
+        <p>{{ 'home.about.card2.text' | translate }}</p>
+      </article>
+
+      <article class="about-card">
+        <span class="card-index">03</span>
+        <h3>{{ 'home.about.card3.title' | translate }}</h3>
+        <p>{{ 'home.about.card3.text' | translate }}</p>
+      </article>
+    </div>
+  </section>
+</main>
+

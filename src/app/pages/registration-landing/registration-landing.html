@@ -1,0 +1,63 @@
+<section class="registration-landing">
+    <div class="container hero">
+        <div class="left">
+            <h1>{{ 'registration.title' | translate }}</h1>
+
+            <ul class="benefits">
+                <li>
+                    <span class="icon">
+                        <nb-icon icon="checkmark-outline" pack="eva" [style.color]="success"></nb-icon>
+                    </span>
+                    <div>
+                        <strong>{{ 'registration.benefit1.title' | translate }}</strong>
+                        <div class="muted">{{ 'registration.benefit1.text' | translate }}</div>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">
+                        <nb-icon icon="checkmark-outline" pack="eva" [style.color]="success"></nb-icon>
+                    </span>
+                    <div>
+                        <strong>{{ 'registration.benefit2.title' | translate }}</strong>
+                        <div class="muted">{{ 'registration.benefit2.text' | translate }}</div>
+                    </div>
+                </li>
+                <li>
+                    <span class="icon">
+                        <nb-icon icon="checkmark-outline" pack="eva" [style.color]="success"></nb-icon>
+                    </span>
+                    <div>
+                        <strong>{{ 'registration.benefit3.title' | translate }}</strong>
+                        <div class="muted">{{ 'registration.benefit3.text' | translate }}</div>
+                    </div>
+                </li>
+            </ul>
+
+            <button class="cta">{{ 'registration.cta' | translate }}</button>
+        </div>
+
+        <div class="right">
+            <div class="visual">
+                <div class="blob" aria-hidden="true"></div>
+
+                <div class="device">
+                    <div class="screen">
+                        <div class="widget reservations">
+                            <div class="label">{{ 'registration.reservations' | translate }}</div>
+                            <div class="value">24</div>
+                        </div>
+
+                        <div class="widget chart">
+                            <div class="label">{{ 'registration.bookingCount' | translate }}</div>
+                            <div class="chart-rows">
+                                <div class="bar" style="width: 60%"></div>
+                                <div class="bar" style="width: 80%"></div>
+                                <div class="bar" style="width: 50%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

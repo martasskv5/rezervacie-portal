@@ -1,0 +1,59 @@
+# Node.js with Angular
+# Build a Node.js project that uses Angular.
+# Add steps that analyze code, save build artifacts, deploy, and more:
+# https://docs.microsoft.com/azure/devops/pipelines/languages/javascript
+
+trigger:
+- develop
+
+pool:
+  name: ubuntu-server-24
+
+variables:
+  # Cesta k priečinku s npm cache (mimo pracovného adresára pre lepšiu stabilitu)
+  npm_config_cache: $(Pipeline.Workspace)/.npm
+
+steps:
+- task: NodeTool@0
+  inputs:
+    versionSource: 'spec'
+    versionSpec: '24.x'
+    checkLatest: true
+  displayName: 'Install Node.js'
+
+- script: |
+    npm install -g pnpm
+    pnpm --version
+    echo "##vso[task.setvariable variable=PNPM_HOME]$(pnpm config get pnpmHome)"
+  displayName: 'Install pnpm'
+
+- task: Cache@2
+  inputs:
+    key: 'pnpm | "$(Agent.OS)" | pnpm-lock.yaml'
+    restoreKeys: |
+        pnpm | "$(Agent.OS)"
+    path: $(PNPM_HOME)/store
+    cacheHitVar: CACHE_RESTORED
+  displayName: 'Cache pnpm store'
+
+- task: npmAuthenticate@0
+  inputs:
+    workingFile: '.npmrc'
+  displayName: 'Authenticate with Azure Artifacts'
+
+- script: |
+    pnpm install
+  displayName: 'Install dependencies'
+
+- script: |
+    pnpm run build
+  displayName: 'Build application'
+
+- script: |
+    # 1. Vymazať starý obsah (voliteľné, ale odporúčané)
+    rm -rf /www/rezervacie-portal/*
+    
+    # 2. Skopírovať nový build (cesta k dist závisí od názvu projektu v angular.json)
+    # Zvyčajne je to dist/browser alebo len dist/<nazov-projektu>
+    cp -r dist/rezervacie-portal/browser/* /www/rezervacie-portal/
+  displayName: 'Deploy to Web Folder'

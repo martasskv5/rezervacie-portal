@@ -1,0 +1,25 @@
+<section class="hero">
+    <div class="hero-inner">
+        <h1>{{ 'hero.title' | translate }}</h1>
+
+        <form class="search" (submit)="$event.preventDefault()">
+            <div class="field">
+                <input type="text" [placeholder]="'hero.destination' | translate" />
+            </div>
+
+            <div class="field">
+                <input type="text" [placeholder]="'hero.date' | translate" />
+            </div>
+
+            <div class="field">
+                <input type="text" [placeholder]="'hero.people' | translate" />
+            </div>
+
+            <div class="field">
+                <input type="text" [placeholder]="'hero.accommodationType' | translate" />
+            </div>
+
+            <button nbButton class="cta btn-mentol" [attr.aria-label]="'hero.search' | translate">{{ 'hero.search' | translate }}</button>
+        </form>
+    </div>
+</section>

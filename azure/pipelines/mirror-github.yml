@@ -1,0 +1,32 @@
+trigger:
+  branches:
+    include:
+      - '*'
+
+pool:
+  name: ubuntu-server-24
+
+variables:
+  githubRepo: 'martasskv5/rezervacie-portal'
+
+steps:
+  - checkout: self
+    fetchDepth: 0
+    persistCredentials: true
+
+  - script: |
+      set -euo pipefail
+      git config user.name "Azure DevOps Mirror"
+      git config user.email "devops@local"
+
+      git remote remove github 2>/dev/null || true
+      git remote add github "https://$(GITHUB_PAT)@github.com/$(githubRepo).git"
+
+      git fetch origin --prune --tags
+      git fetch github --prune --tags || true
+
+      git push github --all
+      git push github --tags
+    displayName: 'Mirror Azure -> GitHub'
+    env:
+      GITHUB_PAT: $(GITHUB_PAT)
