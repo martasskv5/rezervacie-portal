@@ -5,7 +5,7 @@ pool:
   name: production
 
 variables:
-  registryHost: 172.19.0.2:5001
+  registryHost: 172.19.0.2:5000
   imageRepository: rezervacie-portal
   imageRetentionCount: 5
   portainerWebhookUrl: ''
