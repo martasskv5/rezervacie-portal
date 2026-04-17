@@ -67,9 +67,11 @@ stages:
                 exit 1
               fi
 
-              docker build -f Dockerfile -t $(registryHost)/$(imageRepository):${IMAGE_TAG} -t $(registryHost)/$(imageRepository):prod-latest .
-              docker push $(registryHost)/$(imageRepository):${IMAGE_TAG}
-              docker push $(registryHost)/$(imageRepository):prod-latest
+              docker buildx version
+              docker buildx build \
+                --file Dockerfile \
+                --output "type=image,name=$(registryHost)/$(imageRepository):${IMAGE_TAG},name=$(registryHost)/$(imageRepository):prod-latest,push=true,registry.insecure=true" \
+                .
 
               echo "Pruning old semver tags from $(imageRepository); keeping $(imageRetentionCount)."
               TAGS_JSON="$(curl -fsS "http://$(registryHost)/v2/$(imageRepository)/tags/list" || true)"
