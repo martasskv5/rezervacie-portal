@@ -8,7 +8,7 @@
     }
   },
   "/api": {
-    "target": "https://rezervacie.tail180835.ts.net/api/",
+    "target": "https://localhost:5000",
     "secure": false,
     "changeOrigin": true,
     "pathRewrite": {
