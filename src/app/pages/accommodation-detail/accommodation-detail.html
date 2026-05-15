@@ -2,16 +2,16 @@
   <section class="gallery-section">
     <div class="gallery-container">
       <div class="gallery-main" (click)="openLightbox(0)">
-        <img [src]="getMainPhoto()" [alt]="accommodation()?.title" />
+        <img [src]="getMainPhoto()" [alt]="accommodation()?.title" fetchpriority="high" decoding="async" />
       </div>
 
       <div class="gallery-thumbs">
         <div *ngFor="let photo of getThumbPhotos(); let i = index" class="thumb" (click)="openLightbox(i + 1)">
-          <img [src]="photo" [alt]="accommodation()?.title" />
+          <img [src]="photo" [alt]="accommodation()?.title" loading="lazy" decoding="async" />
         </div>
         <div *ngIf="getRemainingPhotos() > 0 && getMorePhotosPreview()" class="thumb thumb-more"
           (click)="openLightbox(4)">
-          <img [src]="getMorePhotosPreview()!" [alt]="accommodation()?.title" />
+          <img [src]="getMorePhotosPreview()!" [alt]="accommodation()?.title" loading="lazy" decoding="async" />
           <div class="overlay">{{ 'detail.morePhotos' | translate:{ count: getRemainingPhotos() } }}</div>
         </div>
       </div>
@@ -193,7 +193,7 @@
   </button>
 
   <div class="lightbox-content" (click)="$event.stopPropagation()">
-    <img *ngIf="getActiveLightboxPhoto()" [src]="getActiveLightboxPhoto()!" [alt]="accommodation()?.title" />
+    <img *ngIf="getActiveLightboxPhoto()" [src]="getActiveLightboxPhoto()!" [alt]="accommodation()?.title" decoding="async" />
   </div>
 
   <button type="button" class="lightbox-nav lightbox-nav-next" (click)="showNextPhoto(); $event.stopPropagation()"

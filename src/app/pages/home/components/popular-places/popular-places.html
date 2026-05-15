@@ -10,7 +10,7 @@
 
     <div class="grid" *ngIf="visiblePlaces.length; else emptyPlaces">
       <article class="card" [ngClass]="p.layoutClass" *ngFor="let p of visiblePlaces">
-        <img [src]="p.image" [alt]="p.name" />
+        <img [src]="p.image" [alt]="p.name" loading="lazy" decoding="async" />
         <div class="overlay"></div>
         <div class="info">
           <h3>{{ p.name }}</h3>

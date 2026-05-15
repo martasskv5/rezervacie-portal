@@ -67,12 +67,12 @@ export class AccommodationDetailComponent implements OnInit {
     }
 
     getGalleyPhotos(): string[] {
-        return ['https://source.unsplash.com/1200x600/?accommodation'];
+        return ['/hero.jpg'];
     }
 
     getMainPhoto(): string {
         const primaryPhoto = this.images()?.filter(img => img.isPrimary)[0];
-        return primaryPhoto ? primaryPhoto.imageUrl : 'https://source.unsplash.com/1200x600/?accommodation';
+        return primaryPhoto ? primaryPhoto.imageUrl : '/hero.jpg';
     }
 
     getGalleryPhotos(): string[] {

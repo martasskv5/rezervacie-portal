@@ -5,7 +5,7 @@
 		<ng-container *ngIf="accommodations$ | async as list">
 			<a [routerLink]="['/ubytovanie', a.id]" class="card" *ngFor="let a of list">
 				<div class="thumb">
-					<img [src]="a.img || a.image || 'https://source.unsplash.com/800x600/?cabin,mountain'" [alt]="a.name || ('featured.defaultAlt' | translate)" />
+					<img [src]="a.img || a.image || '/hero.jpg'" [alt]="a.name || ('featured.defaultAlt' | translate)" loading="lazy" decoding="async" />
 					<span class="badge" *ngIf="a.badge">{{ a.badge }}</span>
 				</div>
 
