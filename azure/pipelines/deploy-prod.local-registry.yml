@@ -5,10 +5,10 @@ pool:
   name: production
 
 variables:
-  registryHost: 172.19.0.2:5000
+  registryHost: 10.88.1.42:5000
   imageRepository: rezervacie-portal
   imageRetentionCount: 5
-  portainerWebhookUrl: ''
+  portainerWebhookUrl: 'https://portainer.martas.internal/api/stacks/webhooks/f1704093-6df1-489c-affe-c007ed5ff9d7'
   npm_config_cache: $(Pipeline.Workspace)/.npm
 
 stages:
@@ -67,9 +67,11 @@ stages:
                 exit 1
               fi
 
-              docker build -f Dockerfile -t $(registryHost)/$(imageRepository):${IMAGE_TAG} -t $(registryHost)/$(imageRepository):prod-latest .
-              docker push $(registryHost)/$(imageRepository):${IMAGE_TAG}
-              docker push $(registryHost)/$(imageRepository):prod-latest
+              docker buildx version
+              docker buildx build \
+                --file Dockerfile \
+                --output "type=image,name=$(registryHost)/$(imageRepository):${IMAGE_TAG},name=$(registryHost)/$(imageRepository):prod-latest,push=true,registry.insecure=true" \
+                .
 
               echo "Pruning old semver tags from $(imageRepository); keeping $(imageRetentionCount)."
               TAGS_JSON="$(curl -fsS "http://$(registryHost)/v2/$(imageRepository)/tags/list" || true)"
