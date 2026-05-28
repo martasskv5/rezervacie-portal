@@ -1,24 +1,12 @@
 <section class="search-page">
   <div class="search-hero">
-    <div class="container">
-      <div class="search-toolbar">
-        <div class="search-summary">
-          <div class="summary-item">
-            <span class="label">Miesto</span>
-            <strong>{{ destination || 'Vyhľadať mesto alebo lokalitu' }}</strong>
-          </div>
-          <div class="summary-item">
-            <span class="label">Dátum</span>
-            <strong>{{ checkIn || 'Príchod' }} – {{ checkOut || 'Odchod' }}</strong>
-          </div>
-          <div class="summary-item">
-            <span class="label">Hostia</span>
-            <strong>{{ adults }} dospelí, {{ children }} detí</strong>
-          </div>
-        </div>
-        <button class="filter-btn">Filtrovať</button>
-      </div>
-    </div>
+    <app-hero-search
+      [initialDestination]="destination"
+      [initialCheckIn]="checkIn"
+      [initialCheckOut]="checkOut"
+      [initialAdults]="adults"
+      [initialChildren]="children"
+    ></app-hero-search>
   </div>
 
   <main class="container results">
@@ -29,10 +17,10 @@
           <p>{{ totalCount }} objektov</p>
         </div>
         <nav class="results-tabs">
-          <button class="active">TOP ponuky</button>
-          <button>Najlepšie hodnotené</button>
-          <button>Najlacnejšie</button>
-          <button>Kapacita</button>
+          <button class="active" [class.active]="sortMode === 'top'" type="button" (click)="setSortMode('top')">TOP ponuky</button>
+          <button type="button" [class.active]="sortMode === 'best'" (click)="setSortMode('best')">Najlepšie hodnotené</button>
+          <button type="button" [class.active]="sortMode === 'cheapest'" (click)="setSortMode('cheapest')">Najlacnejšie</button>
+          <button type="button" [class.active]="sortMode === 'capacity'" (click)="setSortMode('capacity')">Kapacita</button>
         </nav>
       </div>
 
@@ -41,8 +29,8 @@
         Neboli nájdené žiadne objekty.
       </div>
 
-      <div *ngIf="!loading && items.length > 0">
-        <div *ngFor="let item of items" class="result-card">
+      <div *ngIf="!loading && sortedItems.length > 0">
+        <div *ngFor="let item of sortedItems" class="result-card">
           <div class="card-image">
             <img [src]="item.imageUrl || '/page.jpg'" alt="{{ item.title }}" class="thumb" loading="lazy" />
             <span class="badge">TOP</span>

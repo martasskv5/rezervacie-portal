@@ -1,5 +1,6 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
+import { Router } from '@angular/router';
 
 import { Accommodation } from '@shared/models/accommodation-type';
 import { AccommodationService } from '@shared/services/accommodation.service';
@@ -30,6 +31,7 @@ const PAGE_LAYOUT_CLASSES = ['card-large', 'card-tall', 'card-tall', 'card-squar
 })
 export class PopularPlacesComponent implements OnInit {
   private readonly accommodationService = inject(AccommodationService);
+  private readonly router = inject(Router);
 
   private readonly placeConfigs: PopularPlaceConfig[] = [
     {
@@ -72,7 +74,7 @@ export class PopularPlacesComponent implements OnInit {
       image: '/terchova.jpg',
       type: 'chata',
       fallbackCount: 180,
-      matchTerms: ['slovensky raj', 'hrabusice', 'dedinky', 'spisska nova ves', 'cingov']
+      matchTerms: ['terchova', 'zazriva', 'zabia', 'vratna', 'malá fatra']
     },
     {
       name: 'Banská Štiavnica',
@@ -123,7 +125,7 @@ export class PopularPlacesComponent implements OnInit {
 
   visiblePlaces: PopularPlaceCard[] = this.placeConfigs.slice(0, PAGE_SIZE).map((place, index) => ({
     ...place,
-    count: place.fallbackCount,
+    count: 0,
     layoutClass: PAGE_LAYOUT_CLASSES[index] ?? 'card-square'
   }));
   totalPages = Math.max(1, Math.ceil(this.placeConfigs.length / PAGE_SIZE));
@@ -137,6 +139,10 @@ export class PopularPlacesComponent implements OnInit {
       });
 
     this.rebuildVisiblePlaces();
+  }
+
+  goToAllLocations(): void {
+    this.router.navigate(['/locations']);
   }
 
   filterByType(type: string) {
@@ -191,9 +197,11 @@ export class PopularPlacesComponent implements OnInit {
   }
 
   private getAccommodationCount(place: PopularPlaceConfig): number {
-    // Once the service returns the full portal inventory, these counts become fully data-driven.
-    const liveCount = this.allAccommodations.filter(accommodation => this.matchesPlace(place, accommodation)).length;
-    return liveCount || place.fallbackCount;
+    return this.allAccommodations.filter(accommodation => this.matchesPlace(place, accommodation)).length;
+  }
+
+  goToLocation(place: PopularPlaceCard) {
+    this.router.navigate(['/search'], { queryParams: { destination: place.name } });
   }
 
   private matchesPlace(place: PopularPlaceConfig, accommodation: Accommodation): boolean {
@@ -204,9 +212,19 @@ export class PopularPlacesComponent implements OnInit {
       accommodation.description
     ]
       .filter(Boolean)
-      .join(' ')
-      .toLowerCase();
+      .join(' ');
 
-    return place.matchTerms.some(term => haystack.includes(term));
+    const normalizedHaystack = this.normalizeString(haystack);
+    const normalizedName = this.normalizeString(place.name);
+
+    return place.matchTerms.some(term => normalizedHaystack.includes(this.normalizeString(term)))
+      || normalizedHaystack.includes(normalizedName);
+  }
+
+  private normalizeString(value: string): string {
+    return value
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase();
   }
 }

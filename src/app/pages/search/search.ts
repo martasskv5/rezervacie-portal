@@ -3,11 +3,12 @@ import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Api } from '@core/api/api.service';
 import { SearchResult } from '../../shared/models/SearchResult';
+import { HeroSearchComponent } from '../home/components/hero-search/hero-search';
 
 @Component({
   standalone: true,
   selector: 'app-search',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, HeroSearchComponent],
   templateUrl: './search.html',
   styleUrls: ['./search.scss']
 })
@@ -16,6 +17,8 @@ export class SearchComponent implements OnInit {
   private api = inject(Api);
 
   items: SearchResult[] = [];
+  sortedItems: SearchResult[] = [];
+  sortMode: 'top' | 'best' | 'cheapest' | 'capacity' = 'top';
   totalCount = 0;
   loading = false;
   destination = '';
@@ -54,6 +57,7 @@ export class SearchComponent implements OnInit {
         this.totalCount = res.totalCount;
         this.items = res.items;
         this.totalPages = Math.max(1, Math.ceil(res.totalCount / this.pageSize));
+        this.applySort();
         this.loading = false;
       },
       error: err => {
@@ -71,6 +75,38 @@ export class SearchComponent implements OnInit {
     this.page = page;
     history.replaceState(null, '', this.buildUrlWithPage(page));
     this.fetch();
+  }
+
+  setSortMode(mode: 'top' | 'best' | 'cheapest' | 'capacity') {
+    if (this.sortMode === mode) {
+      return;
+    }
+
+    this.sortMode = mode;
+    this.applySort();
+  }
+
+  private applySort() {
+    const items = [...this.items];
+
+    switch (this.sortMode) {
+      case 'cheapest':
+        this.sortedItems = items.sort((a, b) => (a.pricePerNight ?? 0) - (b.pricePerNight ?? 0));
+        break;
+      case 'capacity':
+        this.sortedItems = items.sort((a, b) => (b.maxGuests ?? 0) - (a.maxGuests ?? 0));
+        break;
+      case 'best':
+        this.sortedItems = items.sort((a, b) => {
+          const aTitle = a.title?.toLowerCase() ?? '';
+          const bTitle = b.title?.toLowerCase() ?? '';
+          return aTitle.localeCompare(bTitle);
+        });
+        break;
+      default:
+        this.sortedItems = items;
+        break;
+    }
   }
 
   get pageNumbers(): number[] {

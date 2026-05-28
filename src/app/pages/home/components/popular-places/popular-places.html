@@ -9,7 +9,7 @@
     </button>
 
     <div class="grid" *ngIf="visiblePlaces.length; else emptyPlaces">
-      <article class="card" [ngClass]="p.layoutClass" *ngFor="let p of visiblePlaces">
+      <article class="card" [ngClass]="p.layoutClass" *ngFor="let p of visiblePlaces" (click)="goToLocation(p)">
         <img [src]="p.image" [alt]="p.name" loading="lazy" decoding="async" />
         <div class="overlay"></div>
         <div class="info">
@@ -40,7 +40,7 @@
   </div>
 
   <div class="popular-actions">
-    <button type="button" class="action-btn">Všetky obce a mestá</button>
+    <button type="button" class="action-btn" (click)="goToAllLocations()">Všetky obce a mestá</button>
     <button type="button" class="action-btn">Všetky regióny</button>
     <button type="button" class="action-btn">Všetky okresy a kraje</button>
   </div>

@@ -7,12 +7,20 @@
 				<div class="thumb">
 					<img [src]="a.img || a.image || '/hero.jpg'" [alt]="a.name || ('featured.defaultAlt' | translate)" loading="lazy" decoding="async" />
 					<span class="badge" *ngIf="a.badge">{{ a.badge }}</span>
+					<span class="favorite" aria-hidden="true">♥</span>
 				</div>
 
 				<div class="meta">
-					<h3>{{ a.name || ('featured.defaultName' | translate) }}</h3>
+					<div class="meta-heading">
+						<h3>{{ a.name || ('featured.defaultName' | translate) }}</h3>
+						<span class="rating" *ngIf="a.rating">{{ a.rating.toFixed(1) }}</span>
+					</div>
+
 					<div class="loc">📍 {{ a.location || a.city || ('featured.defaultLocation' | translate) }}</div>
-					<div class="price">{{ 'featured.price' | translate:{ price: a.price || a.priceFrom || 15 } }}</div>
+					<div class="details">
+						<span *ngIf="a.beds">{{ a.beds }} lôžok</span>
+						<span *ngIf="a.priceFrom">od {{ a.priceFrom }} € objekt / noc</span>
+					</div>
 				</div>
 			</a>
 		</ng-container>

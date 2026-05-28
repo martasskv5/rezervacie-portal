@@ -1,0 +1,21 @@
+<section class="locations-page">
+  <div class="locations-header">
+    <h1>Mestá a obce na Slovensku</h1>
+    <p>Tu sú všetky mestá a obce, kde máme aktuálne ubytovania.</p>
+  </div>
+
+  <div *ngIf="loading" class="loading">Načítavam miesta...</div>
+  <div *ngIf="error" class="error">Nepodarilo sa načítať lokality. Skúste znova neskôr.</div>
+
+  <div *ngIf="!loading && !error" class="locations-grid">
+    <a
+      class="location-item"
+      *ngFor="let place of places"
+      [routerLink]="['/search']"
+      [queryParams]="{ destination: place.name }"
+    >
+      <span>{{ place.name }}</span>
+      <span>{{ place.count }}</span>
+    </a>
+  </div>
+</section>
