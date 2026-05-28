@@ -1,0 +1,95 @@
+<section class="search-page">
+  <div class="search-hero">
+    <div class="container">
+      <div class="search-toolbar">
+        <div class="search-summary">
+          <div class="summary-item">
+            <span class="label">Miesto</span>
+            <strong>{{ destination || 'Vyhľadať mesto alebo lokalitu' }}</strong>
+          </div>
+          <div class="summary-item">
+            <span class="label">Dátum</span>
+            <strong>{{ checkIn || 'Príchod' }} – {{ checkOut || 'Odchod' }}</strong>
+          </div>
+          <div class="summary-item">
+            <span class="label">Hostia</span>
+            <strong>{{ adults }} dospelí, {{ children }} detí</strong>
+          </div>
+        </div>
+        <button class="filter-btn">Filtrovať</button>
+      </div>
+    </div>
+  </div>
+
+  <main class="container results">
+    <div class="list">
+      <div class="results-header">
+        <div>
+          <h2>Výsledky vyhľadávania</h2>
+          <p>{{ totalCount }} objektov</p>
+        </div>
+        <nav class="results-tabs">
+          <button class="active">TOP ponuky</button>
+          <button>Najlepšie hodnotené</button>
+          <button>Najlacnejšie</button>
+          <button>Kapacita</button>
+        </nav>
+      </div>
+
+      <div *ngIf="loading" class="loading">Načítavam...</div>
+      <div *ngIf="!loading && items.length === 0" class="empty-state">
+        Neboli nájdené žiadne objekty.
+      </div>
+
+      <div *ngIf="!loading && items.length > 0">
+        <div *ngFor="let item of items" class="result-card">
+          <div class="card-image">
+            <img [src]="item.imageUrl || '/page.jpg'" alt="{{ item.title }}" class="thumb" loading="lazy" />
+            <span class="badge">TOP</span>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <div>
+                <h3>{{ item.title }}</h3>
+                <p class="location">{{ item.city }} • {{ item.address }}</p>
+              </div>
+              <div class="rating">
+                <span>9,7</span>
+                <small>Výnimočné</small>
+              </div>
+            </div>
+            <ul class="card-info">
+              <li>Kapacita: {{ item.maxGuests }} osôb</li>
+              <li>2 spálne • 1 kúpeľňa • kuchyňa</li>
+            </ul>
+            <div class="card-actions">
+              <div class="price">od <strong>{{ item.pricePerNight }} €</strong> osoba / noc</div>
+              <ng-container *ngIf="item.slug; else noDetail">
+                <a class="cta" [routerLink]="['/ubytovanie', item.slug]">Detail a kontakty</a>
+              </ng-container>
+              <ng-template #noDetail>
+                <span class="cta disabled">Detail nedostupný</span>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="page-btn" [disabled]="page === 1" (click)="goToPage(page - 1)">Predchádzajúca</button>
+      <button class="page-number" *ngFor="let pageNumber of pageNumbers" [class.active]="page === pageNumber" (click)="goToPage(pageNumber)">{{ pageNumber }}</button>
+      <button class="page-btn" [disabled]="page === totalPages" (click)="goToPage(page + 1)">Ďalšia</button>
+    </div>
+
+    <aside class="sidebar">
+      <div class="map-card">
+        <div class="map-label">zobraziť na mape</div>
+      </div>
+      <div class="tips-card">
+        <h4>Tipy na výlety v lokalite</h4>
+        <p>Pozrite si obľúbené a vyhľadávané miesta v okolí.</p>
+      </div>
+    </aside>
+  </main>
+</section>

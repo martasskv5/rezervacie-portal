@@ -20,6 +20,10 @@ export const routes: Routes = [
       {
         path: 'registracia',
         component: RegistrationLandingComponent
+      },
+      {
+        path: 'search',
+        loadComponent: () => import('./pages/search/search').then(m => m.SearchComponent)
       }
     ]
   }

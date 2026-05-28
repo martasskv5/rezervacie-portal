@@ -48,6 +48,9 @@
     .field {
       flex: 1 1 180px;
       min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .field input {
@@ -63,6 +66,14 @@
       &::placeholder {
         color: #8f9bb3 !important;
       }
+    }
+
+    .field nb-icon {
+      color: #48d1cc;
+      min-width: 28px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .cta {

@@ -1,6 +1,5 @@
 import { CommonModule } from '@angular/common';
 import { Component, OnInit, inject } from '@angular/core';
-import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 
 import { Accommodation } from '@shared/models/accommodation-type';
 import { AccommodationService } from '@shared/services/accommodation.service';
@@ -132,7 +131,6 @@ export class PopularPlacesComponent implements OnInit {
 
   ngOnInit(): void {
     this.accommodationService.getFeaturedAccommodations()
-      .pipe(takeUntilDestroyed())
       .subscribe(accommodations => {
         this.allAccommodations = accommodations;
         this.rebuildVisiblePlaces();

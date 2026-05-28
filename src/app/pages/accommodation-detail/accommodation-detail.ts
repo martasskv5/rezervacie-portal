@@ -45,24 +45,31 @@ export class AccommodationDetailComponent implements OnInit {
 
     ngOnInit(): void {
         this.route.paramMap.subscribe(params => {
-            this.slug = params.get('slug');
-            if (this.slug) {
-                this.api.getProperty(this.slug).subscribe({
-                    next: (data) => {
-                        this.accommodation.set(data);
-                        this.setGuestCounts(this.minGuests, 0);
-                    },
-                    error: (err) => console.error('Error fetching property:', err)
-                });
-                this.api.getImages(this.slug).subscribe({
-                    next: (data) => this.images.set(data),
-                    error: (err) => console.error('Error fetching images:', err)
-                });
-                this.api.getAminities(this.slug).subscribe({
-                    next: (data) => this.amenities.set(data),
-                    error: (err) => console.error('Error fetching amenities:', err)
-                });
+            const rawSlug = params.get('slug');
+            this.slug = rawSlug && rawSlug !== 'undefined' ? rawSlug : null;
+
+            if (!this.slug) {
+                console.warn('Accommodation slug is missing or invalid:', rawSlug);
+                return;
             }
+
+            this.api.getProperty(this.slug).subscribe({
+                next: (data) => {
+                    this.accommodation.set(data);
+                    this.setGuestCounts(this.minGuests, 0);
+                },
+                error: (err) => console.error('Error fetching property:', err)
+            });
+
+            this.api.getImages(this.slug).subscribe({
+                next: (data) => this.images.set(data),
+                error: (err) => console.error('Error fetching images:', err)
+            });
+
+            this.api.getAminities(this.slug).subscribe({
+                next: (data) => this.amenities.set(data),
+                error: (err) => console.error('Error fetching amenities:', err)
+            });
         });
     }
 

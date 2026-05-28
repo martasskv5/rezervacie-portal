@@ -2,24 +2,25 @@
     <div class="hero-inner">
         <h1>{{ 'hero.title' | translate }}</h1>
 
-        <form class="search" (submit)="$event.preventDefault()">
-            <div class="field">
-                <input type="text" [placeholder]="'hero.destination' | translate" />
+        <form class="search" (ngSubmit)="onSearch()">
+            <div class="field destination">
+                <nb-icon icon="pin-outline"></nb-icon>
+                <input name="destination" [(ngModel)]="destination" type="text" [placeholder]="'hero.destination' | translate" />
             </div>
 
-            <div class="field">
-                <input type="text" [placeholder]="'hero.date' | translate" />
+            <div class="field dates">
+                <nb-icon icon="calendar-outline"></nb-icon>
+                <input name="dates" [(ngModel)]="checkIn" type="text" placeholder="{{ 'hero.date' | translate }}" />
             </div>
 
-            <div class="field">
-                <input type="text" [placeholder]="'hero.people' | translate" />
+            <div class="field guests">
+                <nb-icon icon="people-outline"></nb-icon>
+                <input name="guests" [(ngModel)]="adults" type="number" min="1" />
             </div>
 
-            <div class="field">
-                <input type="text" [placeholder]="'hero.accommodationType' | translate" />
-            </div>
-
-            <button nbButton class="cta btn-mentol" [attr.aria-label]="'hero.search' | translate">{{ 'hero.search' | translate }}</button>
+            <button nbButton class="cta btn-mentol" [attr.aria-label]="'hero.search' | translate">{{ 'hero.search' | translate }}
+                <span *ngIf="resultCount != null">({{ resultCount }})</span>
+            </button>
         </form>
     </div>
 </section>
