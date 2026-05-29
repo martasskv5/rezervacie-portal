@@ -22,8 +22,12 @@ export const routes: Routes = [
         component: RegistrationLandingComponent
       },
       {
-        path: '**',
-        redirectTo: ''
+        path: 'search',
+        loadComponent: () => import('./pages/search/search').then(m => m.SearchComponent)
+      },
+      {
+        path: 'locations',
+        loadComponent: () => import('./pages/locations/locations').then(m => m.LocationsComponent)
       }
     ]
   }

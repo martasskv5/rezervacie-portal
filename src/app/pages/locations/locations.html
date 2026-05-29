@@ -1,0 +1,21 @@
+<section class="locations-page">
+  <div class="locations-header">
+    <h1>{{ 'locations.title' | translate }}</h1>
+    <p>{{ 'locations.subtitle' | translate }}</p>
+  </div>
+
+  <div *ngIf="loading" class="loading">{{ 'locations.loading' | translate }}</div>
+  <div *ngIf="error" class="error">{{ 'locations.error' | translate }}</div>
+
+  <div *ngIf="!loading && !error" class="locations-grid">
+    <a
+      class="location-item"
+      *ngFor="let place of places"
+      [routerLink]="['/search']"
+      [queryParams]="{ destination: place.name }"
+    >
+      <span>{{ place.name }}</span>
+      <span>{{ place.count }}</span>
+    </a>
+  </div>
+</section>

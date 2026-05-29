@@ -61,13 +61,13 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-size: 14px;
+    font-size: 16px;
     cursor: pointer;
     color: nb-theme(text-basic-color);
     text-decoration: none;
     border: 0;
     background: transparent !important;
-    padding: 10px 12px !important;
+    padding: 12px 16px !important;
     border-radius: 999px;
     line-height: 1.2;
     transition: background-color 0.2s ease, color 0.2s ease;
@@ -144,6 +144,86 @@
       color: #0f766e;
       outline: none;
     }
+  }
+
+  .favorites {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    margin-right: 8px;
+
+    .favorites-trigger {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 999px;
+      background: transparent !important;
+      border: 0;
+      cursor: pointer;
+      color: nb-theme(text-basic-color);
+    }
+
+    .fav-count {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #48d1cc;
+    }
+
+    .favorites-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 10px);
+      min-width: 240px;
+      max-width: 360px;
+      background: #ffffff;
+      border: 1px solid rgba(0,0,0,0.06);
+      border-radius: 10px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      padding: 0.5rem;
+      z-index: 50;
+    }
+
+    .favorites-title {
+      font-weight: 700;
+      padding: 0.5rem 0.5rem;
+    }
+
+    .favorites-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+      max-height: 280px;
+      overflow: auto;
+    }
+
+    .favorites-item {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.35rem 0.5rem;
+    }
+
+    .fav-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      border: none;
+      background: transparent;
+      padding: 0;
+      cursor: pointer;
+      flex: 1;
+      text-align: left;
+    }
+
+    .fav-link img { width: 48px; height: 36px; object-fit: cover; border-radius: 6px; }
+
+    .fav-title { font-size: 0.95rem; color: var(--text); }
+
+    .fav-remove { border: none; background: transparent; font-size: 1.2rem; cursor: pointer; color: #999; }
   }
 
   .language-switcher.open .language-trigger {

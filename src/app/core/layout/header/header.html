@@ -1,7 +1,7 @@
 <header class="header">
   <div class="left">
     <a class="logo" routerLink="/">
-      <img src="/logo.jpg" alt="Logo">
+      <img src="/logo-transparent.png" alt="Logo" width="320" height="320" fetchpriority="high" decoding="async">
     </a>
 
     <nav class="menu no-shadow">
@@ -17,7 +17,7 @@
         <div class="dropdown">
           <ul class="custom-dropdown-list">
             <li *ngFor="let optionKey of item.optionKeys" class="custom-dropdown-item">
-              <button type="button" class="custom-dropdown-link" (click)="closeMenus()">
+              <button type="button" class="custom-dropdown-link" (click)="onMenuOptionSelect(item.key, optionKey)">
                 {{ optionKey | translate }}
               </button>
             </li>
@@ -28,6 +28,26 @@
   </div>
 
   <div class="right">
+    <div class="favorites" [class.open]="isFavoritesOpen">
+      <button type="button" class="favorites-trigger" (click)="toggleFavoritesMenu()">
+        <nb-icon [icon]="(favoritesService.favorites() || []).length ? 'heart' : 'heart-outline'"></nb-icon>
+        <span class="fav-count" *ngIf="favoritesService.favorites().length">{{ favoritesService.favorites().length }}</span>
+      </button>
+
+      <div class="favorites-dropdown" *ngIf="isFavoritesOpen">
+        <div class="favorites-title">{{ 'favorites.title' | translate }}</div>
+        <div *ngIf="favoritesService.favorites().length === 0" class="favorites-empty">{{ 'favorites.empty' | translate }}</div>
+        <ul class="favorites-list">
+          <li *ngFor="let fav of favoritesService.favorites()" class="favorites-item">
+            <button type="button" class="fav-link" (click)="openFavorite(fav.id)">
+              <img *ngIf="fav.imageUrl" [src]="fav.imageUrl" [alt]="fav.title" />
+              <span class="fav-title">{{ fav.title || fav.id }}</span>
+            </button>
+            <button type="button" class="fav-remove" (click)="removeFavorite(fav.id)" [attr.aria-label]="'favorites.remove' | translate">×</button>
+          </li>
+        </ul>
+      </div>
+    </div>
     <button nbButton class="add btn-mentol" routerLink="/registracia">{{ 'header.addAccommodation' | translate }}</button>
 
     <div class="language-switcher" [class.open]="isLanguageMenuOpen">

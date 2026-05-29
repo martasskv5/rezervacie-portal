@@ -2,69 +2,199 @@
 
 @include nb-install-component() {
   .featured {
-    padding: 40px 24px;
+    padding: 40px 0;
 
     h2 {
-      font-size: 22px;
-      margin-bottom: 18px;
+      font-size: clamp(2rem, 2.4vw, 2.5rem);
+      margin-bottom: 24px;
       color: nb-theme(text-basic-color);
     }
 
     .cards {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 18px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
     }
 
     .card {
       position: relative;
-      background-color: nb-theme(layout-background-color);
-      border-radius: 8px;
-      overflow: hidden;
-      border: 1px solid nb-theme(border-basic-color-1);
-      box-shadow: 0 6px 18px rgba(15,23,42,0.04);
-      transition: transform 0.18s ease, box-shadow 0.18s ease;
-      display: block;
-      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
       color: inherit;
-      cursor: pointer;
+      text-decoration: none;
+      background: #ffffff;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 26px 60px rgba(15, 23, 42, 0.12);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
 
-      &:hover { transform: translateY(-5px); box-shadow: 0 12px 30px rgba(15,23,42,0.08); }
+      &:hover {
+        transform: translateY(-8px);
+        box-shadow: 0 34px 80px rgba(15, 23, 42, 0.18);
+      }
 
       .thumb {
         position: relative;
-        aspect-ratio: 3 / 2;
+        aspect-ratio: 4 / 3;
+        min-height: 220px;
         overflow: hidden;
 
-        img { width:100%; height:100%; object-fit:cover; display:block; }
+        .thumb-link {
+          display: block;
+          width: 100%;
+          height: 100%;
+          color: inherit;
+          text-decoration: none;
+        }
+
+        img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
 
         .badge {
           position: absolute;
-          top: 10px;
-          left: 10px;
-          background-color: nb-theme(color-primary-700);
-          color: #111;
-          padding: 6px 10px;
-          border-radius: 6px;
+          top: 14px;
+          left: 14px;
+          background: rgba(16, 185, 129, 0.12);
+          color: #047857;
+          padding: 6px 12px;
+          border-radius: 999px;
+          font-size: 0.78rem;
           font-weight: 800;
-          font-size: 12px;
+          letter-spacing: 0.04em;
+          text-transform: uppercase;
+        }
+
+        .favorite {
+          position: absolute;
+          top: 14px;
+          right: 14px;
+          width: 36px;
+          height: 36px;
+          border: 0;
+          border-radius: 50%;
+          display: inline-flex;
+          align-items: center;
+          justify-content: center;
+          background: rgba(255, 255, 255, 0.88);
+          color: #ef4444;
+          font-size: 1rem;
+          cursor: pointer;
+          box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+          transition: transform 0.16s ease, background-color 0.16s ease;
+          z-index: 2;
+        }
+
+        .favorite:hover,
+        .favorite.active {
+          background: #ffffff;
+          transform: scale(1.06);
         }
       }
 
       .meta {
-        padding: 12px 14px 36px 14px;
-        h3 { margin:0 0 6px 0; font-size:16px; font-weight:800; color: nb-theme(text-basic-color); }
-        .loc { color: nb-theme(text-hint-color); font-size:13px; margin-bottom:8px; display:flex; align-items:center; gap:8px; }
-        .price { position: absolute; right: 12px; bottom: 10px; font-weight:800; color: nb-theme(text-basic-color); background: transparent; }
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+        min-height: 178px;
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .meta-heading {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .meta-heading h3 {
+        margin: 0;
+        font-size: 1.05rem;
+        line-height: 1.3;
+        font-weight: 800;
+        color: nb-theme(text-basic-color);
+        min-height: 2.6em;
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+      }
+
+      .rating {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 56px;
+        padding: 8px 10px;
+        border-radius: 999px;
+        background: rgba(16, 185, 129, 0.1);
+        color: #047857;
+        font-size: 0.88rem;
+        font-weight: 800;
+      }
+
+      .loc {
+        margin: 0;
+        color: rgba(15, 23, 42, 0.72);
+        font-size: 0.94rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-height: 2.4em;
+        line-height: 1.2;
+        overflow: hidden;
+      }
+
+      .details {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: auto;
+        font-size: 0.9rem;
+      }
+
+      .details span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 7px 11px;
+        border-radius: 999px;
+        background: #f5faf9;
+        color: rgba(15, 23, 42, 0.68);
+        font-weight: 700;
+      }
+
+      .details .price-highlight {
+        background: rgba(16, 185, 129, 0.12);
+        color: #047857;
+      }
+
+      .price {
+        margin-top: 6px;
+        font-size: 1rem;
+        font-weight: 800;
+        color: nb-theme(text-basic-color);
       }
     }
 
     @media (max-width: 1000px) {
-      .cards { grid-template-columns: repeat(2, 1fr); }
+      .cards {
+        grid-template-columns: repeat(2, minmax(280px, 1fr));
+      }
     }
 
     @media (max-width: 700px) {
-      .cards { grid-template-columns: 1fr; }
+      .cards {
+        grid-template-columns: 1fr;
+      }
     }
   }
 }

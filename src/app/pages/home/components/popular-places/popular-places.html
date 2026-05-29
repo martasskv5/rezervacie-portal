@@ -4,13 +4,13 @@
   </div>
 
   <div class="carousel-shell">
-    <button class="nav-arrow" type="button" (click)="previousPage()" aria-label="Predchadzajuce miesta">
+    <button class="nav-arrow" type="button" (click)="previousPage()" [attr.aria-label]="'popularPlaces.previous' | translate">
       &#8249;
     </button>
 
     <div class="grid" *ngIf="visiblePlaces.length; else emptyPlaces">
-      <article class="card" [ngClass]="p.layoutClass" *ngFor="let p of visiblePlaces">
-        <img [src]="p.image" [alt]="p.name" />
+      <article class="card" [ngClass]="p.layoutClass" *ngFor="let p of visiblePlaces" (click)="goToLocation(p)">
+        <img [src]="p.image" [alt]="p.name" loading="lazy" decoding="async" />
         <div class="overlay"></div>
         <div class="info">
           <h3>{{ p.name }}</h3>
@@ -19,13 +19,13 @@
       </article>
     </div>
 
-    <button class="nav-arrow" type="button" (click)="nextPage()" aria-label="Dalsie miesta">
+    <button class="nav-arrow" type="button" (click)="nextPage()" [attr.aria-label]="'popularPlaces.next' | translate">
       &#8250;
     </button>
   </div>
 
   <ng-template #emptyPlaces>
-    <div class="empty-state">Miesta sa zatial nepodarilo nacitat.</div>
+    <div class="empty-state">{{ 'popularPlaces.empty' | translate }}</div>
   </ng-template>
 
   <div class="dots" *ngIf="totalPages > 1">
@@ -35,7 +35,13 @@
       type="button"
       [class.active]="dot === pageIndex"
       (click)="goToPage(dot)"
-      [attr.aria-label]="'Strana ' + (dot + 1)">
+      [attr.aria-label]="'popularPlaces.page' | translate:{ number: dot + 1 }">
     </button>
+  </div>
+
+  <div class="popular-actions">
+    <button type="button" class="action-btn" (click)="goToAllLocations()">{{ 'popularPlaces.allLocations' | translate }}</button>
+    <button type="button" class="action-btn">{{ 'popularPlaces.allRegions' | translate }}</button>
+    <button type="button" class="action-btn">{{ 'popularPlaces.allDistricts' | translate }}</button>
   </div>
 </section>
