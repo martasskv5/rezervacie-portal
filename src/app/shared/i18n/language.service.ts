@@ -605,6 +605,471 @@ const TRANSLATIONS: TranslationDictionary = {
   }
 };
 
+const EXTRA_TRANSLATIONS: TranslationDictionary = {
+  sk: {
+    'favorites.title': 'Obľúbené ubytovania',
+    'favorites.empty': 'Žiadne obľúbené položky',
+    'favorites.remove': 'Odstrániť z obľúbených',
+    'favorite.add': 'Pridať do obľúbených',
+    'favorite.remove': 'Odstrániť z obľúbených',
+    'search.resultsTitle': 'Výsledky vyhľadávania',
+    'search.objects': '{{count}} objektov',
+    'search.topOffers': 'TOP ponuky',
+    'search.bestRated': 'Najlepšie hodnotené',
+    'search.cheapest': 'Najlacnejšie',
+    'search.capacity': 'Kapacita',
+    'search.loading': 'Načítavam...',
+    'search.empty': 'Neboli nájdené žiadne objekty.',
+    'search.exceptional': 'Výnimočné',
+    'search.capacityGuests': 'Kapacita: {{count}} osôb',
+    'search.defaultInfo': '2 spálne • 1 kúpeľňa • kuchyňa',
+    'search.price': 'od {{price}} € osoba / noc',
+    'search.detail': 'Detail a kontakty',
+    'search.detailUnavailable': 'Detail nedostupný',
+    'search.previous': 'Predchádzajúca',
+    'search.next': 'Ďalšia',
+    'search.showMap': 'zobraziť na mape',
+    'search.tipsTitle': 'Tipy na výlety v lokalite',
+    'search.tipsText': 'Pozrite si obľúbené a vyhľadávané miesta v okolí.',
+    'locations.title': 'Mestá a obce na Slovensku',
+    'locations.subtitle': 'Tu sú všetky mestá a obce, kde máme aktuálne ubytovania.',
+    'locations.loading': 'Načítavam miesta...',
+    'locations.error': 'Nepodarilo sa načítať lokality. Skúste znova neskôr.',
+    'hero.destinationLabel': 'Kam sa chystáte?',
+    'hero.popularLocations': 'Obľúbené lokality',
+    'hero.locationsSubtitle': 'Zobrazujú sa len lokality, kde máme objekty.',
+    'hero.clear': 'Vymazať',
+    'hero.dateRange': 'Príchod - Odchod',
+    'hero.pickDate': 'Vybrať termín',
+    'hero.pickTerm': 'Vyberte termín',
+    'hero.confirm': 'Potvrdiť',
+    'hero.adults': 'Dospelí',
+    'hero.children': 'Deti',
+    'hero.guestSummary': '{{adults}} dospelí, {{children}} detí',
+    'hero.pets': 'Domáci miláčik',
+    'hero.bedrooms': 'Počet spální',
+    'hero.bathrooms': 'Počet kúpeľní',
+    'hero.entirePlace': 'Celý objekt iba pre nás',
+    'hero.clearFilter': 'Vymazať filter',
+    'hero.applySelection': 'Potvrdiť výber',
+    'featured.beds': '{{count}} lôžok',
+    'featured.priceObject': 'od {{price}} € objekt / noc',
+    'popularPlaces.previous': 'Predchádzajúce miesta',
+    'popularPlaces.next': 'Ďalšie miesta',
+    'popularPlaces.empty': 'Miesta sa zatiaľ nepodarilo načítať.',
+    'popularPlaces.allLocations': 'Všetky obce a mestá',
+    'popularPlaces.allRegions': 'Všetky regióny',
+    'popularPlaces.allDistricts': 'Všetky okresy a kraje',
+    'popularPlaces.page': 'Strana {{number}}',
+    'detail.availability': 'Dostupnosť',
+    'detail.availabilityText': 'Pozri si obsadenosť na najbližších 8 mesiacov a nájdi si termín, ktorý ti sadne.',
+    'detail.name': 'Meno',
+    'detail.email': 'Email',
+    'detail.adults': 'Dospelí',
+    'detail.children': 'Deti',
+    'detail.allowedGuests': 'Povolený počet hostí: {{min}} - {{max}}',
+    'detail.closeGallery': 'Zavrieť galériu',
+    'detail.previousPhoto': 'Predchádzajúca fotka',
+    'detail.nextPhoto': 'Ďalšia fotka'
+    ,'detail.sending': 'Odosielam...'
+    ,'detail.reservationSuccess': 'Predbežná rezervácia bola odoslaná majiteľovi.'
+    ,'detail.errorMissingProperty': 'Nepodarilo sa určiť objekt pre rezerváciu.'
+    ,'detail.errorReservationFailed': 'Rezerváciu sa nepodarilo odoslať. Skús to prosím znovu.'
+    ,'detail.errorName': 'Doplň meno hosťa.'
+    ,'detail.errorEmail': 'Doplň email hosťa.'
+    ,'detail.errorEmailInvalid': 'Zadaj platný email.'
+    ,'detail.errorCheckIn': 'Vyber dátum príchodu.'
+    ,'detail.errorCheckOut': 'Vyber dátum odchodu.'
+    ,'detail.errorDateOrder': 'Dátum odchodu musí byť neskôr ako dátum príchodu.'
+    ,'detail.errorGuestCount': 'Počet hostí musí byť medzi {{min}} a {{max}}.'
+  },
+  cs: {
+    'favorites.title': 'Oblíbená ubytování',
+    'favorites.empty': 'Žádné oblíbené položky',
+    'favorites.remove': 'Odebrat z oblíbených',
+    'favorite.add': 'Přidat do oblíbených',
+    'favorite.remove': 'Odebrat z oblíbených',
+    'search.resultsTitle': 'Výsledky vyhledávání',
+    'search.objects': '{{count}} objektů',
+    'search.topOffers': 'TOP nabídky',
+    'search.bestRated': 'Nejlépe hodnocené',
+    'search.cheapest': 'Nejlevnější',
+    'search.capacity': 'Kapacita',
+    'search.loading': 'Načítám...',
+    'search.empty': 'Nebyly nalezeny žádné objekty.',
+    'search.exceptional': 'Výjimečné',
+    'search.capacityGuests': 'Kapacita: {{count}} osob',
+    'search.defaultInfo': '2 ložnice • 1 koupelna • kuchyně',
+    'search.price': 'od {{price}} € osoba / noc',
+    'search.detail': 'Detail a kontakty',
+    'search.detailUnavailable': 'Detail nedostupný',
+    'search.previous': 'Předchozí',
+    'search.next': 'Další',
+    'search.showMap': 'zobrazit na mapě',
+    'search.tipsTitle': 'Tipy na výlety v lokalitě',
+    'search.tipsText': 'Podívejte se na oblíbená a vyhledávaná místa v okolí.',
+    'locations.title': 'Města a obce na Slovensku',
+    'locations.subtitle': 'Zde jsou všechna města a obce, kde máme aktuálně ubytování.',
+    'locations.loading': 'Načítám místa...',
+    'locations.error': 'Lokality se nepodařilo načíst. Zkuste to znovu později.',
+    'hero.destinationLabel': 'Kam se chystáte?',
+    'hero.popularLocations': 'Oblíbené lokality',
+    'hero.locationsSubtitle': 'Zobrazují se jen lokality, kde máme objekty.',
+    'hero.clear': 'Vymazat',
+    'hero.dateRange': 'Příjezd - Odjezd',
+    'hero.pickDate': 'Vybrat termín',
+    'hero.pickTerm': 'Vyberte termín',
+    'hero.confirm': 'Potvrdit',
+    'hero.adults': 'Dospělí',
+    'hero.children': 'Děti',
+    'hero.guestSummary': '{{adults}} dospělí, {{children}} dětí',
+    'hero.pets': 'Domácí mazlíček',
+    'hero.bedrooms': 'Počet ložnic',
+    'hero.bathrooms': 'Počet koupelen',
+    'hero.entirePlace': 'Celý objekt jen pro nás',
+    'hero.clearFilter': 'Vymazat filtr',
+    'hero.applySelection': 'Potvrdit výběr',
+    'featured.beds': '{{count}} lůžek',
+    'featured.priceObject': 'od {{price}} € objekt / noc',
+    'popularPlaces.previous': 'Předchozí místa',
+    'popularPlaces.next': 'Další místa',
+    'popularPlaces.empty': 'Místa se zatím nepodařilo načíst.',
+    'popularPlaces.allLocations': 'Všechny obce a města',
+    'popularPlaces.allRegions': 'Všechny regiony',
+    'popularPlaces.allDistricts': 'Všechny okresy a kraje',
+    'popularPlaces.page': 'Strana {{number}}',
+    'detail.availability': 'Dostupnost',
+    'detail.availabilityText': 'Podívejte se na obsazenost na nejbližších 8 měsíců a najděte si termín, který vám sedne.',
+    'detail.name': 'Jméno',
+    'detail.email': 'Email',
+    'detail.adults': 'Dospělí',
+    'detail.children': 'Děti',
+    'detail.allowedGuests': 'Povolený počet hostů: {{min}} - {{max}}',
+    'detail.closeGallery': 'Zavřít galerii',
+    'detail.previousPhoto': 'Předchozí fotka',
+    'detail.nextPhoto': 'Další fotka'
+    ,'detail.sending': 'Odesílám...'
+    ,'detail.reservationSuccess': 'Předběžná rezervace byla odeslána majiteli.'
+    ,'detail.errorMissingProperty': 'Nepodařilo se určit objekt pro rezervaci.'
+    ,'detail.errorReservationFailed': 'Rezervaci se nepodařilo odeslat. Zkuste to prosím znovu.'
+    ,'detail.errorName': 'Doplňte jméno hosta.'
+    ,'detail.errorEmail': 'Doplňte email hosta.'
+    ,'detail.errorEmailInvalid': 'Zadejte platný email.'
+    ,'detail.errorCheckIn': 'Vyberte datum příjezdu.'
+    ,'detail.errorCheckOut': 'Vyberte datum odjezdu.'
+    ,'detail.errorDateOrder': 'Datum odjezdu musí být později než datum příjezdu.'
+    ,'detail.errorGuestCount': 'Počet hostů musí být mezi {{min}} a {{max}}.'
+  },
+  pl: {
+    'favorites.title': 'Ulubione noclegi',
+    'favorites.empty': 'Brak ulubionych pozycji',
+    'favorites.remove': 'Usuń z ulubionych',
+    'favorite.add': 'Dodaj do ulubionych',
+    'favorite.remove': 'Usuń z ulubionych',
+    'search.resultsTitle': 'Wyniki wyszukiwania',
+    'search.objects': '{{count}} obiektów',
+    'search.topOffers': 'TOP oferty',
+    'search.bestRated': 'Najlepiej oceniane',
+    'search.cheapest': 'Najtańsze',
+    'search.capacity': 'Pojemność',
+    'search.loading': 'Ładowanie...',
+    'search.empty': 'Nie znaleziono żadnych obiektów.',
+    'search.exceptional': 'Wyjątkowe',
+    'search.capacityGuests': 'Pojemność: {{count}} osób',
+    'search.defaultInfo': '2 sypialnie • 1 łazienka • kuchnia',
+    'search.price': 'od {{price}} € osoba / noc',
+    'search.detail': 'Szczegóły i kontakt',
+    'search.detailUnavailable': 'Szczegóły niedostępne',
+    'search.previous': 'Poprzednia',
+    'search.next': 'Następna',
+    'search.showMap': 'pokaż na mapie',
+    'search.tipsTitle': 'Pomysły na wycieczki w okolicy',
+    'search.tipsText': 'Zobacz popularne i wyszukiwane miejsca w okolicy.',
+    'locations.title': 'Miasta i miejscowości na Słowacji',
+    'locations.subtitle': 'Oto wszystkie miasta i miejscowości, w których mamy aktualne noclegi.',
+    'locations.loading': 'Ładowanie miejsc...',
+    'locations.error': 'Nie udało się wczytać lokalizacji. Spróbuj ponownie później.',
+    'hero.destinationLabel': 'Dokąd się wybierasz?',
+    'hero.popularLocations': 'Popularne lokalizacje',
+    'hero.locationsSubtitle': 'Pokazujemy tylko lokalizacje, w których mamy obiekty.',
+    'hero.clear': 'Wyczyść',
+    'hero.dateRange': 'Przyjazd - Wyjazd',
+    'hero.pickDate': 'Wybierz termin',
+    'hero.pickTerm': 'Wybierz termin',
+    'hero.confirm': 'Potwierdź',
+    'hero.adults': 'Dorośli',
+    'hero.children': 'Dzieci',
+    'hero.guestSummary': '{{adults}} dorosłych, {{children}} dzieci',
+    'hero.pets': 'Zwierzę domowe',
+    'hero.bedrooms': 'Liczba sypialni',
+    'hero.bathrooms': 'Liczba łazienek',
+    'hero.entirePlace': 'Cały obiekt tylko dla nas',
+    'hero.clearFilter': 'Wyczyść filtr',
+    'hero.applySelection': 'Potwierdź wybór',
+    'featured.beds': '{{count}} łóżek',
+    'featured.priceObject': 'od {{price}} € obiekt / noc',
+    'popularPlaces.previous': 'Poprzednie miejsca',
+    'popularPlaces.next': 'Następne miejsca',
+    'popularPlaces.empty': 'Nie udało się jeszcze wczytać miejsc.',
+    'popularPlaces.allLocations': 'Wszystkie miasta i miejscowości',
+    'popularPlaces.allRegions': 'Wszystkie regiony',
+    'popularPlaces.allDistricts': 'Wszystkie powiaty i kraje',
+    'popularPlaces.page': 'Strona {{number}}',
+    'detail.availability': 'Dostępność',
+    'detail.availabilityText': 'Sprawdź obłożenie na najbliższe 8 miesięcy i znajdź termin, który ci pasuje.',
+    'detail.name': 'Imię',
+    'detail.email': 'Email',
+    'detail.adults': 'Dorośli',
+    'detail.children': 'Dzieci',
+    'detail.allowedGuests': 'Dozwolona liczba gości: {{min}} - {{max}}',
+    'detail.closeGallery': 'Zamknij galerię',
+    'detail.previousPhoto': 'Poprzednie zdjęcie',
+    'detail.nextPhoto': 'Następne zdjęcie'
+    ,'detail.sending': 'Wysyłanie...'
+    ,'detail.reservationSuccess': 'Wstępna rezerwacja została wysłana właścicielowi.'
+    ,'detail.errorMissingProperty': 'Nie udało się określić obiektu dla rezerwacji.'
+    ,'detail.errorReservationFailed': 'Nie udało się wysłać rezerwacji. Spróbuj ponownie.'
+    ,'detail.errorName': 'Uzupełnij imię gościa.'
+    ,'detail.errorEmail': 'Uzupełnij email gościa.'
+    ,'detail.errorEmailInvalid': 'Podaj poprawny email.'
+    ,'detail.errorCheckIn': 'Wybierz datę przyjazdu.'
+    ,'detail.errorCheckOut': 'Wybierz datę wyjazdu.'
+    ,'detail.errorDateOrder': 'Data wyjazdu musi być późniejsza niż data przyjazdu.'
+    ,'detail.errorGuestCount': 'Liczba gości musi być między {{min}} a {{max}}.'
+  },
+  en: {
+    'favorites.title': 'Favorite stays',
+    'favorites.empty': 'No favorite items',
+    'favorites.remove': 'Remove from favorites',
+    'favorite.add': 'Add to favorites',
+    'favorite.remove': 'Remove from favorites',
+    'search.resultsTitle': 'Search results',
+    'search.objects': '{{count}} properties',
+    'search.topOffers': 'TOP offers',
+    'search.bestRated': 'Best rated',
+    'search.cheapest': 'Cheapest',
+    'search.capacity': 'Capacity',
+    'search.loading': 'Loading...',
+    'search.empty': 'No properties were found.',
+    'search.exceptional': 'Exceptional',
+    'search.capacityGuests': 'Capacity: {{count}} guests',
+    'search.defaultInfo': '2 bedrooms • 1 bathroom • kitchen',
+    'search.price': 'from {{price}} € person / night',
+    'search.detail': 'Details and contacts',
+    'search.detailUnavailable': 'Details unavailable',
+    'search.previous': 'Previous',
+    'search.next': 'Next',
+    'search.showMap': 'show on map',
+    'search.tipsTitle': 'Trip ideas in this area',
+    'search.tipsText': 'See popular and searched places nearby.',
+    'locations.title': 'Cities and villages in Slovakia',
+    'locations.subtitle': 'Here are all cities and villages where we currently have accommodation.',
+    'locations.loading': 'Loading places...',
+    'locations.error': 'Locations could not be loaded. Please try again later.',
+    'hero.destinationLabel': 'Where are you going?',
+    'hero.popularLocations': 'Popular locations',
+    'hero.locationsSubtitle': 'Only locations with available properties are shown.',
+    'hero.clear': 'Clear',
+    'hero.dateRange': 'Check-in - Check-out',
+    'hero.pickDate': 'Choose dates',
+    'hero.pickTerm': 'Choose dates',
+    'hero.confirm': 'Confirm',
+    'hero.adults': 'Adults',
+    'hero.children': 'Children',
+    'hero.guestSummary': '{{adults}} adults, {{children}} children',
+    'hero.pets': 'Pet',
+    'hero.bedrooms': 'Bedrooms',
+    'hero.bathrooms': 'Bathrooms',
+    'hero.entirePlace': 'Entire place for us',
+    'hero.clearFilter': 'Clear filter',
+    'hero.applySelection': 'Apply selection',
+    'featured.beds': '{{count}} beds',
+    'featured.priceObject': 'from {{price}} € property / night',
+    'popularPlaces.previous': 'Previous places',
+    'popularPlaces.next': 'Next places',
+    'popularPlaces.empty': 'Places could not be loaded yet.',
+    'popularPlaces.allLocations': 'All towns and cities',
+    'popularPlaces.allRegions': 'All regions',
+    'popularPlaces.allDistricts': 'All districts and counties',
+    'popularPlaces.page': 'Page {{number}}',
+    'detail.availability': 'Availability',
+    'detail.availabilityText': 'Check availability for the next 8 months and find a date that works for you.',
+    'detail.name': 'Name',
+    'detail.email': 'Email',
+    'detail.adults': 'Adults',
+    'detail.children': 'Children',
+    'detail.allowedGuests': 'Allowed guests: {{min}} - {{max}}',
+    'detail.closeGallery': 'Close gallery',
+    'detail.previousPhoto': 'Previous photo',
+    'detail.nextPhoto': 'Next photo'
+    ,'detail.sending': 'Sending...'
+    ,'detail.reservationSuccess': 'The preliminary reservation was sent to the owner.'
+    ,'detail.errorMissingProperty': 'Could not determine the property for reservation.'
+    ,'detail.errorReservationFailed': 'The reservation could not be sent. Please try again.'
+    ,'detail.errorName': 'Enter the guest name.'
+    ,'detail.errorEmail': 'Enter the guest email.'
+    ,'detail.errorEmailInvalid': 'Enter a valid email.'
+    ,'detail.errorCheckIn': 'Choose a check-in date.'
+    ,'detail.errorCheckOut': 'Choose a check-out date.'
+    ,'detail.errorDateOrder': 'Check-out date must be later than check-in date.'
+    ,'detail.errorGuestCount': 'Number of guests must be between {{min}} and {{max}}.'
+  },
+  de: {
+    'favorites.title': 'Favorisierte Unterkünfte',
+    'favorites.empty': 'Keine Favoriten',
+    'favorites.remove': 'Aus Favoriten entfernen',
+    'favorite.add': 'Zu Favoriten hinzufügen',
+    'favorite.remove': 'Aus Favoriten entfernen',
+    'search.resultsTitle': 'Suchergebnisse',
+    'search.objects': '{{count}} Objekte',
+    'search.topOffers': 'TOP-Angebote',
+    'search.bestRated': 'Bestbewertet',
+    'search.cheapest': 'Günstigste',
+    'search.capacity': 'Kapazität',
+    'search.loading': 'Wird geladen...',
+    'search.empty': 'Es wurden keine Objekte gefunden.',
+    'search.exceptional': 'Außergewöhnlich',
+    'search.capacityGuests': 'Kapazität: {{count}} Personen',
+    'search.defaultInfo': '2 Schlafzimmer • 1 Badezimmer • Küche',
+    'search.price': 'ab {{price}} € Person / Nacht',
+    'search.detail': 'Details und Kontakte',
+    'search.detailUnavailable': 'Details nicht verfügbar',
+    'search.previous': 'Zurück',
+    'search.next': 'Weiter',
+    'search.showMap': 'auf Karte anzeigen',
+    'search.tipsTitle': 'Ausflugstipps in der Umgebung',
+    'search.tipsText': 'Sehen Sie beliebte und häufig gesuchte Orte in der Nähe.',
+    'locations.title': 'Städte und Gemeinden in der Slowakei',
+    'locations.subtitle': 'Hier sind alle Städte und Gemeinden, in denen wir aktuell Unterkünfte haben.',
+    'locations.loading': 'Orte werden geladen...',
+    'locations.error': 'Orte konnten nicht geladen werden. Bitte versuchen Sie es später erneut.',
+    'hero.destinationLabel': 'Wohin reisen Sie?',
+    'hero.popularLocations': 'Beliebte Orte',
+    'hero.locationsSubtitle': 'Es werden nur Orte angezeigt, an denen wir Objekte haben.',
+    'hero.clear': 'Löschen',
+    'hero.dateRange': 'Anreise - Abreise',
+    'hero.pickDate': 'Termin wählen',
+    'hero.pickTerm': 'Termin wählen',
+    'hero.confirm': 'Bestätigen',
+    'hero.adults': 'Erwachsene',
+    'hero.children': 'Kinder',
+    'hero.guestSummary': '{{adults}} Erwachsene, {{children}} Kinder',
+    'hero.pets': 'Haustier',
+    'hero.bedrooms': 'Anzahl Schlafzimmer',
+    'hero.bathrooms': 'Anzahl Badezimmer',
+    'hero.entirePlace': 'Ganzes Objekt nur für uns',
+    'hero.clearFilter': 'Filter löschen',
+    'hero.applySelection': 'Auswahl bestätigen',
+    'featured.beds': '{{count}} Betten',
+    'featured.priceObject': 'ab {{price}} € Objekt / Nacht',
+    'popularPlaces.previous': 'Vorherige Orte',
+    'popularPlaces.next': 'Weitere Orte',
+    'popularPlaces.empty': 'Orte konnten noch nicht geladen werden.',
+    'popularPlaces.allLocations': 'Alle Orte und Städte',
+    'popularPlaces.allRegions': 'Alle Regionen',
+    'popularPlaces.allDistricts': 'Alle Bezirke und Kreise',
+    'popularPlaces.page': 'Seite {{number}}',
+    'detail.availability': 'Verfügbarkeit',
+    'detail.availabilityText': 'Prüfen Sie die Belegung für die nächsten 8 Monate und finden Sie einen passenden Termin.',
+    'detail.name': 'Name',
+    'detail.email': 'Email',
+    'detail.adults': 'Erwachsene',
+    'detail.children': 'Kinder',
+    'detail.allowedGuests': 'Erlaubte Gästezahl: {{min}} - {{max}}',
+    'detail.closeGallery': 'Galerie schließen',
+    'detail.previousPhoto': 'Vorheriges Foto',
+    'detail.nextPhoto': 'Nächstes Foto'
+    ,'detail.sending': 'Wird gesendet...'
+    ,'detail.reservationSuccess': 'Die vorläufige Reservierung wurde an den Eigentümer gesendet.'
+    ,'detail.errorMissingProperty': 'Die Unterkunft für die Reservierung konnte nicht bestimmt werden.'
+    ,'detail.errorReservationFailed': 'Die Reservierung konnte nicht gesendet werden. Bitte versuchen Sie es erneut.'
+    ,'detail.errorName': 'Geben Sie den Namen des Gastes ein.'
+    ,'detail.errorEmail': 'Geben Sie die E-Mail des Gastes ein.'
+    ,'detail.errorEmailInvalid': 'Geben Sie eine gültige E-Mail ein.'
+    ,'detail.errorCheckIn': 'Wählen Sie das Anreisedatum.'
+    ,'detail.errorCheckOut': 'Wählen Sie das Abreisedatum.'
+    ,'detail.errorDateOrder': 'Das Abreisedatum muss nach dem Anreisedatum liegen.'
+    ,'detail.errorGuestCount': 'Die Gästezahl muss zwischen {{min}} und {{max}} liegen.'
+  },
+  hu: {
+    'favorites.title': 'Kedvenc szállások',
+    'favorites.empty': 'Nincsenek kedvencek',
+    'favorites.remove': 'Eltávolítás a kedvencekből',
+    'favorite.add': 'Hozzáadás a kedvencekhez',
+    'favorite.remove': 'Eltávolítás a kedvencekből',
+    'search.resultsTitle': 'Keresési eredmények',
+    'search.objects': '{{count}} objektum',
+    'search.topOffers': 'TOP ajánlatok',
+    'search.bestRated': 'Legjobbra értékelt',
+    'search.cheapest': 'Legolcsóbb',
+    'search.capacity': 'Kapacitás',
+    'search.loading': 'Betöltés...',
+    'search.empty': 'Nem található objektum.',
+    'search.exceptional': 'Kivételes',
+    'search.capacityGuests': 'Kapacitás: {{count}} vendég',
+    'search.defaultInfo': '2 hálószoba • 1 fürdőszoba • konyha',
+    'search.price': '{{price}} € / fő / éj ártól',
+    'search.detail': 'Részletek és kapcsolat',
+    'search.detailUnavailable': 'Részletek nem elérhetők',
+    'search.previous': 'Előző',
+    'search.next': 'Következő',
+    'search.showMap': 'mutatás térképen',
+    'search.tipsTitle': 'Kirándulási tippek a környéken',
+    'search.tipsText': 'Nézze meg a népszerű és keresett helyeket a közelben.',
+    'locations.title': 'Városok és települések Szlovákiában',
+    'locations.subtitle': 'Itt található minden város és település, ahol jelenleg szállásaink vannak.',
+    'locations.loading': 'Helyek betöltése...',
+    'locations.error': 'A helyek betöltése nem sikerült. Próbálja újra később.',
+    'hero.destinationLabel': 'Hová készül?',
+    'hero.popularLocations': 'Népszerű helyek',
+    'hero.locationsSubtitle': 'Csak azok a helyek jelennek meg, ahol vannak objektumaink.',
+    'hero.clear': 'Törlés',
+    'hero.dateRange': 'Érkezés - Távozás',
+    'hero.pickDate': 'Időpont választása',
+    'hero.pickTerm': 'Időpont választása',
+    'hero.confirm': 'Megerősítés',
+    'hero.adults': 'Felnőttek',
+    'hero.children': 'Gyerekek',
+    'hero.guestSummary': '{{adults}} felnőtt, {{children}} gyerek',
+    'hero.pets': 'Háziállat',
+    'hero.bedrooms': 'Hálószobák száma',
+    'hero.bathrooms': 'Fürdőszobák száma',
+    'hero.entirePlace': 'Az egész objektum csak nekünk',
+    'hero.clearFilter': 'Szűrő törlése',
+    'hero.applySelection': 'Választás megerősítése',
+    'featured.beds': '{{count}} ágy',
+    'featured.priceObject': '{{price}} € / objektum / éj ártól',
+    'popularPlaces.previous': 'Előző helyek',
+    'popularPlaces.next': 'Következő helyek',
+    'popularPlaces.empty': 'A helyeket még nem sikerült betölteni.',
+    'popularPlaces.allLocations': 'Minden település és város',
+    'popularPlaces.allRegions': 'Minden régió',
+    'popularPlaces.allDistricts': 'Minden járás és megye',
+    'popularPlaces.page': '{{number}}. oldal',
+    'detail.availability': 'Elérhetőség',
+    'detail.availabilityText': 'Nézze meg a következő 8 hónap foglaltságát, és találjon megfelelő időpontot.',
+    'detail.name': 'Név',
+    'detail.email': 'Email',
+    'detail.adults': 'Felnőttek',
+    'detail.children': 'Gyerekek',
+    'detail.allowedGuests': 'Engedélyezett vendégszám: {{min}} - {{max}}',
+    'detail.closeGallery': 'Galéria bezárása',
+    'detail.previousPhoto': 'Előző fotó',
+    'detail.nextPhoto': 'Következő fotó'
+    ,'detail.sending': 'Küldés...'
+    ,'detail.reservationSuccess': 'Az előzetes foglalást elküldtük a tulajdonosnak.'
+    ,'detail.errorMissingProperty': 'Nem sikerült meghatározni az objektumot a foglaláshoz.'
+    ,'detail.errorReservationFailed': 'A foglalást nem sikerült elküldeni. Próbálja újra.'
+    ,'detail.errorName': 'Adja meg a vendég nevét.'
+    ,'detail.errorEmail': 'Adja meg a vendég email címét.'
+    ,'detail.errorEmailInvalid': 'Adjon meg érvényes email címet.'
+    ,'detail.errorCheckIn': 'Válassza ki az érkezés dátumát.'
+    ,'detail.errorCheckOut': 'Válassza ki a távozás dátumát.'
+    ,'detail.errorDateOrder': 'A távozás dátumának későbbinek kell lennie, mint az érkezés dátuma.'
+    ,'detail.errorGuestCount': 'A vendégek számának {{min}} és {{max}} között kell lennie.'
+  }
+};
+
 @Injectable({ providedIn: 'root' })
 export class LanguageService {
   private readonly document = inject(DOCUMENT);
@@ -638,7 +1103,12 @@ export class LanguageService {
 
   translate(key: string, params?: TranslationParams): string {
     const language = this.currentLanguage();
-    const translation = TRANSLATIONS[language][key] ?? TRANSLATIONS.sk[key] ?? key;
+    const translation =
+      EXTRA_TRANSLATIONS[language][key] ??
+      TRANSLATIONS[language][key] ??
+      EXTRA_TRANSLATIONS.sk[key] ??
+      TRANSLATIONS.sk[key] ??
+      key;
 
     if (!params) {
       return translation;

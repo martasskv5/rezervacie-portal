@@ -1,11 +1,11 @@
 <section class="locations-page">
   <div class="locations-header">
-    <h1>Mestá a obce na Slovensku</h1>
-    <p>Tu sú všetky mestá a obce, kde máme aktuálne ubytovania.</p>
+    <h1>{{ 'locations.title' | translate }}</h1>
+    <p>{{ 'locations.subtitle' | translate }}</p>
   </div>
 
-  <div *ngIf="loading" class="loading">Načítavam miesta...</div>
-  <div *ngIf="error" class="error">Nepodarilo sa načítať lokality. Skúste znova neskôr.</div>
+  <div *ngIf="loading" class="loading">{{ 'locations.loading' | translate }}</div>
+  <div *ngIf="error" class="error">{{ 'locations.error' | translate }}</div>
 
   <div *ngIf="!loading && !error" class="locations-grid">
     <a

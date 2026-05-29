@@ -24,6 +24,7 @@ export class HeroSearchComponent implements OnInit, OnChanges {
   @Input() initialCheckOut = '';
   @Input() initialAdults = 2;
   @Input() initialChildren = 0;
+  @Input() plain = false;
 
   // form model
   destination = '';
@@ -105,11 +106,11 @@ export class HeroSearchComponent implements OnInit, OnChanges {
 
   ngOnChanges(changes: SimpleChanges) {
     if (
-      changes.initialDestination ||
-      changes.initialCheckIn ||
-      changes.initialCheckOut ||
-      changes.initialAdults ||
-      changes.initialChildren
+      changes['initialDestination'] ||
+      changes['initialCheckIn'] ||
+      changes['initialCheckOut'] ||
+      changes['initialAdults'] ||
+      changes['initialChildren']
     ) {
       this.applyInitialInputs();
     }

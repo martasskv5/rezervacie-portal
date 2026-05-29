@@ -1,26 +1,30 @@
 import { Component, OnInit, inject } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ActivatedRoute, RouterLink } from '@angular/router';
+import { NbIconModule } from '@nebular/theme';
 import { Api } from '@core/api/api.service';
+import { FavoritesService } from '@core/services/favorites.service';
 import { SearchResult } from '../../shared/models/SearchResult';
 import { HeroSearchComponent } from '../home/components/hero-search/hero-search';
+import { TranslatePipe } from '@shared/i18n/translate.pipe';
 
 @Component({
   standalone: true,
   selector: 'app-search',
-  imports: [CommonModule, RouterLink, HeroSearchComponent],
+  imports: [CommonModule, RouterLink, NbIconModule, HeroSearchComponent, TranslatePipe],
   templateUrl: './search.html',
   styleUrls: ['./search.scss']
 })
 export class SearchComponent implements OnInit {
   private route = inject(ActivatedRoute);
   private api = inject(Api);
+  readonly favoritesService = inject(FavoritesService);
 
   items: SearchResult[] = [];
   sortedItems: SearchResult[] = [];
   sortMode: 'top' | 'best' | 'cheapest' | 'capacity' = 'top';
   totalCount = 0;
-  loading = false;
+  loading = true;
   destination = '';
   checkIn = '';
   checkOut = '';
@@ -29,6 +33,13 @@ export class SearchComponent implements OnInit {
   page = 1;
   pageSize = 10;
   totalPages = 1;
+
+  onImageError(event: Event) {
+    const image = event.target as HTMLImageElement;
+    if (image && !image.src.endsWith('/page.jpg')) {
+      image.src = '/page.jpg';
+    }
+  }
 
   ngOnInit(): void {
     this.route.queryParamMap.subscribe(queryParamMap => {
@@ -86,6 +97,21 @@ export class SearchComponent implements OnInit {
     this.applySort();
   }
 
+  isFavorite(item: SearchResult): boolean {
+    return this.favoritesService.isFavorite(this.getFavoriteId(item));
+  }
+
+  toggleFavorite(event: Event, item: SearchResult): void {
+    event.preventDefault();
+    event.stopPropagation();
+
+    this.favoritesService.toggle({
+      id: this.getFavoriteId(item),
+      title: item.title,
+      imageUrl: item.imageUrl || '/page.jpg',
+    });
+  }
+
   private applySort() {
     const items = [...this.items];
 
@@ -122,5 +148,9 @@ export class SearchComponent implements OnInit {
     params.set('children', String(this.children));
     params.set('page', String(page));
     return `${window.location.pathname}?${params.toString()}`;
+  }
+
+  private getFavoriteId(item: SearchResult): string {
+    return item.slug || item.id;
   }
 }

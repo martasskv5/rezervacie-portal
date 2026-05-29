@@ -21,6 +21,9 @@ export class Api {
     getImages(slug: string) {
         return this.http.get<GetImages[]>(`${this.apiUrl}/Data/${slug}/images`);
     }
+    getMenuRegions() {
+        return this.http.get<string[]>(`${this.apiUrl}/menu/regions`);
+    }
     getAminities(slug: string) {
         return this.http.get<GetAminities[]>(`${this.apiUrl}/Data/${slug}/amenities`);
     }

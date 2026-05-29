@@ -1,12 +1,12 @@
-<section class="hero">
+<section class="hero" [class.hero--plain]="plain">
     <div class="hero-inner">
-        <h1>{{ 'hero.title' | translate }}</h1>
+        <h1 *ngIf="!plain">{{ 'hero.title' | translate }}</h1>
 
         <form class="search" (ngSubmit)="onSearch()">
             <div class="field destination" (click)="openDestinationDropdown($event)">
                 <nb-icon icon="pin-outline"></nb-icon>
                 <div class="destination-input">
-                    <div class="destination-label">Kam sa chystáte?</div>
+                    <div class="destination-label">{{ 'hero.destinationLabel' | translate }}</div>
                     <input
                         name="destination"
                         [(ngModel)]="destination"
@@ -20,8 +20,8 @@
 
                 <div class="destination-dropdown" *ngIf="destinationSuggestionsOpen" (click)="$event.stopPropagation()">
                     <div class="dropdown-header">
-                        <div class="dropdown-title">Obľúbené lokality</div>
-                        <div class="dropdown-subtitle">Zobrazujú sa len lokality, kde máme objekty.</div>
+                        <div class="dropdown-title">{{ 'hero.popularLocations' | translate }}</div>
+                        <div class="dropdown-subtitle">{{ 'hero.locationsSubtitle' | translate }}</div>
                     </div>
 
                     <div class="location-grid">
@@ -37,7 +37,7 @@
                     </div>
 
                     <div class="dropdown-footer">
-                        <button type="button" class="clear-btn" (click)="clearDestination()">Vymazať</button>
+                        <button type="button" class="clear-btn" (click)="clearDestination()">{{ 'hero.clear' | translate }}</button>
                     </div>
                 </div>
             </div>
@@ -45,24 +45,24 @@
             <div class="field dates" (click)="toggleDatePicker($event)">
                 <nb-icon icon="calendar-outline"></nb-icon>
                 <div class="date-summary">
-                    <span class="date-label-main">Príchod - Odchod</span>
-                    <span class="date-value">{{ checkIn && checkOut ? formatDate(checkIn) + ' – ' + formatDate(checkOut) : 'Vybrať termín' }}</span>
+                    <span class="date-label-main">{{ 'hero.dateRange' | translate }}</span>
+                    <span class="date-value">{{ checkIn && checkOut ? formatDate(checkIn) + ' - ' + formatDate(checkOut) : ('hero.pickDate' | translate) }}</span>
                 </div>
                 <nb-icon icon="chevron-down-outline" class="chevron-icon"></nb-icon>
 
                 <div class="date-picker" *ngIf="datePickerOpen" (click)="$event.stopPropagation()">
-                    <div class="date-picker-title">Vyberte termín</div>
+                    <div class="date-picker-title">{{ 'hero.pickTerm' | translate }}</div>
                     <div class="date-picker-row">
-                        <label for="check-in">Príchod</label>
+                        <label for="check-in">{{ 'detail.checkIn' | translate }}</label>
                         <input id="check-in" type="date" [(ngModel)]="checkIn" (ngModelChange)="onCheckInChange($event)" />
                     </div>
                     <div class="date-picker-row">
-                        <label for="check-out">Odchod</label>
+                        <label for="check-out">{{ 'detail.checkOut' | translate }}</label>
                         <input id="check-out" type="date" [(ngModel)]="checkOut" (ngModelChange)="onCheckOutChange($event)" />
                     </div>
                     <div class="date-picker-actions">
-                        <button type="button" class="date-clear" (click)="clearDates()">Vymazať</button>
-                        <button type="button" class="date-apply" (click)="selectDateRange()" [disabled]="!checkIn || !checkOut">Potvrdiť</button>
+                        <button type="button" class="date-clear" (click)="clearDates()">{{ 'hero.clear' | translate }}</button>
+                        <button type="button" class="date-apply" (click)="selectDateRange()" [disabled]="!checkIn || !checkOut">{{ 'hero.confirm' | translate }}</button>
                     </div>
                 </div>
             </div>
@@ -70,23 +70,23 @@
             <div class="field guests" (click)="toggleGuestPicker($event)">
                 <nb-icon icon="people-outline"></nb-icon>
                 <div class="guest-summary">
-                    <span class="guest-label">{{ adults }} dospelí, {{ children }} detí</span>
+                    <span class="guest-label">{{ 'hero.guestSummary' | translate:{ adults: adults, children: children } }}</span>
                 </div>
                 <nb-icon icon="chevron-down-outline" class="chevron-icon"></nb-icon>
 
                 <div class="guest-picker" *ngIf="guestPickerOpen" (click)="$event.stopPropagation()">
                     <div class="guest-row">
-                        <span>Dospelí</span>
+                        <span>{{ 'hero.adults' | translate }}</span>
                         <div class="counter">
-                            <button type="button" (click)="decrement('adults')">−</button>
+                            <button type="button" (click)="decrement('adults')">-</button>
                             <span>{{ adults }}</span>
                             <button type="button" (click)="increment('adults')">+</button>
                         </div>
                     </div>
                     <div class="guest-row">
-                        <span>Deti</span>
+                        <span>{{ 'hero.children' | translate }}</span>
                         <div class="counter">
-                            <button type="button" (click)="decrement('children')">−</button>
+                            <button type="button" (click)="decrement('children')">-</button>
                             <span>{{ children }}</span>
                             <button type="button" (click)="increment('children')">+</button>
                         </div>
@@ -94,31 +94,31 @@
                     <div class="divider"></div>
                     <label class="checkbox-row">
                         <input type="checkbox" [(ngModel)]="pets" name="pets" />
-                        <span>Domáci miláčik</span>
+                        <span>{{ 'hero.pets' | translate }}</span>
                     </label>
                     <div class="guest-row">
-                        <span>Počet spální</span>
+                        <span>{{ 'hero.bedrooms' | translate }}</span>
                         <div class="counter">
-                            <button type="button" (click)="decrement('bedrooms')">−</button>
+                            <button type="button" (click)="decrement('bedrooms')">-</button>
                             <span>{{ bedrooms }}</span>
                             <button type="button" (click)="increment('bedrooms')">+</button>
                         </div>
                     </div>
                     <div class="guest-row">
-                        <span>Počet kúpeľní</span>
+                        <span>{{ 'hero.bathrooms' | translate }}</span>
                         <div class="counter">
-                            <button type="button" (click)="decrement('bathrooms')">−</button>
+                            <button type="button" (click)="decrement('bathrooms')">-</button>
                             <span>{{ bathrooms }}</span>
                             <button type="button" (click)="increment('bathrooms')">+</button>
                         </div>
                     </div>
                     <label class="checkbox-row">
                         <input type="checkbox" [(ngModel)]="entirePlace" name="entirePlace" />
-                        <span>Celý objekt iba pre nás</span>
+                        <span>{{ 'hero.entirePlace' | translate }}</span>
                     </label>
                     <div class="picker-footer">
-                        <button type="button" class="clear-btn" (click)="clearGuestFilters()">Vymazať filter</button>
-                        <button type="button" class="apply-btn" (click)="applyGuestPicker()">Potvrdiť výber{{ resultCount != null ? ' (' + resultCount + ')' : '' }}</button>
+                        <button type="button" class="clear-btn" (click)="clearGuestFilters()">{{ 'hero.clearFilter' | translate }}</button>
+                        <button type="button" class="apply-btn" (click)="applyGuestPicker()">{{ 'hero.applySelection' | translate }}{{ resultCount != null ? ' (' + resultCount + ')' : '' }}</button>
                     </div>
                 </div>
             </div>

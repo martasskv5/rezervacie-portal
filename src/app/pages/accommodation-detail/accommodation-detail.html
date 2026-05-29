@@ -2,6 +2,9 @@
   <section class="gallery-section">
     <div class="gallery-container">
       <div class="gallery-main" (click)="openLightbox(0)">
+        <button class="gallery-fav" type="button" (click)="toggleFavorite($event)" [attr.aria-label]="(favorite() ? 'favorite.remove' : 'favorite.add') | translate">
+          <nb-icon [icon]="favorite() ? 'heart' : 'heart-outline'" pack="eva"></nb-icon>
+        </button>
         <img [src]="getMainPhoto()" [alt]="accommodation()?.title" fetchpriority="high" decoding="async" />
       </div>
 
@@ -23,6 +26,11 @@
       <div class="content-main">
         <div class="accommodation-header">
           <h1>{{ accommodation()?.title }}</h1>
+          <div class="detail-actions">
+            <button type="button" class="favorite-action" (click)="toggleFavorite($event)" [attr.aria-label]="(favorite() ? 'favorite.remove' : 'favorite.add') | translate">
+              <nb-icon [icon]="favorite() ? 'heart' : 'heart-outline'" pack="eva"></nb-icon>
+            </button>
+          </div>
         </div>
 
         <p class="location">{{ accommodation()?.address }}</p>
@@ -46,8 +54,8 @@
 
         <div class="calendar-section">
           <div class="calendar-header">
-            <h3>Dostupnost</h3>
-            <p>Pozri si obsadenost na najblizsich 8 mesiacov a najdi si termin, ktory ti sadne.</p>
+            <h3>{{ 'detail.availability' | translate }}</h3>
+            <p>{{ 'detail.availabilityText' | translate }}</p>
           </div>
 
           <div class="calendar-shell">
@@ -71,7 +79,7 @@
           </div>
 
           <div class="form-group">
-            <label for="guest-name">Meno</label>
+            <label for="guest-name">{{ 'detail.name' | translate }}</label>
             <input
               type="text"
               id="guest-name"
@@ -81,7 +89,7 @@
           </div>
 
           <div class="form-group">
-            <label for="guest-email">Email</label>
+            <label for="guest-email">{{ 'detail.email' | translate }}</label>
             <input
               type="email"
               id="guest-email"
@@ -116,17 +124,17 @@
             <div class="guest-summary">
               <div class="guest-summary-item">
                 <span class="guest-summary-count">{{ adults() }}</span>
-                <span>Dospelí</span>
+                <span>{{ 'detail.adults' | translate }}</span>
               </div>
               <div class="guest-summary-item">
                 <span class="guest-summary-count">{{ children() }}</span>
-                <span>Deti</span>
+                <span>{{ 'detail.children' | translate }}</span>
               </div>
             </div>
 
             <div class="guest-counter-panel">
               <div class="guest-counter-row">
-                <div class="guest-counter-label">Dospelí</div>
+                <div class="guest-counter-label">{{ 'detail.adults' | translate }}</div>
                 <div class="guest-counter-controls">
                   <button type="button" class="counter-btn" (click)="decrementAdults()" [disabled]="adults() <= 1">-</button>
                   <span class="counter-value">{{ adults() }}</span>
@@ -135,7 +143,7 @@
               </div>
 
               <div class="guest-counter-row">
-                <div class="guest-counter-label">Deti</div>
+                <div class="guest-counter-label">{{ 'detail.children' | translate }}</div>
                 <div class="guest-counter-controls">
                   <button type="button" class="counter-btn" (click)="decrementChildren()" [disabled]="children() <= 0">-</button>
                   <span class="counter-value">{{ children() }}</span>
@@ -144,7 +152,7 @@
               </div>
             </div>
 
-            <p class="field-hint" *ngIf="accommodation()">Povoleny pocet hosti: {{ minGuests }} - {{ maxGuests }}</p>
+            <p class="field-hint" *ngIf="accommodation()">{{ 'detail.allowedGuests' | translate:{ min: minGuests, max: maxGuests } }}</p>
           </div>
 
           <div class="total-price" *ngIf="accommodation()">
@@ -161,7 +169,7 @@
             type="button"
             [disabled]="isSubmittingReservation()"
             (click)="submitReservation()">
-            {{ isSubmittingReservation() ? 'Odosielam...' : ('detail.reserve' | translate) }}
+            {{ isSubmittingReservation() ? ('detail.sending' | translate) : ('detail.reserve' | translate) }}
           </button>
 
           <div class="owner-section">
@@ -183,12 +191,12 @@
 
 <div *ngIf="lightboxIndex() !== null" class="lightbox" (click)="closeLightbox()">
   <button type="button" class="lightbox-close" (click)="closeLightbox(); $event.stopPropagation()"
-    aria-label="Close gallery">
+    [attr.aria-label]="'detail.closeGallery' | translate">
     &times;
   </button>
 
   <button type="button" class="lightbox-nav lightbox-nav-prev" (click)="showPreviousPhoto(); $event.stopPropagation()"
-    aria-label="Previous photo">
+    [attr.aria-label]="'detail.previousPhoto' | translate">
     &#8249;
   </button>
 
@@ -197,7 +205,7 @@
   </div>
 
   <button type="button" class="lightbox-nav lightbox-nav-next" (click)="showNextPhoto(); $event.stopPropagation()"
-    aria-label="Next photo">
+    [attr.aria-label]="'detail.nextPhoto' | translate">
     &#8250;
   </button>
 </div>

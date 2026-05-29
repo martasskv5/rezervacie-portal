@@ -18,7 +18,9 @@
 
     .card {
       position: relative;
-      display: block;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
       color: inherit;
       text-decoration: none;
       background: #ffffff;
@@ -38,6 +40,14 @@
         aspect-ratio: 4 / 3;
         min-height: 220px;
         overflow: hidden;
+
+        .thumb-link {
+          display: block;
+          width: 100%;
+          height: 100%;
+          color: inherit;
+          text-decoration: none;
+        }
 
         img {
           width: 100%;
@@ -66,6 +76,7 @@
           right: 14px;
           width: 36px;
           height: 36px;
+          border: 0;
           border-radius: 50%;
           display: inline-flex;
           align-items: center;
@@ -73,7 +84,16 @@
           background: rgba(255, 255, 255, 0.88);
           color: #ef4444;
           font-size: 1rem;
+          cursor: pointer;
           box-shadow: 0 8px 20px rgba(15, 23, 42, 0.12);
+          transition: transform 0.16s ease, background-color 0.16s ease;
+          z-index: 2;
+        }
+
+        .favorite:hover,
+        .favorite.active {
+          background: #ffffff;
+          transform: scale(1.06);
         }
       }
 
@@ -82,6 +102,10 @@
         display: flex;
         flex-direction: column;
         gap: 10px;
+        flex: 1;
+        min-height: 178px;
+        color: inherit;
+        text-decoration: none;
       }
 
       .meta-heading {
@@ -97,6 +121,11 @@
         line-height: 1.3;
         font-weight: 800;
         color: nb-theme(text-basic-color);
+        min-height: 2.6em;
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
       }
 
       .rating {
@@ -119,14 +148,33 @@
         display: flex;
         align-items: center;
         gap: 10px;
+        min-height: 2.4em;
+        line-height: 1.2;
+        overflow: hidden;
       }
 
       .details {
         display: flex;
         flex-wrap: wrap;
-        gap: 12px;
-        color: rgba(15, 23, 42, 0.6);
-        font-size: 0.92rem;
+        gap: 8px;
+        margin-top: auto;
+        font-size: 0.9rem;
+      }
+
+      .details span {
+        display: inline-flex;
+        align-items: center;
+        min-height: 32px;
+        padding: 7px 11px;
+        border-radius: 999px;
+        background: #f5faf9;
+        color: rgba(15, 23, 42, 0.68);
+        font-weight: 700;
+      }
+
+      .details .price-highlight {
+        background: rgba(16, 185, 129, 0.12);
+        color: #047857;
       }
 
       .price {

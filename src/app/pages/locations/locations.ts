@@ -4,6 +4,7 @@ import { RouterLink } from '@angular/router';
 
 import { AccommodationService } from '@shared/services/accommodation.service';
 import { Accommodation } from '@shared/models/accommodation-type';
+import { TranslatePipe } from '@shared/i18n/translate.pipe';
 
 type LocationEntry = {
   name: string;
@@ -13,7 +14,7 @@ type LocationEntry = {
 @Component({
   standalone: true,
   selector: 'app-locations',
-  imports: [CommonModule, RouterLink],
+  imports: [CommonModule, RouterLink, TranslatePipe],
   templateUrl: './locations.html',
   styleUrls: ['./locations.scss']
 })
