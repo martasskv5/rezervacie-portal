@@ -5,10 +5,12 @@ import { ActivatedRoute, RouterModule } from '@angular/router';
 import { NbIconModule } from '@nebular/theme';
 
 import { Api } from '@core/api/api.service';
+import { FavoritesService } from '@core/services/favorites.service';
 import { GetAminities } from '@shared/models/GetAminities';
 import { CreateReservation } from '@shared/models/CreateReservation';
 import { GetImages } from '@shared/models/GetImages';
 import { GetProperty } from '@shared/models/GetProperty';
+import { LanguageService } from '@shared/i18n/language.service';
 import { TranslatePipe } from '@shared/i18n/translate.pipe';
 
 import { RezervacieCalendarComponent } from '@0z6sw/rezervacie-calendar';
@@ -40,39 +42,50 @@ export class AccommodationDetailComponent implements OnInit {
     };
 
     private api = inject(Api);
+    private favoritesService = inject(FavoritesService);
+    private languageService = inject(LanguageService);
+    favorite = signal(false);
 
     constructor(private route: ActivatedRoute) { }
 
     ngOnInit(): void {
         this.route.paramMap.subscribe(params => {
-            this.slug = params.get('slug');
-            if (this.slug) {
-                this.api.getProperty(this.slug).subscribe({
-                    next: (data) => {
-                        this.accommodation.set(data);
-                        this.setGuestCounts(this.minGuests, 0);
-                    },
-                    error: (err) => console.error('Error fetching property:', err)
-                });
-                this.api.getImages(this.slug).subscribe({
-                    next: (data) => this.images.set(data),
-                    error: (err) => console.error('Error fetching images:', err)
-                });
-                this.api.getAminities(this.slug).subscribe({
-                    next: (data) => this.amenities.set(data),
-                    error: (err) => console.error('Error fetching amenities:', err)
-                });
+            const rawSlug = params.get('slug');
+            this.slug = rawSlug && rawSlug !== 'undefined' ? rawSlug : null;
+
+            if (!this.slug) {
+                console.warn('Accommodation slug is missing or invalid:', rawSlug);
+                return;
             }
+
+            this.api.getProperty(this.slug).subscribe({
+                next: (data) => {
+                    this.accommodation.set(data);
+                    this.favorite.set(this.favoritesService.isFavorite(data.slug || data.id));
+                    this.setGuestCounts(this.minGuests, 0);
+                },
+                error: (err) => console.error('Error fetching property:', err)
+            });
+
+            this.api.getImages(this.slug).subscribe({
+                next: (data) => this.images.set(data),
+                error: (err) => console.error('Error fetching images:', err)
+            });
+
+            this.api.getAminities(this.slug).subscribe({
+                next: (data) => this.amenities.set(data),
+                error: (err) => console.error('Error fetching amenities:', err)
+            });
         });
     }
 
     getGalleyPhotos(): string[] {
-        return ['https://source.unsplash.com/1200x600/?accommodation'];
+        return ['/hero.jpg'];
     }
 
     getMainPhoto(): string {
         const primaryPhoto = this.images()?.filter(img => img.isPrimary)[0];
-        return primaryPhoto ? primaryPhoto.imageUrl : 'https://source.unsplash.com/1200x600/?accommodation';
+        return primaryPhoto ? primaryPhoto.imageUrl : '/hero.jpg';
     }
 
     getGalleryPhotos(): string[] {
@@ -226,7 +239,7 @@ export class AccommodationDetailComponent implements OnInit {
         }
 
         if (!this.slug) {
-            this.reservationError.set('Nepodarilo sa urcit objekt pre rezervaciu.');
+            this.reservationError.set(this.languageService.translate('detail.errorMissingProperty'));
             return;
         }
 
@@ -240,7 +253,7 @@ export class AccommodationDetailComponent implements OnInit {
         }).subscribe({
             next: () => {
                 this.isSubmittingReservation.set(false);
-                this.reservationSuccess.set('Predbezna rezervacia bola odoslana majitelovi.');
+                this.reservationSuccess.set(this.languageService.translate('detail.reservationSuccess'));
                 this.reservationForm = {
                     guestName: '',
                     guestEmail: '',
@@ -254,9 +267,24 @@ export class AccommodationDetailComponent implements OnInit {
                 const apiMessage = typeof error?.error === 'string'
                     ? error.error
                     : error?.error?.message;
-                this.reservationError.set(apiMessage || 'Rezervaciu sa nepodarilo odoslat. Skus to prosim znovu.');
+                this.reservationError.set(apiMessage || this.languageService.translate('detail.errorReservationFailed'));
             }
         });
+    }
+
+    toggleFavorite($event?: Event): void {
+        if ($event) { $event.stopPropagation(); }
+        const acc = this.accommodation();
+        if (!acc) return;
+
+        const item = {
+            id: acc.slug || acc.id,
+            title: acc.title,
+            imageUrl: this.getMainPhoto()
+        };
+
+        this.favoritesService.toggle(item);
+        this.favorite.set(this.favoritesService.isFavorite(item.id));
     }
 
     private ensureValidSpacesUsed(): void {
@@ -269,32 +297,32 @@ export class AccommodationDetailComponent implements OnInit {
         const spacesUsed = Number(this.reservationForm.spacesUsed);
 
         if (!guestName.trim()) {
-            return 'Dopln meno hosta.';
+            return this.languageService.translate('detail.errorName');
         }
 
         if (!guestEmail.trim()) {
-            return 'Dopln email hosta.';
+            return this.languageService.translate('detail.errorEmail');
         }
 
         const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         if (!emailPattern.test(guestEmail.trim())) {
-            return 'Zadaj platny email.';
+            return this.languageService.translate('detail.errorEmailInvalid');
         }
 
         if (!checkIn) {
-            return 'Vyber datum prichodu.';
+            return this.languageService.translate('detail.errorCheckIn');
         }
 
         if (!checkOut) {
-            return 'Vyber datum odchodu.';
+            return this.languageService.translate('detail.errorCheckOut');
         }
 
         if (this.reservationNights <= 0) {
-            return 'Datum odchodu musi byt neskor ako datum prichodu.';
+            return this.languageService.translate('detail.errorDateOrder');
         }
 
         if (!Number.isFinite(spacesUsed) || spacesUsed < this.minGuests || spacesUsed > this.maxGuests) {
-            return `Pocet hosti musi byt medzi ${this.minGuests} a ${this.maxGuests}.`;
+            return this.languageService.translate('detail.errorGuestCount', { min: this.minGuests, max: this.maxGuests });
         }
 
         return null;

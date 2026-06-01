@@ -8,7 +8,7 @@
     }
   },
   "/api": {
-    "target": "https://rezervacie.tail180835.ts.net/api/",
+    "target": "https://localhost:5000",
     "secure": false,
     "changeOrigin": true,
     "pathRewrite": {
@@ -16,11 +16,8 @@
     }
   },
   "/images": {
-    "target": "https://rezervacie.tail180835.ts.net/images/",
+    "target": "https://localhost:5000",
     "secure": false,
-    "changeOrigin": true,
-    "pathRewrite": {
-      "^/images": ""
-    }
+    "changeOrigin": true
   }
 }

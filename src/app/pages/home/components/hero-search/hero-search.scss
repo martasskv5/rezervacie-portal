@@ -3,23 +3,24 @@
 @include nb-install-component() {
   .hero {
     position: relative;
-    min-height: 80vh;
+    min-height: 55vh;
+    max-height: 760px;
     background-image: url('/page.jpg');
     background-size: cover;
-    background-position: center;
+    background-position: center top;
     width: 100vw;
     left: 50%;
     right: 50%;
     margin-left: -50vw;
     margin-right: -50vw;
-    padding: 130px 16px 40px;
+    padding: 90px 16px 36px;
     margin-top: -90px;
 
     &::before {
       content: "";
       position: absolute;
       inset: 0;
-      background: rgba(0, 0, 0, 0.3);
+      background: rgba(0, 0, 0, 0.28);
       pointer-events: none;
     }
 
@@ -29,6 +30,41 @@
       max-width: 1200px;
       margin: 0 auto;
       text-align: center;
+    }
+
+    &.hero--plain {
+      background-image: none;
+      background: transparent;
+      position: static;
+      min-height: auto;
+      width: auto;
+      left: auto;
+      right: auto;
+      margin: 0;
+      padding: 0;
+      overflow: visible;
+
+      &::before {
+        display: none;
+      }
+
+      .hero-inner {
+        position: static;
+        z-index: auto;
+        max-width: 100%;
+        margin: 0;
+        padding: 0;
+        text-align: left;
+      }
+
+      h1 {
+        display: none;
+      }
+
+      .search {
+        margin: 0 auto 24px;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+      }
     }
 
     .search {
@@ -42,12 +78,16 @@
       background-color: #ffffff !important;
       border-radius: 50px;
       box-shadow: 0 18px 40px rgba(15, 23, 42, 0.18);
-      overflow: hidden;
+      overflow: visible;
     }
 
     .field {
       flex: 1 1 180px;
       min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      position: relative;
     }
 
     .field input {
@@ -63,6 +103,433 @@
       &::placeholder {
         color: #8f9bb3 !important;
       }
+    }
+
+    .field.dates {
+      cursor: pointer;
+      min-width: 260px;
+      padding: 10px 14px;
+      background: #f4fcfb;
+      border: 1px solid #d9f0ef;
+      border-radius: 24px;
+      box-shadow: inset 0 0 0 1px transparent;
+      transition: box-shadow 150ms ease, transform 150ms ease;
+    }
+
+    .field.dates:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .field.destination,
+    .field.dates,
+    .field.guests {
+      min-width: 260px;
+      padding: 10px 14px;
+      background: #f4fcfb;
+      border: 1px solid #d9f0ef;
+      border-radius: 24px;
+      box-shadow: inset 0 0 0 1px transparent;
+      transition: box-shadow 150ms ease, transform 150ms ease;
+    }
+
+    .field.destination:hover,
+    .field.dates:hover,
+    .field.guests:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .field.destination input {
+      cursor: text;
+    }
+
+    .destination-input {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .destination-label {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0f766e;
+      font-weight: 800;
+    }
+
+    .destination-dropdown {
+      position: absolute;
+      left: 0;
+      right: auto;
+      top: calc(100% + 12px);
+      z-index: 40;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 340px;
+      border: 1px solid rgba(72, 209, 204, 0.2);
+    }
+
+    .dropdown-header {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .dropdown-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .dropdown-subtitle {
+      font-size: 13px;
+      color: #475569;
+      line-height: 1.4;
+    }
+
+    .location-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 12px;
+    }
+
+    .location-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: 100%;
+      border: none;
+      background: #f8fafc;
+      border-radius: 16px;
+      padding: 12px 14px;
+      font-weight: 700;
+      color: #0f172a;
+      text-align: left;
+      cursor: pointer;
+      transition: background-color 150ms ease, transform 150ms ease;
+    }
+
+    .location-item:hover {
+      background: #effaf9;
+      transform: translateY(-1px);
+    }
+
+    .dropdown-footer {
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .dropdown-footer .clear-btn {
+      background: #f3f4f6;
+      color: #374151;
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .field.dates input {
+      cursor: pointer;
+    }
+
+    .date-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .date-label-main {
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #0f766e;
+      font-weight: 800;
+    }
+
+    .date-value {
+      font-size: 14px;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .chevron-icon {
+      color: #0f766e;
+      min-width: 28px;
+    }
+
+    .date-picker {
+      position: absolute;
+      left: 0;
+      right: auto;
+      top: calc(100% + 12px);
+      z-index: 40;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 320px;
+      border: 1px solid rgba(72, 209, 204, 0.2);
+    }
+
+    .date-picker-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0f172a;
+      letter-spacing: 0.01em;
+    }
+
+    .date-picker-row {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .date-picker-row label {
+      font-size: 12px;
+      color: #475569;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .date-picker-row input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid #d1d5db;
+      border-radius: 16px;
+      background: #f8fafc;
+      font-size: 14px;
+      color: #0f172a;
+      outline: none;
+      transition: border-color 150ms ease, box-shadow 150ms ease;
+    }
+
+    .date-picker-row input:focus {
+      border-color: #38b9a8;
+      box-shadow: 0 0 0 4px rgba(56, 185, 168, 0.12);
+    }
+
+    .date-picker-row {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .date-picker-row label {
+      font-size: 12px;
+      color: #6b7280;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+    }
+
+    .date-picker-row input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      background: #f8fafc;
+      font-size: 14px;
+      color: #111827;
+      outline: none;
+    }
+
+    .date-picker-actions {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .date-clear,
+    .date-apply {
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .date-clear {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .date-apply {
+      background: #48d1cc;
+      color: #ffffff;
+    }
+
+    .date-apply:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .field.guests {
+      cursor: pointer;
+      min-width: 260px;
+      padding: 10px 14px;
+      background: #f4fcfb;
+      border: 1px solid #d9f0ef;
+      border-radius: 24px;
+      box-shadow: inset 0 0 0 1px transparent;
+      transition: box-shadow 150ms ease, transform 150ms ease;
+    }
+
+    .field.guests:hover {
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    }
+
+    .guest-summary {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      width: 100%;
+      text-align: left;
+    }
+
+    .guest-label {
+      font-size: 14px;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .guest-picker {
+      position: absolute;
+      left: 0;
+      right: auto;
+      top: calc(100% + 12px);
+      z-index: 40;
+      background: #ffffff;
+      border-radius: 28px;
+      box-shadow: 0 30px 60px rgba(15, 23, 42, 0.18);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      min-width: 320px;
+      border: 1px solid rgba(72, 209, 204, 0.2);
+    }
+
+    .guest-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .guest-row span {
+      font-size: 14px;
+      color: #0f172a;
+      font-weight: 700;
+    }
+
+    .counter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      padding: 6px 10px;
+    }
+
+    .counter button {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid #d1d5db;
+      background: #ffffff;
+      color: #0f172a;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      transition: background-color 150ms ease, border-color 150ms ease;
+    }
+
+    .counter button:hover {
+      background: #f3f4f6;
+      border-color: #cbd5e1;
+    }
+
+    .counter span {
+      min-width: 24px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .checkbox-row input {
+      width: 18px;
+      height: 18px;
+      accent-color: #48d1cc;
+    }
+
+    .divider {
+      height: 1px;
+      background: #e2e8f0;
+      margin: 0 -20px;
+    }
+
+    .picker-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .clear-btn,
+    .apply-btn {
+      border: none;
+      border-radius: 999px;
+      cursor: pointer;
+      padding: 10px 18px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .clear-btn {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .apply-btn {
+      background: #48d1cc;
+      color: #ffffff;
+    }
+
+    .field nb-icon {
+      color: #48d1cc;
+      min-width: 28px;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
     }
 
     .cta {

@@ -1,20 +1,37 @@
 <section class="featured">
-	<h2>{{ 'featured.title' | translate }}</h2>
+  <h2>{{ 'featured.title' | translate }}</h2>
 
-	<div class="cards">
-		<ng-container *ngIf="accommodations$ | async as list">
-			<a [routerLink]="['/ubytovanie', a.id]" class="card" *ngFor="let a of list">
-				<div class="thumb">
-					<img [src]="a.img || a.image || 'https://source.unsplash.com/800x600/?cabin,mountain'" [alt]="a.name || ('featured.defaultAlt' | translate)" />
-					<span class="badge" *ngIf="a.badge">{{ a.badge }}</span>
-				</div>
+  <div class="cards">
+    <ng-container *ngIf="accommodations$ | async as list">
+      <article class="card" *ngFor="let a of list">
+        <div class="thumb">
+          <a [routerLink]="['/ubytovanie', a.id]" class="thumb-link">
+            <img [src]="a.img || a.image || '/hero.jpg'" [alt]="a.name || ('featured.defaultAlt' | translate)" loading="lazy" decoding="async" />
+          </a>
+          <span class="badge" *ngIf="a.badge">{{ a.badge }}</span>
+          <button
+            type="button"
+            class="favorite"
+            [class.active]="isFavorite(a)"
+            (click)="toggleFavorite($event, a)"
+            [attr.aria-label]="(isFavorite(a) ? 'favorite.remove' : 'favorite.add') | translate">
+            <nb-icon [icon]="isFavorite(a) ? 'heart' : 'heart-outline'"></nb-icon>
+          </button>
+        </div>
 
-				<div class="meta">
-					<h3>{{ a.name || ('featured.defaultName' | translate) }}</h3>
-					<div class="loc">📍 {{ a.location || a.city || ('featured.defaultLocation' | translate) }}</div>
-					<div class="price">{{ 'featured.price' | translate:{ price: a.price || a.priceFrom || 15 } }}</div>
-				</div>
-			</a>
-		</ng-container>
-	</div>
+        <a [routerLink]="['/ubytovanie', a.id]" class="meta">
+          <div class="meta-heading">
+            <h3>{{ a.name || ('featured.defaultName' | translate) }}</h3>
+            <span class="rating" *ngIf="a.rating">{{ a.rating.toFixed(1) }}</span>
+          </div>
+
+          <div class="loc">{{ a.location || a.city || ('featured.defaultLocation' | translate) }}</div>
+          <div class="details">
+            <span *ngIf="a.beds" class="beds">{{ 'featured.beds' | translate:{ count: a.beds } }}</span>
+            <span *ngIf="a.priceFrom" class="price-highlight">{{ 'featured.priceObject' | translate:{ price: a.priceFrom } }}</span>
+          </div>
+        </a>
+      </article>
+    </ng-container>
+  </div>
 </section>

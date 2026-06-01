@@ -1,9 +1,10 @@
 import { Injectable, inject } from '@angular/core';
-import { Observable, forkJoin, of } from 'rxjs';
+import { Observable, of } from 'rxjs';
 import { catchError, map } from 'rxjs/operators';
 
 import { Api } from '@core/api/api.service';
 import { Accommodation } from '@shared/models/accommodation-type';
+import { SearchResult } from '@shared/models/SearchResult';
 import { GetImages } from '@shared/models/GetImages';
 import { GetProperty } from '@shared/models/GetProperty';
 import { SearchParams } from '@shared/models/search-params';
@@ -13,18 +14,38 @@ export class AccommodationService {
   private readonly api = inject(Api);
 
   search(params: SearchParams): Observable<Accommodation[]> {
-    void params;
-    return of([]);
+    return this.api.search({
+      destination: params.location,
+      checkIn: params.dateFrom,
+      checkOut: params.dateTo,
+      adults: params.guests,
+      page: 1,
+      pageSize: 1000,
+    }).pipe(
+      map((response) => response.items.map((item) => this.mapSearchResultToAccommodation(item))),
+      catchError(() => of([]))
+    );
   }
 
   getFeaturedAccommodations(): Observable<Accommodation[]> {
-    return forkJoin({
-      property: this.api.getProperty('chalupa-chotar'),
-      images: this.api.getImages('chalupa-chotar').pipe(catchError(() => of([] as GetImages[]))),
-    }).pipe(
-      map(({ property, images }) => [this.mapPropertyToAccommodation(property, images)]),
+    return this.api.search({ page: 1, pageSize: 1000 }).pipe(
+      map((response) => response.items.map((item) => this.mapSearchResultToAccommodation(item))),
       catchError(() => of([this.getFallbackChotar()]))
     );
+  }
+
+  private mapSearchResultToAccommodation(item: SearchResult): Accommodation {
+    return {
+      id: item.slug || item.id,
+      name: item.title,
+      img: item.imageUrl || 'https://source.unsplash.com/800x533/?cabin,forest',
+      location: item.address || item.city || 'Slovensko',
+      city: item.city,
+      priceFrom: item.pricePerNight,
+      beds: item.maxGuests,
+      badge: undefined,
+      description: undefined,
+    };
   }
 
   private mapPropertyToAccommodation(property: GetProperty, images: GetImages[] = []): Accommodation {

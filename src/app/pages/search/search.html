@@ -1,0 +1,92 @@
+<section class="search-page">
+  <div class="search-hero">
+    <app-hero-search
+      [initialDestination]="destination"
+      [initialCheckIn]="checkIn"
+      [initialCheckOut]="checkOut"
+      [initialAdults]="adults"
+      [initialChildren]="children"
+      [plain]="true"
+    ></app-hero-search>
+  </div>
+
+  <main class="container results">
+    <div class="list">
+      <div class="results-header">
+        <div>
+          <h2>{{ 'search.resultsTitle' | translate }}</h2>
+          <p>{{ 'search.objects' | translate:{ count: totalCount } }}</p>
+        </div>
+        <nav class="results-tabs">
+          <button class="active" [class.active]="sortMode === 'top'" type="button" (click)="setSortMode('top')">{{ 'search.topOffers' | translate }}</button>
+          <button type="button" [class.active]="sortMode === 'best'" (click)="setSortMode('best')">{{ 'search.bestRated' | translate }}</button>
+          <button type="button" [class.active]="sortMode === 'cheapest'" (click)="setSortMode('cheapest')">{{ 'search.cheapest' | translate }}</button>
+          <button type="button" [class.active]="sortMode === 'capacity'" (click)="setSortMode('capacity')">{{ 'search.capacity' | translate }}</button>
+        </nav>
+      </div>
+
+      <div *ngIf="loading" class="loading">{{ 'search.loading' | translate }}</div>
+      <div *ngIf="!loading && items.length === 0" class="empty-state">
+        {{ 'search.empty' | translate }}
+      </div>
+
+      <div *ngIf="!loading && sortedItems.length > 0">
+        <div *ngFor="let item of sortedItems" class="result-card">
+          <div class="card-image">
+            <img [src]="item.imageUrl || '/page.jpg'" alt="{{ item.title }}" class="thumb" loading="lazy" />
+            <span class="badge">TOP</span>
+            <button
+              type="button"
+              class="favorite"
+              [class.active]="isFavorite(item)"
+              (click)="toggleFavorite($event, item)"
+              [attr.aria-label]="(isFavorite(item) ? 'favorite.remove' : 'favorite.add') | translate">
+              <nb-icon [icon]="isFavorite(item) ? 'heart' : 'heart-outline'"></nb-icon>
+            </button>
+          </div>
+          <div class="card-body">
+            <div class="card-meta">
+              <div>
+                <h3>{{ item.title }}</h3>
+                <p class="location">{{ item.city }} • {{ item.address }}</p>
+              </div>
+              <div class="rating">
+                <span>9,7</span>
+                <small>{{ 'search.exceptional' | translate }}</small>
+              </div>
+            </div>
+            <ul class="card-info">
+              <li>{{ 'search.capacityGuests' | translate:{ count: item.maxGuests } }}</li>
+              <li>{{ 'search.defaultInfo' | translate }}</li>
+            </ul>
+            <div class="card-actions">
+              <div class="price">{{ 'search.price' | translate:{ price: item.pricePerNight } }}</div>
+              <ng-container *ngIf="item.slug; else noDetail">
+                <a class="cta" [routerLink]="['/ubytovanie', item.slug]">{{ 'search.detail' | translate }}</a>
+              </ng-container>
+              <ng-template #noDetail>
+                <span class="cta disabled">{{ 'search.detailUnavailable' | translate }}</span>
+              </ng-template>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="pagination" *ngIf="totalPages > 1">
+      <button class="page-btn" [disabled]="page === 1" (click)="goToPage(page - 1)">{{ 'search.previous' | translate }}</button>
+      <button class="page-number" *ngFor="let pageNumber of pageNumbers" [class.active]="page === pageNumber" (click)="goToPage(pageNumber)">{{ pageNumber }}</button>
+      <button class="page-btn" [disabled]="page === totalPages" (click)="goToPage(page + 1)">{{ 'search.next' | translate }}</button>
+    </div>
+
+    <aside class="sidebar">
+      <div class="map-card">
+        <div class="map-label">{{ 'search.showMap' | translate }}</div>
+      </div>
+      <div class="tips-card">
+        <h4>{{ 'search.tipsTitle' | translate }}</h4>
+        <p>{{ 'search.tipsText' | translate }}</p>
+      </div>
+    </aside>
+  </main>
+</section>
