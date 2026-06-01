@@ -1,0 +1,88 @@
+.privacy-policy {
+	padding: 4rem 0 5rem;
+	background:
+		radial-gradient(circle at top left, rgba(19, 209, 182, 0.14), transparent 32%),
+		linear-gradient(180deg, rgba(15, 23, 42, 0.02), transparent 30%);
+
+	&__shell {
+		display: grid;
+		gap: 2rem;
+		max-width: 72rem;
+	}
+
+	&__hero {
+		display: grid;
+		gap: 0.75rem;
+		max-width: 44rem;
+
+		h1 {
+			margin: 0;
+			font-size: clamp(2.25rem, 4vw, 3.5rem);
+			line-height: 1.05;
+			color: var(--text);
+			letter-spacing: -0.03em;
+		}
+	}
+
+	&__eyebrow {
+		margin: 0;
+		font-size: 0.875rem;
+		font-weight: 700;
+		text-transform: uppercase;
+		letter-spacing: 0.12em;
+		color: var(--primary, #0fb9b1);
+	}
+
+	&__lead {
+		margin: 0;
+		max-width: 38rem;
+		font-size: 1.05rem;
+		line-height: 1.7;
+		color: var(--muted);
+	}
+
+	&__cards {
+		display: grid;
+		gap: 1rem;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+	}
+
+	&__card {
+		padding: 1.5rem;
+		border: 1px solid rgba(15, 23, 42, 0.08);
+		border-radius: 1.25rem;
+		background: rgba(255, 255, 255, 0.92);
+		box-shadow: 0 18px 40px rgba(15, 23, 42, 0.06);
+
+		h2 {
+			margin: 0 0 0.75rem;
+			font-size: 1.1rem;
+			color: var(--text);
+		}
+
+		p {
+			margin: 0;
+			line-height: 1.7;
+			color: var(--muted);
+		}
+	}
+
+	&__note {
+		margin: 0;
+		max-width: 50rem;
+		padding: 1rem 1.25rem;
+		border-left: 4px solid var(--primary, #0fb9b1);
+		border-radius: 0.75rem;
+		background: rgba(15, 185, 177, 0.08);
+		color: var(--text);
+		line-height: 1.7;
+	}
+}
+
+@media (max-width: 900px) {
+	.privacy-policy {
+		&__cards {
+			grid-template-columns: 1fr;
+		}
+	}
+}

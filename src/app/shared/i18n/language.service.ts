@@ -109,9 +109,20 @@ const TRANSLATIONS: TranslationDictionary = {
     'footer.description': 'Najlepšie ubytovanie na Slovensku a v Česku',
     'footer.navigation': 'Navigácia',
     'footer.home': 'Domov',
+    'footer.privacyPolicy': 'Ochrana súkromia',
     'footer.owners': 'Pre majiteľov',
     'footer.registration': 'Registrácia',
-    'footer.followUs': 'Sledujte nás'
+    'footer.followUs': 'Sledujte nás',
+    'privacy.eyebrow': 'Ochrana súkromia',
+    'privacy.title': 'Zásady ochrany súkromia',
+    'privacy.lead': 'Táto stránka vysvetľuje, ako funguje tento školský projekt a aké údaje spracúvame.',
+    'privacy.section.project.title': 'Školský projekt',
+    'privacy.section.project.body': 'Tento web vznikol ako školský projekt a slúži na demonštráciu rezervačného portálu.',
+    'privacy.section.data.title': 'Nezbierame údaje',
+    'privacy.section.data.body': 'Na tejto stránke nepoužívame registračné formuláre, analytické nástroje ani iné mechanizmy na zbieranie osobných údajov.',
+    'privacy.section.sample.title': 'Ukážkové objekty',
+    'privacy.section.sample.body': 'Väčšina objektov v databáze je zložená z ukážkových záznamov prevzatých od reálneho poskytovateľa Megaubytovanie a použitých na vzdelávacie účely.',
+    'privacy.note': 'Ak sa zmení rozsah projektu alebo začneme spracúvať údaje používateľov, túto stránku aktualizujeme.'
   },
   cs: {
     'header.event': 'Silvestr 2026',
@@ -207,9 +218,20 @@ const TRANSLATIONS: TranslationDictionary = {
     'footer.description': 'Nejlepší ubytování na Slovensku a v Česku',
     'footer.navigation': 'Navigace',
     'footer.home': 'Domů',
+    'footer.privacyPolicy': 'Ochrana soukromí',
     'footer.owners': 'Pro majitele',
     'footer.registration': 'Registrace',
-    'footer.followUs': 'Sledujte nás'
+    'footer.followUs': 'Sledujte nás',
+    'privacy.eyebrow': 'Ochrana soukromí',
+    'privacy.title': 'Zásady ochrany soukromí',
+    'privacy.lead': 'Tato stránka vysvětluje, jak funguje tento školní projekt a jaká data zpracováváme.',
+    'privacy.section.project.title': 'Školní projekt',
+    'privacy.section.project.body': 'Tento web vznikl jako školní projekt a slouží jako ukázka rezervačního portálu.',
+    'privacy.section.data.title': 'Neshromažďujeme data',
+    'privacy.section.data.body': 'Na této stránce nepoužíváme registrační formuláře, analytické nástroje ani jiné mechanismy ke sběru osobních údajů.',
+    'privacy.section.sample.title': 'Ukázkové objekty',
+    'privacy.section.sample.body': 'Většina objektů v databázi je složena z ukázkových záznamů převzatých od reálného poskytovatele Megaubytovanie a použitých pro vzdělávací účely.',
+    'privacy.note': 'Pokud se změní rozsah projektu nebo začneme zpracovávat údaje uživatelů, tuto stránku aktualizujeme.'
   },
   pl: {
     'header.event': 'Sylwester 2026',
@@ -305,9 +327,20 @@ const TRANSLATIONS: TranslationDictionary = {
     'footer.description': 'Najlepsze noclegi na Słowacji i w Czechach',
     'footer.navigation': 'Nawigacja',
     'footer.home': 'Strona główna',
+    'footer.privacyPolicy': 'Polityka prywatności',
     'footer.owners': 'Dla właścicieli',
     'footer.registration': 'Rejestracja',
-    'footer.followUs': 'Obserwuj nas'
+    'footer.followUs': 'Obserwuj nas',
+    'privacy.eyebrow': 'Prywatność',
+    'privacy.title': 'Polityka prywatności',
+    'privacy.lead': 'Ta strona wyjaśnia, jak działa ten szkolny projekt i jakie dane przetwarzamy.',
+    'privacy.section.project.title': 'Projekt szkolny',
+    'privacy.section.project.body': 'Ta strona powstała jako projekt szkolny i służy do demonstracji portalu rezerwacyjnego.',
+    'privacy.section.data.title': 'Nie zbieramy danych',
+    'privacy.section.data.body': 'Na tej stronie nie używamy formularzy rejestracyjnych, narzędzi analitycznych ani innych mechanizmów do zbierania danych osobowych.',
+    'privacy.section.sample.title': 'Przykładowe obiekty',
+    'privacy.section.sample.body': 'Większość obiektów w bazie danych to przykładowe rekordy zaczerpnięte od prawdziwego dostawcy Megaubytovanie i użyte do celów edukacyjnych.',
+    'privacy.note': 'Jeśli zakres projektu się zmieni lub zaczniemy przetwarzać dane użytkowników, zaktualizujemy tę stronę.'
   },
   en: {
     'header.event': 'New Year 2026',
@@ -403,9 +436,20 @@ const TRANSLATIONS: TranslationDictionary = {
     'footer.description': 'Best accommodation in Slovakia and Czechia',
     'footer.navigation': 'Navigation',
     'footer.home': 'Home',
+    'footer.privacyPolicy': 'Privacy policy',
     'footer.owners': 'For owners',
     'footer.registration': 'Registration',
-    'footer.followUs': 'Follow us'
+    'footer.followUs': 'Follow us',
+    'privacy.eyebrow': 'Privacy',
+    'privacy.title': 'Privacy policy',
+    'privacy.lead': 'This page explains how this school project works and what data we process.',
+    'privacy.section.project.title': 'School project',
+    'privacy.section.project.body': 'This website was created as a school project and serves as a demonstration of a reservation portal.',
+    'privacy.section.data.title': 'We do not collect data',
+    'privacy.section.data.body': 'This page does not use registration forms, analytics tools, or any other mechanism for collecting personal data.',
+    'privacy.section.sample.title': 'Sample properties',
+    'privacy.section.sample.body': 'Most of the properties in the database are sample records taken from the real provider Megaubytovanie and used for educational purposes.',
+    'privacy.note': 'If the project scope changes or we start processing user data, we will update this page.'
   },
   de: {
     'header.event': 'Silvester 2026',
@@ -501,9 +545,20 @@ const TRANSLATIONS: TranslationDictionary = {
     'footer.description': 'Die besten Unterkünfte in der Slowakei und in Tschechien',
     'footer.navigation': 'Navigation',
     'footer.home': 'Startseite',
+    'footer.privacyPolicy': 'Datenschutzerklärung',
     'footer.owners': 'Für Eigentümer',
     'footer.registration': 'Registrierung',
-    'footer.followUs': 'Folgen Sie uns'
+    'footer.followUs': 'Folgen Sie uns',
+    'privacy.eyebrow': 'Datenschutz',
+    'privacy.title': 'Datenschutzerklärung',
+    'privacy.lead': 'Diese Seite erklärt, wie dieses Schulprojekt funktioniert und welche Daten wir verarbeiten.',
+    'privacy.section.project.title': 'Schulprojekt',
+    'privacy.section.project.body': 'Diese Website wurde als Schulprojekt erstellt und dient als Demonstration eines Buchungsportals.',
+    'privacy.section.data.title': 'Wir sammeln keine Daten',
+    'privacy.section.data.body': 'Diese Seite verwendet keine Registrierungsformulare, Analysewerkzeuge oder andere Mechanismen zur Erfassung personenbezogener Daten.',
+    'privacy.section.sample.title': 'Beispielobjekte',
+    'privacy.section.sample.body': 'Die meisten Objekte in der Datenbank sind Beispiel-Datensätze vom echten Anbieter Megaubytovanie und werden zu Bildungszwecken verwendet.',
+    'privacy.note': 'Wenn sich der Umfang des Projekts ändert oder wir Benutzerdaten verarbeiten, aktualisieren wir diese Seite.'
   },
   hu: {
     'header.event': 'Szilveszter 2026',
@@ -599,9 +654,20 @@ const TRANSLATIONS: TranslationDictionary = {
     'footer.description': 'A legjobb szállások Szlovákiában és Csehországban',
     'footer.navigation': 'Navigáció',
     'footer.home': 'Főoldal',
+    'footer.privacyPolicy': 'Adatvédelmi irányelvek',
     'footer.owners': 'Tulajdonosoknak',
     'footer.registration': 'Regisztráció',
-    'footer.followUs': 'Kövessen minket'
+    'footer.followUs': 'Kövessen minket',
+    'privacy.eyebrow': 'Adatvédelem',
+    'privacy.title': 'Adatvédelmi irányelvek',
+    'privacy.lead': 'Ez az oldal elmagyarázza, hogyan működik ez az iskolai projekt, és milyen adatokat kezelünk.',
+    'privacy.section.project.title': 'Iskolai projekt',
+    'privacy.section.project.body': 'Ez a webhely iskolai projektként készült, és egy foglalási portál bemutatására szolgál.',
+    'privacy.section.data.title': 'Nem gyűjtünk adatokat',
+    'privacy.section.data.body': 'Ezen az oldalon nem használunk regisztrációs űrlapokat, analitikai eszközöket vagy más mechanizmust személyes adatok gyűjtésére.',
+    'privacy.section.sample.title': 'Minta objektumok',
+    'privacy.section.sample.body': 'Az adatbázisban lévő objektumok többsége a valódi Megaubytovanie szolgáltatótól származó minta rekord, amelyet oktatási célokra használunk.',
+    'privacy.note': 'Ha a projekt hatóköre megváltozik, vagy felhasználói adatokat kezdünk feldolgozni, ezt az oldalt frissítjük.'
   }
 };
 
