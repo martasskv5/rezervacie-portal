@@ -22,6 +22,10 @@ export const routes: Routes = [
         component: RegistrationLandingComponent
       },
       {
+        path: 'privacy-policy',
+        loadComponent: () => import('./pages/privacy-policy/privacy-policy').then(m => m.PrivacyPolicy)
+      },
+      {
         path: 'search',
         loadComponent: () => import('./pages/search/search').then(m => m.SearchComponent)
       },
